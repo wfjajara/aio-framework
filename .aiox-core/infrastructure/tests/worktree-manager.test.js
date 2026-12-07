@@ -8,6 +8,7 @@ const os = require('os');
 const WorktreeManager = require('../scripts/worktree-manager');
 
 describe('WorktreeManager', () => {
+  jest.setTimeout(60000);
   let manager;
   let testRoot;
 

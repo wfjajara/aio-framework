@@ -13,7 +13,7 @@
 # --- Metadata (framework portion) ---
 metadata:
   name: "Synkra AIOX"
-  framework_version: "4.0.0"
+  framework_version: "5.4.1"
 
 markdownExploder: true
 

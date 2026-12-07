@@ -197,8 +197,17 @@ describe('pm.sh governed execution integration', () => {
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   function run(params, overrides = {}) {
+    const gitBashCandidates = [
+      process.env.GIT_BASH,
+      'C:\\Program Files\\Git\\bin\\bash.exe',
+      'C:\\Program Files (x86)\\Git\\bin\\bash.exe',
+    ].filter(Boolean);
+    const bashExe =
+      process.platform === 'win32'
+        ? gitBashCandidates.find((candidate) => fs.existsSync(candidate)) || 'bash'
+        : 'bash';
     return spawnSync(
-      'bash',
+      bashExe,
       [script, 'dev', 'develop', params, '--context', contextPath, '--output', outputPath],
       {
         cwd: repoRoot,

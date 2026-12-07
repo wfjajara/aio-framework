@@ -13,8 +13,8 @@
 # --- Project Metadata (Section 1 - project portion) ---
 project:
   type: EXISTING_AIOX
-  installed_at: "2025-01-14T00:00:00Z"
-  version: "2.1.0"
+  installed_at: "2026-12-07T00:00:00Z"
+  version: "5.4.1"
 
 # --- Documentation Paths (Section 2) ---
 documentation_paths:
