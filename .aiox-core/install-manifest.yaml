@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-08-15T18:03:37.513Z"
+generated_at: "2026-12-07T23:33:53.213Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1172
 files:
@@ -193,7 +193,7 @@ files:
     type: cli
     size: 5907
   - path: core-config.yaml
-    hash: sha256:329f452b296b6c2f1fa80056b0905ac78a4323e5200a6f8aeba907c3a0056247
+    hash: sha256:52071ef2f36de6554b4f43f26b25ababa049ccac9eb9f06a79931c1303b667de
     type: config
     size: 11653
   - path: core/code-intel/code-intel-client.js
@@ -3757,9 +3757,9 @@ files:
     type: infrastructure
     size: 4172
   - path: infrastructure/tests/worktree-manager.test.js
-    hash: sha256:29db5ba576c708c7de79b0623ebfc7881158cbec222340c596947d8dd8a7309e
+    hash: sha256:5119aed66742c2df12841569dd4ca72d9709f22bf98c9f8a9ffdb488ff9729cd
     type: infrastructure
-    size: 21448
+    size: 21474
   - path: infrastructure/tools/cli/github-cli.yaml
     hash: sha256:222ca6016e9487d2da13bead0af5cee6099885ea438b359ff5fa5a73c7cd4820
     type: tool

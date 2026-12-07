@@ -346,10 +346,21 @@ describe('TerminalSpawner', () => {
 // ============================================
 describe('pm.sh Script', () => {
   const { execSync } = require('child_process');
+  const fs = require('fs');
   const scriptPath = TerminalSpawner.getScriptPath();
+  const gitBashCandidates = [
+    process.env.GIT_BASH,
+    'C:\\Program Files\\Git\\bin\\bash.exe',
+    'C:\\Program Files (x86)\\Git\\bin\\bash.exe',
+  ].filter(Boolean);
+  const bashExe =
+    process.platform === 'win32'
+      ? gitBashCandidates.find((candidate) => fs.existsSync(candidate)) || 'bash'
+      : 'bash';
+  const bashCmd = bashExe.includes(' ') ? `"${bashExe}"` : bashExe;
 
   test('should display help with --help flag', () => {
-    const result = execSync(`bash "${scriptPath}" --help`, { encoding: 'utf8' });
+    const result = execSync(`${bashCmd} "${scriptPath}" --help`, { encoding: 'utf8' });
     expect(result).toContain('AIOX Multi-Modal Orchestration Script');
     expect(result).toContain('Usage:');
     expect(result).toContain('Arguments:');
@@ -357,14 +368,14 @@ describe('pm.sh Script', () => {
   });
 
   test('should display version with --version flag', () => {
-    const result = execSync(`bash "${scriptPath}" --version`, { encoding: 'utf8' });
+    const result = execSync(`${bashCmd} "${scriptPath}" --version`, { encoding: 'utf8' });
     expect(result).toContain('version');
     expect(result).toMatch(/\d+\.\d+\.\d+/);
   });
 
   test('should fail with missing arguments', () => {
     try {
-      execSync(`bash "${scriptPath}"`, { encoding: 'utf8', stdio: 'pipe' });
+      execSync(`${bashCmd} "${scriptPath}"`, { encoding: 'utf8', stdio: 'pipe' });
       fail('Should have thrown an error');
     } catch (error) {
       expect(error.status).toBe(1);
@@ -373,7 +384,7 @@ describe('pm.sh Script', () => {
 
   test('should fail with only agent argument', () => {
     try {
-      execSync(`bash "${scriptPath}" dev`, { encoding: 'utf8', stdio: 'pipe' });
+      execSync(`${bashCmd} "${scriptPath}" dev`, { encoding: 'utf8', stdio: 'pipe' });
       fail('Should have thrown an error');
     } catch (error) {
       expect(error.status).toBe(1);
@@ -382,7 +393,7 @@ describe('pm.sh Script', () => {
 
   test('should fail with non-existent context file', () => {
     try {
-      execSync(`bash "${scriptPath}" dev develop --context /nonexistent/file.json`, {
+      execSync(`${bashCmd} "${scriptPath}" dev develop --context /nonexistent/file.json`, {
         encoding: 'utf8',
         stdio: 'pipe',
       });

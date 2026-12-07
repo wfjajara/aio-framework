@@ -1,8 +1,8 @@
 markdownExploder: true
 project:
   type: EXISTING_AIOX
-  installedAt: '2025-01-14T00:00:00Z'
-  version: 2.1.0
+  installedAt: '2026-12-07T00:00:00Z'
+  version: 5.4.1
 user_profile: advanced
 qa:
   qaLocation: docs/qa
