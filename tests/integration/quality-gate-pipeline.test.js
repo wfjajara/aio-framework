@@ -67,7 +67,7 @@ describe('Quality Gate Pipeline Integration', () => {
       expect(result).toHaveProperty('duration');
       expect(result).toHaveProperty('layers');
       expect(result.layers.length).toBeGreaterThanOrEqual(2);
-    });
+    }, 30000); // orchestration spans 3 layers; 30s matches jest.config.js testTimeout
 
     it('should stop on Layer 1 failure (fail-fast)', async () => {
       // Make Layer 1 fail

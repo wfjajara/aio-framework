@@ -9,15 +9,19 @@
  */
 
 const fs = require('fs-extra');
+const os = require('os');
 const path = require('path');
 const { generateIDEConfigs } = require('../../packages/installer/src/wizard/ide-config-generator');
 const { getIDEConfig, getIDEKeys } = require('../../packages/installer/src/config/ide-configs');
 
 describe('Wizard IDE Flow Integration', () => {
-  const testDir = path.join(__dirname, '..', '..', '.test-temp-integration');
+  // Unique temp dir per test (repo mkdtemp pattern): a shared fixed dir under
+  // the repo root made afterEach cleanup failures (ENOTEMPTY on Windows)
+  // cascade into subsequent tests via leftover state.
+  let testDir;
 
   beforeEach(async () => {
-    await fs.ensureDir(testDir);
+    testDir = await fs.mkdtemp(path.join(os.tmpdir(), 'aiox-wizard-ide-flow-'));
   });
 
   afterEach(async () => {

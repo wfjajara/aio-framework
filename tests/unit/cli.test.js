@@ -98,7 +98,7 @@ describe('CLI Entry Point', () => {
         expect(combined).toContain('AIOX Doctor');
         done();
       });
-    });
+    }, 30000); // doctor spawns the full CLI; 30s matches jest.config.js testTimeout
 
     it('should load packaged worker registry outside a project cwd', async () => {
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiox-cli-registry-'));
