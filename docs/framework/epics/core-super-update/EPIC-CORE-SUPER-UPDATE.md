@@ -169,8 +169,8 @@ See [ARCHITECTURE-WAVE-D.md](./ARCHITECTURE-WAVE-D.md).
 |-------|--------|--------|
 | D1 | IDE sync contract (`docs/framework/ide-sync-contract.md`) | ✅ Done |
 | D2 | `memory-bridge` heuristics harvest | ✅ Done via [CORE-SU.MB](./STORY-CORE-SU.MB-MEMORY-BRIDGE.md) |
-| D3 | Parity smoke extensions (only if future drift check shows a gap) | ⬜ Optional backlog |
-| D4 | `context-optimizer` port como **skill** (não engine) | ⬜ Optional backlog |
+| D3 | Parity smoke extensions (only if future drift check shows a gap) | ⬜ Optional backlog (precondition re-checked 2026-12-08: parity PASS, no gap) |
+| D4 | `context-optimizer` port como **skill** (não engine) | 📝 Story ready — blocked on source availability (hub/enterprise trees absent on host; see [STORY-CORE-SU.D4](./STORY-CORE-SU.D4-CONTEXT-OPTIMIZER.md)) |
 | D5 | three-brain skill | 🚫 DEFERRED |
 
 Clarification: `context-optimizer` is a skill in hub/enterprise, not a core engine module. If ported, it should land as an OSS-safe skill with task references, not as a new runtime merge.
