@@ -351,11 +351,17 @@ describe('Doctor Check: git-hooks', () => {
     expect(result.message).toContain('.husky');
   });
 
-  it('deve retornar PASS quando todos os hooks existem', async () => {
+  it('deve retornar PASS quando hooks existem e estao ativos (CORE-SU.F2)', async () => {
     const huskyDir = path.join(tmpDir, '.husky');
-    fs.mkdirSync(huskyDir, { recursive: true });
+    const shimDir = path.join(huskyDir, '_');
+    fs.mkdirSync(shimDir, { recursive: true });
     fs.writeFileSync(path.join(huskyDir, 'pre-commit'), '#!/bin/sh\n');
     fs.writeFileSync(path.join(huskyDir, 'pre-push'), '#!/bin/sh\n');
+    fs.writeFileSync(path.join(shimDir, 'husky.sh'), '# husky shim\n');
+
+    // Hermetic: point git at the temp repo and wire core.hooksPath like husky does
+    require('child_process').execSync('git init -q', { cwd: tmpDir });
+    require('child_process').execSync('git config core.hooksPath .husky/_', { cwd: tmpDir });
 
     const ctx = makeContext(tmpDir);
     const result = await run(ctx);
@@ -363,6 +369,21 @@ describe('Doctor Check: git-hooks', () => {
     expect(result.status).toBe('PASS');
     expect(result.message).toContain('pre-commit');
     expect(result.message).toContain('pre-push');
+    expect(result.message).toContain('active');
+  });
+
+  it('deve retornar WARN heuristica quando hooks existem mas core.hooksPath nao resolve (CORE-SU.F2)', async () => {
+    const huskyDir = path.join(tmpDir, '.husky');
+    fs.mkdirSync(huskyDir, { recursive: true });
+    fs.writeFileSync(path.join(huskyDir, 'pre-commit'), '#!/bin/sh\n');
+    fs.writeFileSync(path.join(huskyDir, 'pre-push'), '#!/bin/sh\n');
+
+    // Temp dir is not a git repo (or has no hooksPath) -> activation WARN
+    const ctx = makeContext(tmpDir);
+    const result = await run(ctx);
+
+    expect(result.status).toBe('WARN');
+    expect(result.message).toContain('hooksPath');
   });
 
   it('deve retornar WARN quando faltam hooks', async () => {
