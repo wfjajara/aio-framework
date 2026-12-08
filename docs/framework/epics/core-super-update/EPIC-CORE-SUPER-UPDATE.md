@@ -110,8 +110,8 @@ Verified `.aiox-core` file counts on 2026-07-09: OSS `1180`, hub `1272`, enterpr
 | A | [ARCHITECTURE-WAVE-A.md](./ARCHITECTURE-WAVE-A.md) | ✅ |
 | B | [ARCHITECTURE-WAVE-B.md](./ARCHITECTURE-WAVE-B.md) | ✅ |
 | C | [ARCHITECTURE-WAVE-C.md](./ARCHITECTURE-WAVE-C.md) | ✅ |
-| D | [ARCHITECTURE-WAVE-D.md](./ARCHITECTURE-WAVE-D.md) | ✅ required scope done; D3/D4 optional backlog |
-| E | [ARCHITECTURE-WAVE-E.md](./ARCHITECTURE-WAVE-E.md) | ✅ (E1 done; E3 optional) |
+| D | [ARCHITECTURE-WAVE-D.md](./ARCHITECTURE-WAVE-D.md) | ✅ required scope done; D3/D4 optional backlog (D3 precondition re-checked 2026-12-08: parity PASS, no gap) |
+| E | [ARCHITECTURE-WAVE-E.md](./ARCHITECTURE-WAVE-E.md) | ✅ (E1+E3 done; E4 deferred) |
 
 Each ARCH doc must cover: components, data/control flow, integration points, configuration, failure modes, and “what not to port”. Diagram preferred (mermaid).
 
@@ -177,7 +177,7 @@ Clarification: `context-optimizer` is a skill in hub/enterprise, not a core engi
 
 ### Wave E — Constitution — ARCH-E ✅ (partial)
 
-See [ARCHITECTURE-WAVE-E.md](./ARCHITECTURE-WAVE-E.md). **E1 Done** — Articles XI+XII in `.aiox-core/constitution.md` v1.1.0 (no Workspace Bus). E3 cross-links optional. E4 **DEFERRED**.
+See [ARCHITECTURE-WAVE-E.md](./ARCHITECTURE-WAVE-E.md). **E1 Done** — Articles XI+XII in `.aiox-core/constitution.md` v1.1.0 (no Workspace Bus). **E3 Done (2026-12-08)** — constitution ↔ epic/ARCH-E cross-links. E4 **DEFERRED**.
 
 **Canonical numbering for OSS (decision):** follow **hub numbering** for new articles:
 
@@ -192,7 +192,7 @@ Enterprise renumbers XII as Workspace Bus — **do not** use enterprise numberin
 
 Enterprise constitution detail: enterprise has I–XII with XII as Workspace Bus; hub has I–XIII with XII as Model Governance and XIII as Workspace Bus. OSS follows hub XI/XII only and excludes Workspace Bus runtime.
 
-E3 docs-only. E4 governance-pipeline skill **DEFERRED**.
+E3 docs-only — ✅ done 2026-12-08. E4 governance-pipeline skill **DEFERRED**.
 
 ### Wave F — Installer
 

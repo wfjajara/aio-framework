@@ -12,7 +12,7 @@ ARCH: [0](./ARCHITECTURE-WAVE-0.md) · [A](./ARCHITECTURE-WAVE-A.md) · [B](./AR
 | B SDC skills + execute | ✅ (prefer **ent** lean full-sdc as enrichment base, not hub strip) |
 | C Orchestration | ✅ (wave-executor = 2-way OSS↔hub; master-orch 3-way carefully) |
 | D IDE/SYNAPSE | ARCH ✅ · **D1 Done** · **D2 Done** (CORE-SU.MB) · D3–D4 optional backlog · D5 DEFERRED |
-| E Constitution | ARCH ✅ · **E1 Done** (XI+XII; no Workspace Bus MUST) · E3 optional backlog · E4 DEFERRED |
+| E Constitution | ARCH ✅ · **E1 Done** (XI+XII; no Workspace Bus MUST) · **E3 Done** (cross-links, 2026-12-08) · E4 DEFERRED |
 | F Installer | F1 ✅ · F2 optional backlog · F3 DEFERRED |
 | Ops | **PM1** pm.sh real CLI ✅ |
 
@@ -37,13 +37,14 @@ Windows `ECOMPROMISED` (#773): docs + `aiox install` hint + doctor `windows-npx-
 **Out of this release (not open work):**
 | Item | Disposition |
 |------|-------------|
-| D3 parity smoke extensions | Optional backlog (post-merge) |
-| D4 context-optimizer skill | Optional backlog (post-merge) |
-| D5 three-brain | DEFERRED by design |
-| E3 constitution cross-links | Optional docs (post-merge) |
-| E4 governance-pipeline skill | DEFERRED by design |
-| F2 doctor heuristic | Optional backlog (post-merge) |
-| F3 theme-resolver | DEFERRED by design |
+| D3 parity smoke extensions | Optional backlog — precondition re-checked 2026-12-08: `npm run validate:parity` ✅ PASS (12 checks), no drift gap → condition not met, no extension warranted |
+| D4 context-optimizer skill | Optional backlog — needs hub/enterprise source read + new story (skill port); zero refs in OSS today |
+| D5 three-brain | DEFERRED by design (architect decision to un-defer) |
+| E3 constitution cross-links | ✅ Done 2026-12-08 (constitution ↔ epic/ARCH-E provenance) |
+| E4 governance-pipeline skill | DEFERRED by design (architect decision to un-defer) |
+| F2 doctor heuristic | Optional backlog (P2) — needs scoped story |
+| F3 theme-resolver | DEFERRED by design (architect decision to un-defer) |
+| Pro submodule (`pro/`) | Private repo `SynkraAI/aiox-pro` inaccessible from this host (unauthenticated) — out of OSS scope |
 | Version `.codex/` | Blocked until path hardening |
 
 ## Next (process, not implementation)
@@ -61,3 +62,4 @@ Windows `ECOMPROMISED` (#773): docs + `aiox install` hint + doctor `windows-npx-
 | 2026-07-09 | ARCH-D/E drafts; F1 Windows #773 Done |
 | 2026-07-09 | 3-way analysis corrections + Wave 0 diff harness |
 | 2026-07-09 | Required scope frozen COMPLETE; backlog deferred; pre-push/CR next |
+| 2026-12-08 | v5.4.1 cycle: full-suite green (377/9038, 0 failed) + IDS phantom/dirt fixes published; E3 cross-links done; D3 precondition re-checked (parity PASS, no gap); D5/E4/F3 remain DEFERRED by design; Pro out of OSS scope |

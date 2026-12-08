@@ -226,6 +226,7 @@ Automated or agent-dispatched model access MUST respect budget ceilings, routing
 - **Inspirado por:** GitHub Spec-Kit Constitution System
 - **Gates implementados em:** `.aiox-core/development/tasks/`
 - **Checklists relacionados:** `.aiox-core/product/checklists/`
+- **Artigos XI–XII (proveniência):** [CORE-SUPER-UPDATE epic](../docs/framework/epics/core-super-update/EPIC-CORE-SUPER-UPDATE.md) · Wave E architecture ([ARCHITECTURE-WAVE-E](../docs/framework/epics/core-super-update/ARCHITECTURE-WAVE-E.md)) — lineage hub (Model Governance), enterprise numbering explicitly excluded (see epic §Wave E)
 
 ---
 
