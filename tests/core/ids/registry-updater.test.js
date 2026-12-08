@@ -296,6 +296,25 @@ describe('RegistryUpdater', () => {
       const afterAgain = readRegistry();
       expect(Object.keys(afterAgain.entities.modules || {}).sort()).toEqual(ids.sort());
     });
+
+    it('does not rewrite the registry file when only volatile timestamps would change', async () => {
+      // Regression: pre-push hook dirtied the tree on every push by rewriting
+      // lastUpdated/lastVerified even when the batch had no effective change.
+      const updater = createUpdater();
+      const filePath = createTempFile(
+        '.aiox-core/development/tasks/stable-dirt-check.md',
+        '# Stable Dirt Check\n\n## Purpose\nByte-identical redrive guard.\n',
+      );
+
+      await updater.processChanges([{ action: 'add', filePath }]);
+      const seed = fs.readFileSync(TEMP_REGISTRY, 'utf8');
+
+      const updater2 = createUpdater();
+      const result = await updater2.processChanges([{ action: 'change', filePath }]);
+
+      expect(result.updated).toBe(0);
+      expect(fs.readFileSync(TEMP_REGISTRY, 'utf8')).toBe(seed);
+    });
   });
 
   describe('File modification handling (AC: 3)', () => {
