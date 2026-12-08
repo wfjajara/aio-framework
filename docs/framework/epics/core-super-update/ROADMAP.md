@@ -38,7 +38,7 @@ Windows `ECOMPROMISED` (#773): docs + `aiox install` hint + doctor `windows-npx-
 | Item | Disposition |
 |------|-------------|
 | D3 parity smoke extensions | Optional backlog — precondition re-checked 2026-12-08: `npm run validate:parity` ✅ PASS (12 checks), no drift gap → condition not met, no extension warranted |
-| D4 context-optimizer skill | Optional backlog — needs hub/enterprise source read + new story (skill port); zero refs in OSS today |
+| D4 context-optimizer skill | 📝 Story ready ([STORY-CORE-SU.D4](./STORY-CORE-SU.D4-CONTEXT-OPTIMIZER.md)) — blocked: hub/enterprise source trees absent on this host (verified 2026-12-08); no content fabricated (Art. IV) |
 | D5 three-brain | DEFERRED by design (architect decision to un-defer) |
 | E3 constitution cross-links | ✅ Done 2026-12-08 (constitution ↔ epic/ARCH-E provenance) |
 | E4 governance-pipeline skill | DEFERRED by design (architect decision to un-defer) |
