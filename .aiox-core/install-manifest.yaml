@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-08T18:25:59.375Z"
+generated_at: "2026-12-08T18:42:10.388Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1172
 files:
@@ -809,9 +809,9 @@ files:
     type: core
     size: 8096
   - path: core/ids/registry-updater.js
-    hash: sha256:03796d08d25601c53a3e56bc1ac54fded33bd1a5a62d7ade1c0d2d430d5f7001
+    hash: sha256:6aeb292c26cc7f418bc193142807ab27383a7bba87e1912c1b1f93026bd371c0
     type: core
-    size: 27122
+    size: 27783
   - path: core/ids/verification-gate.js
     hash: sha256:96050661c90fa52bfc755911d02c9194ec35c00e71fc6bbc92a13686dd53bb91
     type: core
@@ -1393,7 +1393,7 @@ files:
     type: data
     size: 9590
   - path: data/entity-registry.yaml
-    hash: sha256:cf35baeeda6eeb72edc44b473cf9f6c972681209926d351045e54ac75ec04bb7
+    hash: sha256:2e77cb34d7c7353d2b821faa75dc5161135bb4378063054fb8040b7da216d357
     type: data
     size: 596246
   - path: data/learned-patterns.yaml
@@ -1765,9 +1765,9 @@ files:
     type: script
     size: 23410
   - path: development/scripts/populate-entity-registry.js
-    hash: sha256:a002c5e58339379687889186a6d3a1aa7c92e016145354d486116e828aa1f410
+    hash: sha256:39318f22792b2074a86d496f4779162ea223fdb229fc2bb0ba478b754dafe30e
     type: script
-    size: 32758
+    size: 33708
   - path: development/scripts/refactoring-suggester.js
     hash: sha256:d50ea6b609c9cf8385979386fee4b4385d11ebcde15460260f66d04c705f6cd9
     type: script

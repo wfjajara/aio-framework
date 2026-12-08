@@ -105,12 +105,29 @@ async function main() {
   }
 
   try {
+    const registryPath = path.resolve(REPO_ROOT, '.aiox-core/data/entity-registry.yaml');
+    const before = require('fs').existsSync(registryPath)
+      ? require('fs').readFileSync(registryPath, 'utf8')
+      : null;
+
     const { RegistryUpdater } = require(path.resolve(REPO_ROOT, '.aiox-core/core/ids/registry-updater.js'));
     const updater = new RegistryUpdater();
     const result = await updater.processChanges(changes);
 
     if (result.updated > 0) {
-      console.log(`[IDS-Hook] Registry synced: ${result.updated} entities updated before push.`);
+      const after = require('fs').readFileSync(registryPath, 'utf8');
+      const stripVolatile = (s) =>
+        String(s || '')
+          .replace(/lastUpdated:.*$/gm, 'lastUpdated:')
+          .replace(/lastVerified:.*$/gm, 'lastVerified:');
+      if (before !== null && stripVolatile(before) === stripVolatile(after)) {
+        // Only volatile timestamps changed — restore the committed content so
+        // the push leaves a clean tree (registry already matches HEAD here).
+        require('fs').writeFileSync(registryPath, before, 'utf8');
+        console.log('[IDS-Hook] Registry already in sync; timestamp-only drift reverted.');
+      } else {
+        console.log(`[IDS-Hook] Registry synced: ${result.updated} entities updated before push.`);
+      }
     }
   } catch (err) {
     // Pre-push hook should warn but NOT block push

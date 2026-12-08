@@ -257,6 +257,45 @@ describe('RegistryUpdater', () => {
       expect(registry.entities.modules['errors-index']).toBeDefined();
       expect(registry.entities.modules['errors-index'].path).toBe('.aiox-core/core/errors/index.js');
     });
+
+    it('does not create phantom ids for root-level files colliding with existing basenames', async () => {
+      // Regression: pre-push hook created '..-core-config' / '.aiox-core-core-config'
+      // for .aiox-core/core-config.yaml when 'core-config' already existed (doctor check).
+      const baseReg = getBaseRegistry();
+      baseReg.entities.modules = {
+        'core-config': {
+          path: '.aiox-core/core/doctor/checks/core-config.js',
+          type: 'module',
+          purpose: 'Doctor core-config check',
+          keywords: ['core-config'],
+          usedBy: [],
+          dependencies: [],
+          adaptability: { score: 0.4, constraints: [], extensionPoints: [] },
+          checksum: 'sha256:4444444444444444444444444444444444444444444444444444444444444444',
+          lastVerified: '2026-02-08T00:00:00Z',
+        },
+      };
+      createTempRegistry(baseReg);
+
+      const updater = createUpdater();
+      const filePath = createTempFile('.aiox-core/core-config.yaml', 'boundary:\n  frameworkProtection: true\n');
+
+      const result = await updater.processChanges([{ action: 'change', filePath }]);
+
+      expect(result.updated).toBe(1);
+
+      const registry = readRegistry();
+      const ids = Object.keys(registry.entities.modules || {});
+      expect(ids.some((id) => id.startsWith('.') || id.startsWith('-'))).toBe(false);
+      expect(registry.entities.modules['core-config'].path).toBe('.aiox-core/core/doctor/checks/core-config.js');
+      expect(registry.entities.modules['core-config-2'].path).toBe('.aiox-core/core-config.yaml');
+
+      // Idempotent: a second identical change must not duplicate or mutate.
+      const again = await updater.processChanges([{ action: 'change', filePath }]);
+      expect(again.updated).toBe(0);
+      const afterAgain = readRegistry();
+      expect(Object.keys(afterAgain.entities.modules || {}).sort()).toEqual(ids.sort());
+    });
   });
 
   describe('File modification handling (AC: 3)', () => {

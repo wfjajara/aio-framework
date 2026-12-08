@@ -347,7 +347,19 @@ class RegistryUpdater {
       registry.entities[category] = {};
     }
 
-    const resolvedEntityId = resolveEntityId(absPath, config, registry.entities[category], this._repoRoot);
+    let resolvedEntityId = resolveEntityId(absPath, config, registry.entities[category], this._repoRoot);
+    // Idempotent create: if an entity with this exact path already exists
+    // (e.g. under its bare id), update it in place instead of writing a
+    // second scoped copy — the pre-push hook must never duplicate entities.
+    // Compare normalized paths (Windows separators/case) to be safe.
+    const normalizePath = (p) => String(p || '').replace(/\\/g, '/').toLowerCase();
+    const targetPath = normalizePath(relPath);
+    const existingByPath = Object.entries(registry.entities[category]).find(
+      ([, entity]) => entity && normalizePath(entity.path) === targetPath,
+    );
+    if (existingByPath) {
+      resolvedEntityId = existingByPath[0];
+    }
     const keywords = extractKeywords(absPath, content);
     const purpose = extractPurpose(content, absPath);
     const dependencies = detectDependencies(content, resolvedEntityId, false, absPath);

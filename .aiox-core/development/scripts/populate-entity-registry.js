@@ -86,8 +86,20 @@ function extractEntityId(filePath) {
 }
 
 function toScopedEntityId(filePath, config, repoRoot = REPO_ROOT) {
-  const baseRoot = path.resolve(repoRoot, config.basePath);
-  const relativeToBase = path.relative(baseRoot, filePath).replace(/\\/g, '/');
+  const fallbackId = extractEntityId(filePath);
+
+  // Anchor scope to the repo-relative path. path.relative from a category
+  // basePath can yield '../...' when the file sits outside the base (or when
+  // symlinks resolved differently), producing phantom ids like '..-core-config'.
+  const relFromRepo = path.relative(path.resolve(repoRoot), path.resolve(filePath)).replace(/\\/g, '/');
+  if (!relFromRepo || relFromRepo.startsWith('..') || path.isAbsolute(relFromRepo)) {
+    return fallbackId;
+  }
+
+  const basePath = String(config.basePath || '').replace(/\\/g, '/').replace(/\/+$/, '');
+  const relativeToBase = basePath && relFromRepo.startsWith(`${basePath}/`)
+    ? relFromRepo.slice(basePath.length + 1)
+    : relFromRepo;
   const withoutExt = relativeToBase.replace(/\.[^.]+$/, '');
   const scopedId = withoutExt
     .split('/')
@@ -96,7 +108,15 @@ function toScopedEntityId(filePath, config, repoRoot = REPO_ROOT) {
     .replace(/[^a-zA-Z0-9._-]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-  return scopedId || extractEntityId(filePath);
+  // Scoped ids derived from paths outside the category base (e.g. repo-root
+  // files like .aiox-core/core-config.yaml) start with '.' — never emit those;
+  // the bare id is the only sane identifier there (collisions get suffixed
+  // by resolveEntityId instead).
+  if (!scopedId || scopedId.startsWith('.') || scopedId.startsWith('-')) {
+    return fallbackId;
+  }
+
+  return scopedId || fallbackId;
 }
 
 function resolveEntityId(filePath, config, existingEntities = {}, repoRoot = REPO_ROOT) {
