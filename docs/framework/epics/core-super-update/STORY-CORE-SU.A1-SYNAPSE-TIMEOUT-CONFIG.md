@@ -80,7 +80,7 @@ Gate: **PASS**
 
 - [x] ACs met (implementation + tests + docs)
 - [x] Tests green (`tests/synapse/engine.test.js`, hook-runtime)
-- [ ] #798 closed with PR link (after push/merge)
+- [x] #798 closed with PR link (after push/merge) — closed 2026-07-09 via #801 (https://github.com/SynkraAI/aiox-core/issues/798); verified 2026-12-08
 - [x] No machine-absolute paths
 
 ## Change Log

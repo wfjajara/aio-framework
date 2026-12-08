@@ -60,7 +60,7 @@ Gate: **PASS**
 
 - [x] ACs met  
 - [x] Status Done  
-- [ ] #773 closed on GitHub (after PR merge)  
+- [x] #773 closed on GitHub (after PR merge) — closed 2026-07-09 via #801 (https://github.com/SynkraAI/aiox-core/issues/773); verified 2026-12-08  
 
 ## Change Log
 
