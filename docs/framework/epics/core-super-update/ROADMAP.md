@@ -39,11 +39,11 @@ Windows `ECOMPROMISED` (#773): docs + `aiox install` hint + doctor `windows-npx-
 |------|-------------|
 | D3 parity smoke extensions | Optional backlog — precondition re-checked 2026-12-08: `npm run validate:parity` ✅ PASS (12 checks), no drift gap → condition not met, no extension warranted |
 | D4 context-optimizer skill | 📝 Story ready ([STORY-CORE-SU.D4](./STORY-CORE-SU.D4-CONTEXT-OPTIMIZER.md)) — blocked: hub/enterprise source trees absent on this host (verified 2026-12-08); no content fabricated (Art. IV) |
-| D5 three-brain | DEFERRED by design (architect decision to un-defer) |
+| D5 three-brain | 📝 Story drafted ([STORY-CORE-SU.D5](./STORY-CORE-SU.D5-THREE-BRAIN.md)) — still DEFERRED: needs @architect un-defer + hub source (absent 2026-12-08) |
 | E3 constitution cross-links | ✅ Done 2026-12-08 (constitution ↔ epic/ARCH-E provenance) |
-| E4 governance-pipeline skill | DEFERRED by design (architect decision to un-defer) |
+| E4 governance-pipeline skill | 📝 Story drafted ([STORY-CORE-SU.E4](./STORY-CORE-SU.E4-GOVERNANCE-PIPELINE.md)) — still DEFERRED: needs @architect un-defer (skill-only re-scope per ARCH-E §4) + source (absent 2026-12-08) |
 | F2 doctor heuristic | ✅ Done 2026-12-08 — `git-hooks` check now verifies core.hooksPath activation (advisory WARN) |
-| F3 theme-resolver | DEFERRED by design (architect decision to un-defer) |
+| F3 theme-resolver | 📝 Story drafted ([STORY-CORE-SU.F3](./STORY-CORE-SU.F3-THEME-RESOLVER.md)) — still DEFERRED: scope undefined, needs @architect definition + source (absent 2026-12-08) |
 | Pro submodule (`pro/`) | Private repo `SynkraAI/aiox-pro` inaccessible from this host (unauthenticated) — out of OSS scope |
 | Version `.codex/` | Blocked until path hardening |
 
