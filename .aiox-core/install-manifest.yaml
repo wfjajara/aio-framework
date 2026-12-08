@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-08T18:42:10.388Z"
+generated_at: "2026-12-08T19:14:25.614Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1172
 files:
@@ -809,9 +809,9 @@ files:
     type: core
     size: 8096
   - path: core/ids/registry-updater.js
-    hash: sha256:6aeb292c26cc7f418bc193142807ab27383a7bba87e1912c1b1f93026bd371c0
+    hash: sha256:a577aefd0058a7d003fa2316bf42008f8cd49e226d8d7e26c862dbfd7c0476df
     type: core
-    size: 27783
+    size: 28664
   - path: core/ids/verification-gate.js
     hash: sha256:96050661c90fa52bfc755911d02c9194ec35c00e71fc6bbc92a13686dd53bb91
     type: core
@@ -1393,7 +1393,7 @@ files:
     type: data
     size: 9590
   - path: data/entity-registry.yaml
-    hash: sha256:2e77cb34d7c7353d2b821faa75dc5161135bb4378063054fb8040b7da216d357
+    hash: sha256:134b9158b55f2763ca76f6619c78bb0c1ba07da825b75a299a900570cd4656ed
     type: data
     size: 596246
   - path: data/learned-patterns.yaml

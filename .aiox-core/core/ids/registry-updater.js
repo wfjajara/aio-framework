@@ -309,6 +309,8 @@ class RegistryUpdater {
           this._refreshDerivedDependencyFields(registry, changedEntities);
           registry.metadata.lastUpdated = new Date().toISOString();
           registry.metadata.entityCount = this._countEntities(registry);
+          // _writeRegistry preserves the on-disk content when only volatile
+          // timestamps differ (no effective change) — see its guard.
           this._writeRegistry(registry);
         }
       });
@@ -537,6 +539,24 @@ class RegistryUpdater {
       noRefs: true,
       sortKeys: false,
     });
+
+    // Timestamp-noise guard: if the only differences vs the on-disk content
+    // are volatile fields (lastUpdated/lastVerified), keep the existing file
+    // byte-for-byte so git hooks never dirty the tree with clock churn.
+    try {
+      if (this._registryPath && fs.existsSync(this._registryPath)) {
+        const existing = fs.readFileSync(this._registryPath, 'utf8');
+        const stripVolatile = (s) =>
+          String(s || '')
+            .replace(/lastUpdated:.*$/gm, 'lastUpdated:')
+            .replace(/lastVerified:.*$/gm, 'lastVerified:');
+        if (stripVolatile(existing) === stripVolatile(yamlStr)) {
+          return existing;
+        }
+      }
+    } catch {
+      // Fall through and write normally
+    }
 
     const dir = path.dirname(this._registryPath);
     if (!fs.existsSync(dir)) {
