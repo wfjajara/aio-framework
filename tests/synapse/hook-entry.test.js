@@ -17,8 +17,11 @@ const os = require('os');
 jest.setTimeout(15000);
 
 const HOOK_PATH = path.resolve(__dirname, '../../.claude/hooks/synapse-engine.cjs');
-const HOOK_SPAWN_PERFORMANCE_BUDGET_MS = 3000;
-const HOOK_MISSING_SYNAPSE_BUDGET_MS = 2200;
+// Perf budgets are wall-clock and degrade under full-suite parallel contention
+// on Windows hosts; non-CI local runs get a 3x factor over the base budgets.
+const HOOK_PERF_FACTOR = process.env.CI === 'true' ? 1 : 3;
+const HOOK_SPAWN_PERFORMANCE_BUDGET_MS = 3000 * HOOK_PERF_FACTOR;
+const HOOK_MISSING_SYNAPSE_BUDGET_MS = 2200 * HOOK_PERF_FACTOR;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -30,7 +33,10 @@ const HOOK_MISSING_SYNAPSE_BUDGET_MS = 2200;
  * @param {number} [timeout=5000] - Process timeout in ms
  * @returns {Promise<{stdout: string, stderr: string, code: number}>}
  */
-function runHook(stdinData, timeout = 5000) {
+// Spawn timeout follows the same non-CI 3x contention factor as the perf budgets.
+const HOOK_SPAWN_TIMEOUT_MS = 5000 * HOOK_PERF_FACTOR;
+
+function runHook(stdinData, timeout = HOOK_SPAWN_TIMEOUT_MS) {
   return new Promise((resolve) => {
     const proc = spawn('node', [HOOK_PATH], {
       timeout,

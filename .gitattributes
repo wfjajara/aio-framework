@@ -22,6 +22,7 @@
 *.svg text eol=lf
 *.txt text eol=lf
 *.csv text eol=lf
+*.toml text eol=lf
 
 # Shell scripts should use LF (Unix style)
 *.sh text eol=lf
