@@ -5,6 +5,41 @@ All notable changes to Synkra AIOX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.4.1] - 2026-08-15
+
+### Changed
+
+- **release:** sync full version lockstep set to 5.4.1 (#830) — version-field-only bump across root, internal and compat manifests plus lockfile and install manifest. No functional changes from 5.4.0.
+
+## [5.4.0] - 2026-08-15
+
+### Added
+
+- **grok:** full Grok Build compatibility + installer surface (#822).
+- **pro:** EPIC-PRO-17 seat hygiene client and CLI (#799).
+
+### Fixed
+
+- **core:** shell-level visual-terminal guard in pm.sh spawn_terminal (#805).
+- **installer:** surface real npm errors and stop leaking reg.exe stderr in Pro install (#823).
+
+## [5.3.0] - 2026-07-11
+
+### Added
+
+- **core:** CORE-SUPER-UPDATE — OSS harvest, Waves 0–F required scope (#801).
+- Optimized AIOX agents and skills for Grok Build (#800).
+
+### Fixed
+
+- Align Pro install machine fingerprint (#781).
+- **core:** harden core super update governance and lifecycle (#802).
+- **installer:** resolve npm CLI when launched via npx (#778).
+
+### Maintenance
+
+- **release:** unblock 5.3.0 — version lockstep sync + npm-publish chaining (#804).
+
 ## [5.2.9] - 2026-05-21
 
 ### Fixed

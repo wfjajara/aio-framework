@@ -6,16 +6,16 @@
 
 Guide for integrating AIOX with supported IDEs and AI development platforms.
 
-**Version:** 4.2.11
-**Last Updated:** 2026-02-16
+**Version:** 5.4.1
+**Last Updated:** 2026-12-08
 
 ---
 
-## Compatibility Contract (AIOX 4.2.11)
+## Compatibility Contract (AIOX 5.4.1)
 
 The IDE matrix is enforced by a versioned contract:
 
-- Contract file: `.aiox-core/infrastructure/contracts/compatibility/aiox-4.2.11.yaml`
+- Contract file: `.aiox-core/infrastructure/contracts/compatibility/aiox-4.0.4.yaml`
 - Validator: `npm run validate:parity`
 
 If matrix claims in this document diverge from validator results, parity validation fails.
@@ -26,7 +26,7 @@ If matrix claims in this document diverge from validator results, parity validat
 
 AIOX supports multiple AI-powered development platforms. Choose the one that best fits your workflow.
 
-### Quick Status Matrix (AIOX 4.2.11)
+### Quick Status Matrix (AIOX 5.4.1)
 
 | IDE/CLI | Overall Status | How to Activate an Agent | Auto-Checks Before/After Actions | Workaround if Limited |
 | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ AIOX supports multiple AI-powered development platforms. Choose the one that bes
 | AntiGravity | Limited | workflow-driven activation | Not available | Use generated workflows and run validators manually |
 
 Legend:
-- `Works`: fully recommended for new users in AIOX 4.2.11.
+- `Works`: fully recommended for new users in AIOX 5.4.1.
 - `Limited`: usable with the documented workaround.
 - `Not available`: this IDE does not offer this capability; use the workaround instead.
 
@@ -476,4 +476,4 @@ npm run sync:ide:cursor
 
 ---
 
-_Synkra AIOX IDE Integration Guide v4.2.11_
+_Synkra AIOX IDE Integration Guide v5.4.1_
