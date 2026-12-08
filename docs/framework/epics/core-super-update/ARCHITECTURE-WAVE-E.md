@@ -4,8 +4,9 @@
 |-------|-------|
 | Wave | E |
 | Epic | CORE-SUPER-UPDATE |
-| Status | Accepted — E1 ✅ (XI+XII shipped, covers old E2) · E3 optional backlog · E4 DEFERRED |
+| Status | Accepted — E1 ✅ (XI+XII shipped, covers old E2) · E3 ✅ (cross-links) · E4 DEFERRED |
 | Depends | Numbering decision locked in epic (hub XI/XII) |
+| Canonical constitution | [`.aiox-core/constitution.md`](../../../../.aiox-core/constitution.md) (v1.1.0) — see its **References** for XI–XII provenance |
 
 ## 1. Goal
 
@@ -28,7 +29,7 @@ Enterprise nuance: enterprise has I–XII, with XII as Workspace Bus. Hub has I�
 |----|--------|--------|
 | E1 | Articles XI **and** XII in `.aiox-core/constitution.md` (v1.1.0) | ✅ Done |
 | E2 | Draft XII Model Governance | ✅ Merged into E1 |
-| E3 | Docs cross-links only | ⬜ Optional backlog |
+| E3 | Docs cross-links only — constitution ↔ epic/ARCH-E provenance (done 2026-12-08) | ✅ Done |
 | E4 | governance-pipeline skill | 🚫 DEFERRED |
 
 ## 4. Explicitly non-ported
