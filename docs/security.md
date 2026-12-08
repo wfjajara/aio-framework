@@ -8,6 +8,8 @@ We release patches for security vulnerabilities in the following versions:
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 5.4.x   | :white_check_mark: |
+| 5.3.x   | :white_check_mark: |
 | 2.1.x   | :white_check_mark: |
 | < 2.1   | :x:                |
 
