@@ -13,7 +13,7 @@ ARCH: [0](./ARCHITECTURE-WAVE-0.md) · [A](./ARCHITECTURE-WAVE-A.md) · [B](./AR
 | C Orchestration | ✅ (wave-executor = 2-way OSS↔hub; master-orch 3-way carefully) |
 | D IDE/SYNAPSE | ARCH ✅ · **D1 Done** · **D2 Done** (CORE-SU.MB) · D3–D4 optional backlog · D5 DEFERRED |
 | E Constitution | ARCH ✅ · **E1 Done** (XI+XII; no Workspace Bus MUST) · **E3 Done** (cross-links, 2026-12-08) · E4 DEFERRED |
-| F Installer | F1 ✅ · F2 optional backlog · F3 DEFERRED |
+| F Installer | F1 ✅ · **F2 Done** (git-hooks activation heuristic, 2026-12-08) · F3 DEFERRED |
 | Ops | **PM1** pm.sh real CLI ✅ |
 
 Corrections: [ANALYSIS-3WAY-CORRECTIONS.md](./ANALYSIS-3WAY-CORRECTIONS.md)
@@ -42,7 +42,7 @@ Windows `ECOMPROMISED` (#773): docs + `aiox install` hint + doctor `windows-npx-
 | D5 three-brain | DEFERRED by design (architect decision to un-defer) |
 | E3 constitution cross-links | ✅ Done 2026-12-08 (constitution ↔ epic/ARCH-E provenance) |
 | E4 governance-pipeline skill | DEFERRED by design (architect decision to un-defer) |
-| F2 doctor heuristic | Optional backlog (P2) — needs scoped story |
+| F2 doctor heuristic | ✅ Done 2026-12-08 — `git-hooks` check now verifies core.hooksPath activation (advisory WARN) |
 | F3 theme-resolver | DEFERRED by design (architect decision to un-defer) |
 | Pro submodule (`pro/`) | Private repo `SynkraAI/aiox-pro` inaccessible from this host (unauthenticated) — out of OSS scope |
 | Version `.codex/` | Blocked until path hardening |

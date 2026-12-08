@@ -199,7 +199,7 @@ E3 docs-only — ✅ done 2026-12-08. E4 governance-pipeline skill **DEFERRED**.
 | Story | Priority | Notes | Status |
 |-------|----------|-------|--------|
 | F1 Windows ECOMPROMISED #773 | **P1** | docs + install hint + doctor WARN | ✅ Done |
-| F2 doctor heuristic | P2 | optional follow-up | ⬜ Optional backlog |
+| F2 doctor heuristic | P2 | git-hooks activation heuristic (done 2026-12-08) | ✅ Done |
 | F3 theme-resolver | **DEFERRED** | | 🚫 |
 
 ---
@@ -247,7 +247,7 @@ E3 docs-only — ✅ done 2026-12-08. E4 governance-pipeline skill **DEFERRED**.
 This epic is complete for the OSS super-update PR when all of the following are true:
 
 1. Waves 0/A/B/C and stories D1/D2/E1/F1 are shipped on `feat/core-super-update-epic`.
-2. Optional items D3, D4, E3, and F2 are tracked as non-blocking backlog.
+2. Optional items D3 and D4 remain tracked as non-blocking backlog (E3 done 2026-12-08; F2 done 2026-12-08).
 3. Deferred items D5, E4, and F3 remain explicitly out of scope.
 4. Denylist, manifest, registry, diff harness, lint, typecheck, and tests pass on the final branch state.
 5. GitHub issues #773, #797, and #798 are closed only after the merge PR exists, so each close comment can cite the PR link.
