@@ -175,7 +175,9 @@ describe('Wizard IDE Flow Integration', () => {
           ).toBe(true);
         }
       }
-    });
+      // Full 7-IDE generation incl. Grok sync exceeds the default 10s timeout
+      // under parallel load (observed flake: timeout + ENOTEMPTY on cleanup).
+    }, 120000);
   });
 
   describe('Directory structure', () => {
