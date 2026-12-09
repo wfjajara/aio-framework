@@ -12,6 +12,7 @@ const {
   shouldCopyProHooks,
   HOOK_EVENT_MAP,
   DEFAULT_HOOK_CONFIG,
+  buildCanonicalHookCommand,
 } = require('../../../../../packages/installer/src/wizard/ide-config-generator');
 
 function createTempDir() {
@@ -464,7 +465,7 @@ describe('artifact-copy-pipeline (Story INS-4.3)', () => {
         const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
         expect(settings.hooks.UserPromptSubmit).toHaveLength(2);
         expect(settings.hooks.UserPromptSubmit[0].hooks[0]).toMatchObject({
-          command: 'node .aiox-core/infrastructure/templates/grok-hooks/synapse-wrapper.cjs',
+          command: buildCanonicalHookCommand('synapse-wrapper.cjs'),
           timeout: 10,
         });
         expect(settings.hooks.UserPromptSubmit[1].hooks[0]).toEqual({

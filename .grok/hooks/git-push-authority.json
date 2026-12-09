@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .aiox-core/infrastructure/templates/grok-hooks/enforce-git-push-authority.cjs",
+            "command": "node -e \"const fs=require('fs'),p=require('path'),r='.aiox-core/infrastructure/templates/grok-hooks/enforce-git-push-authority.cjs',e=[process.env.DEVIN_PROJECT_DIR,process.env.CLAUDE_PROJECT_DIR,process.env.GROK_WORKSPACE_ROOT];let f='';for(const d of e){if(d){const c=p.resolve(d,r);if(fs.existsSync(c)){f=c;break}}}if(!f){let d=process.cwd();for(;;){const c=p.join(d,r);if(fs.existsSync(c)){f=c;break}const n=p.dirname(d);if(n===d)break;d=n}}if(!f)process.exit(0);process.argv[1]=f;require(f)\"",
             "timeout": 10
           }
         ]

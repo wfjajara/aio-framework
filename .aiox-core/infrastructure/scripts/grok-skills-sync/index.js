@@ -1494,6 +1494,31 @@ function buildGrokConfigToml() {
 `;
 }
 
+/**
+ * Canonical hook command: shell-neutral and cwd-independent.
+ *
+ * Hook runners (Claude Code, Grok, Devin, Cursor compat) do not guarantee
+ * that the hook process cwd is the project root, so a relative
+ * `node .aiox-core/...` path fails with MODULE_NOT_FOUND (exit 1).
+ *
+ * This bootstrap resolves the entrypoint via project-dir env vars
+ * (DEVIN_PROJECT_DIR / CLAUDE_PROJECT_DIR / GROK_WORKSPACE_ROOT) and falls
+ * back to walking up from cwd. It contains no shell expansions ($, backticks,
+ * %VAR%), so it behaves identically under sh, cmd, PowerShell and pwsh.
+ * If the entrypoint cannot be found the hook exits 0 silently (fail-open).
+ */
+function buildCanonicalHookCommand(entryPoint) {
+  const rel = `.aiox-core/infrastructure/templates/grok-hooks/${entryPoint}`;
+  const script =
+    `const fs=require('fs'),p=require('path'),r='${rel}',` +
+    'e=[process.env.DEVIN_PROJECT_DIR,process.env.CLAUDE_PROJECT_DIR,process.env.GROK_WORKSPACE_ROOT];' +
+    "let f='';for(const d of e){if(d){const c=p.resolve(d,r);if(fs.existsSync(c)){f=c;break}}}" +
+    'if(!f){let d=process.cwd();for(;;){const c=p.join(d,r);if(fs.existsSync(c)){f=c;break}' +
+    'const n=p.dirname(d);if(n===d)break;d=n}}' +
+    'if(!f)process.exit(0);process.argv[1]=f;require(f)';
+  return `node -e "${script}"`;
+}
+
 function buildGrokPushAuthorityHookJson() {
   return `${JSON.stringify(
     {
@@ -1504,7 +1529,7 @@ function buildGrokPushAuthorityHookJson() {
             hooks: [
               {
                 type: 'command',
-                command: 'node .aiox-core/infrastructure/templates/grok-hooks/enforce-git-push-authority.cjs',
+                command: buildCanonicalHookCommand('enforce-git-push-authority.cjs'),
                 timeout: 10,
               },
             ],
@@ -1527,7 +1552,7 @@ function buildGrokSynapseHookJson() {
             hooks: [
               {
                 type: 'command',
-                command: 'node .aiox-core/infrastructure/templates/grok-hooks/synapse-wrapper.cjs',
+                command: buildCanonicalHookCommand('synapse-wrapper.cjs'),
                 timeout: 10,
               },
             ],
@@ -1549,7 +1574,7 @@ function buildGrokPrecompactHookJson() {
             hooks: [
               {
                 type: 'command',
-                command: 'node .aiox-core/infrastructure/templates/grok-hooks/precompact-wrapper.cjs',
+                command: buildCanonicalHookCommand('precompact-wrapper.cjs'),
                 timeout: 10,
               },
             ],
@@ -1737,6 +1762,7 @@ module.exports = {
   buildManagedManifest,
   readManagedManifest,
   buildGrokConfigToml,
+  buildCanonicalHookCommand,
   buildGrokPushAuthorityHookJson,
   grokSkillIdFromDevSkill,
   getSkillId,

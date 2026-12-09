@@ -993,6 +993,33 @@ async function copyClaudeNativeAgentsFolder(projectRoot) {
 }
 
 /**
+ * Canonical hook command: shell-neutral and cwd-independent.
+ *
+ * Hook runners (Claude Code, Grok, Devin, Cursor compat) do not guarantee
+ * that the hook process cwd is the project root, so a relative
+ * `node .aiox-core/...` path fails with MODULE_NOT_FOUND (exit 1).
+ *
+ * This bootstrap resolves the entrypoint via project-dir env vars
+ * (DEVIN_PROJECT_DIR / CLAUDE_PROJECT_DIR / GROK_WORKSPACE_ROOT) and falls
+ * back to walking up from cwd. It contains no shell expansions ($, backticks,
+ * %VAR%), so it behaves identically under sh, cmd, PowerShell and pwsh.
+ * If the entrypoint cannot be found the hook exits 0 silently (fail-open).
+ * Keep in sync with buildCanonicalHookCommand in
+ * .aiox-core/infrastructure/scripts/grok-skills-sync/index.js.
+ */
+function buildCanonicalHookCommand(entryPoint) {
+  const rel = `.aiox-core/infrastructure/templates/grok-hooks/${entryPoint}`;
+  const script =
+    `const fs=require('fs'),p=require('path'),r='${rel}',` +
+    'e=[process.env.DEVIN_PROJECT_DIR,process.env.CLAUDE_PROJECT_DIR,process.env.GROK_WORKSPACE_ROOT];' +
+    "let f='';for(const d of e){if(d){const c=p.resolve(d,r);if(fs.existsSync(c)){f=c;break}}}" +
+    'if(!f){let d=process.cwd();for(;;){const c=p.join(d,r);if(fs.existsSync(c)){f=c;break}' +
+    'const n=p.dirname(d);if(n===d)break;d=n}}' +
+    'if(!f)process.exit(0);process.argv[1]=f;require(f)';
+  return `node -e "${script}"`;
+}
+
+/**
  * BUG-4 fix (INS-1) + MIS-3.1: Create .claude/settings.local.json with hook registration
  * Creates or merges hook entries into settings.local.json using HOOK_EVENT_MAP
  * to register each hook under its correct Claude Code event.
@@ -1062,10 +1089,13 @@ async function createClaudeSettingsLocal(projectRoot) {
       canonicalEntryPoint || hookFileName,
     );
     const hasCanonicalHook = Boolean(canonicalEntryPoint) && await fs.pathExists(canonicalHookPath);
-    // Shared relative commands let Grok deduplicate native and Claude-compatible definitions.
+    // Canonical hooks use a cwd-independent bootstrap so the command works no
+    // matter which directory the hook runner executes it from. The identical
+    // command string in .claude settings and .grok/hooks lets Grok deduplicate
+    // native and Claude-compatible definitions.
     let hookCommand;
     if (hasCanonicalHook) {
-      hookCommand = `node .aiox-core/infrastructure/templates/grok-hooks/${canonicalEntryPoint}`;
+      hookCommand = buildCanonicalHookCommand(canonicalEntryPoint);
     } else if (isWindows) {
       hookCommand = `node "${hookFilePath.replace(/\\/g, '\\\\')}"`;
     } else {
@@ -1538,6 +1568,7 @@ module.exports = {
   linkGeminiExtension,
   HOOK_EVENT_MAP,
   DEFAULT_HOOK_CONFIG,
+  buildCanonicalHookCommand,
   // Internal helpers exported for testing
   _testing: {
     isNonInteractive,

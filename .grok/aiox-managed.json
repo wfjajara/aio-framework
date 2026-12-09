@@ -145,7 +145,7 @@
     {
       "path": "hooks/git-push-authority.json",
       "mode": "full",
-      "sha256": "fbfead91b226cd98553c87cbfecbec9c5539e67ed8b26a1cbee45873236972d1"
+      "sha256": "66c3e6b136af713705c6a2151457bc7bd99b7c4727bc3043790983835f4b65ee"
     },
     {
       "path": "hooks/precompact-session-digest.cjs",
@@ -160,7 +160,7 @@
     {
       "path": "hooks/precompact.json",
       "mode": "full",
-      "sha256": "2b8a1a654cf7b4dae30982be3654169fb5edda5da04e0267dbf5746501995c1c"
+      "sha256": "302cf1da14bb5b2fad2d0e44b8d20def7658238cfaf4111f4e7ddb85f4e73e49"
     },
     {
       "path": "hooks/synapse-engine.cjs",
@@ -170,7 +170,7 @@
     {
       "path": "hooks/synapse-prompt.json",
       "mode": "full",
-      "sha256": "2cce1157e456b441da1d6341d17f0952a37f54cab5f6d305dac0ba183b74d9e1"
+      "sha256": "73a34c2b34dd4ab991f51a37cb57f5dc9bc58ced898cc38349d79adfdcecb0c1"
     },
     {
       "path": "hooks/synapse-wrapper.cjs",
