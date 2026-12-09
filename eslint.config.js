@@ -78,6 +78,9 @@ module.exports = [
       '.aiox-test/**',
       'tests/**/temp-*/',
       'tests/**/temp-*/**',
+      // Vendored reference clone (not part of the framework)
+      'paperclip/',
+      'paperclip/**',
     ],
   },
 
