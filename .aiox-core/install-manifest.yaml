@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-08T19:34:34.268Z"
+generated_at: "2026-12-09T02:54:35.697Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1172
 files:
@@ -1393,7 +1393,7 @@ files:
     type: data
     size: 9590
   - path: data/entity-registry.yaml
-    hash: sha256:94c905697f244c44b3738efe2a4630974edf42e547944a9d7a631ad96261fac3
+    hash: sha256:0da9b75596298d2a845fa44fad1def3672fb96db42093ae01c4f462c8cacd126
     type: data
     size: 596246
   - path: data/learned-patterns.yaml
@@ -3349,9 +3349,9 @@ files:
     type: script
     size: 38453
   - path: infrastructure/scripts/grok-skills-sync/index.js
-    hash: sha256:0ca8dfe11dfe569562ce9e4f2f44a63a514c8bbaa74033b8b35c13b24016e962
+    hash: sha256:49d35c05b256b78228d7b559d4b6e5ca55ff3a353c470808a2e99a52017fd23b
     type: script
-    size: 57636
+    size: 58891
   - path: infrastructure/scripts/grok-skills-sync/README.md
     hash: sha256:b3106dc8eba5241b695c9d19958cb767c0b7a87e320a3527322db2d2db59a715
     type: script

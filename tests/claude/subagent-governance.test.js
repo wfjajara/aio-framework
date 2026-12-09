@@ -122,16 +122,24 @@ describe('Claude native subagent governance', () => {
       .flatMap(entry => entry.hooks || [])
       .map(hook => hook.command);
 
-    expect(commands).toEqual(expect.arrayContaining([
-      'node .aiox-core/infrastructure/templates/grok-hooks/synapse-wrapper.cjs',
-      'node .aiox-core/infrastructure/templates/grok-hooks/precompact-wrapper.cjs',
-      'node .aiox-core/infrastructure/templates/grok-hooks/enforce-git-push-authority.cjs',
-    ]));
+    // Commands are cwd-independent `node -e` bootstraps: hook runners do not
+    // guarantee cwd = project root, so relative `node .aiox-core/...` paths
+    // fail with MODULE_NOT_FOUND (exit 1).
+    for (const entryPoint of [
+      'synapse-wrapper.cjs',
+      'precompact-wrapper.cjs',
+      'enforce-git-push-authority.cjs',
+    ]) {
+      expect(commands).toContainEqual(
+        expect.stringContaining(`.aiox-core/infrastructure/templates/grok-hooks/${entryPoint}`),
+      );
+    }
 
     for (const command of commands) {
-      expect(command).not.toContain('CLAUDE_PROJECT_DIR');
-      expect(command).not.toContain('${');
-      expect(command).toMatch(/^node \.aiox-core\/infrastructure\/templates\/grok-hooks\/[-a-z]+\.cjs$/);
+      expect(command).toMatch(/^node -e "/);
+      // Shell-neutral: no $, backticks or %VAR% expansion — identical under
+      // sh, cmd, PowerShell and pwsh.
+      expect(command).not.toMatch(/[$`%]/);
     }
   });
 
