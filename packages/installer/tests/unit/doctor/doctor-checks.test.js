@@ -11,6 +11,10 @@ const fs = require('fs');
 
 // Mock fs for controlled test scenarios
 jest.mock('fs');
+// Mock child_process: git-hooks check resolves core.hooksPath via execSync (F2 heuristic)
+jest.mock('child_process', () => ({ execSync: jest.fn() }));
+
+const { execSync } = require('child_process');
 
 const nodeVersionCheck = require('../../../../../.aiox-core/core/doctor/checks/node-version');
 const npmPackagesCheck = require('../../../../../.aiox-core/core/doctor/checks/npm-packages');
@@ -213,8 +217,18 @@ describe('entity-registry check', () => {
 describe('git-hooks check', () => {
   it('should PASS when both hooks exist', async () => {
     fs.existsSync.mockReturnValue(true);
+    // F2 heuristic: PASS requires core.hooksPath resolving to the husky shim dir
+    execSync.mockReturnValue('.husky/_');
     const result = await gitHooksCheck.run(mockContext);
     expect(result.status).toBe('PASS');
+  });
+
+  it('should WARN when hooks exist but core.hooksPath is unset (F2 heuristic)', async () => {
+    fs.existsSync.mockReturnValue(true);
+    execSync.mockReturnValue('');
+    const result = await gitHooksCheck.run(mockContext);
+    expect(result.status).toBe('WARN');
+    expect(result.message).toContain('core.hooksPath is unset');
   });
 
   it('should WARN when .husky directory missing', async () => {

@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-09T02:54:35.697Z"
+generated_at: "2026-12-09T03:26:25.446Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1172
 files:
@@ -329,7 +329,7 @@ files:
     type: core
     size: 2092
   - path: core/doctor/checks/git-hooks.js
-    hash: sha256:25c36d0481d39a15afd239329bfd7da4b9588d1904f59357034a672c969b359c
+    hash: sha256:85531e8555433854deb106288af2aad8b054c1482940d6e171877dcf4bd2d080
     type: core
     size: 2927
   - path: core/doctor/checks/graph-dashboard.js
@@ -1393,7 +1393,7 @@ files:
     type: data
     size: 9590
   - path: data/entity-registry.yaml
-    hash: sha256:0da9b75596298d2a845fa44fad1def3672fb96db42093ae01c4f462c8cacd126
+    hash: sha256:ff70738291b3866633351594234079a618a65d796848df596c0d182fadcd02cc
     type: data
     size: 596246
   - path: data/learned-patterns.yaml

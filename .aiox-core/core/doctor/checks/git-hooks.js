@@ -87,7 +87,7 @@ async function run(context) {
       status: 'WARN',
       message:
         `core.hooksPath '${hooksPath}' does not resolve to the husky shim dir ` +
-        `(.husky/_) or shim is missing — hooks may not run.`,
+        '(.husky/_) or shim is missing — hooks may not run.',
       fixCommand: 'npx husky',
     };
   }
