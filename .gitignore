@@ -389,3 +389,6 @@ build/
 .claude/skills/aios-*/
 .vercel
 .env*.local
+
+# Vendored reference clones (local only)
+paperclip/
