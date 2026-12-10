@@ -222,3 +222,13 @@ O usuário autorizou o item 1 ("commitar/pushar as correções locais", escopo @
 
 - A `main` local está **7 commits à frente** da `origin/main` (trabalho prévio de tests/hooks/docker, zero sobreposição com estes paths — verificado). Para não publicar commits fora do escopo autorizado, as correções foram isoladas num branch próprio criado a partir da `origin/main`: **`fix/github-audit-remediation-2026-12-10`**, com um único commit contendo apenas os arquivos acima, enviado para `origin` e submetido a **PR para `main`** (CI valida os workflows; merge é decisão posterior — nenhum merge foi feito).
 - Antes do envio, a **URL do webhook do `gpt-openbot-bridge` foi redigida** nos três docs (o path continha UUID/segredo): `https://signal.openbot.run/v1/webhooks/***REDACTED***`. Nenhum valor de secret/variável consta nos arquivos (apenas nomes).
+
+
+## Correção pós-push — alertas Dependabot gerados assincronamente (2026-12-10)
+
+O primeiro reprobe (minutos após os PUTs que habilitaram vulnerability alerts) encontrou o SBOM gerado, mas os alertas do `aio-framework` ainda não computados (0). Após o push do branch deste PR, o GitHub concluiu a análise da dependency graph e reportou 174 vulnerabilidades na branch default; recheck paginado confirma **None alertas abertos** None (npm; pacotes mais frequentes: None).
+
+Isso **substitui** a linha do `aio-framework` na tabela "Segurança pós-remediação" acima (de 0 para None). Os demais repos foram re-checados na mesma rodada e mantêm os valores da tabela (digital-office: 4 medium/pip; prop: 7 = 1 critical + 1 high + 5 medium/npm; demais: 0).
+
+Novo item — **REM-SEC-06** `aio-framework`: atualizar dependências npm vulneráveis. Responsável: @dev (bump via PR normal ou PRs automáticos do Dependabot/security updates, já configurados) com @qa (testes). Não entra neste PR: mexer no lockfile é frente separada da remediação de CI/docs, para não misturar escopos nem quebrar o CI sem rodar a suite completa. Por quê registrar aqui: habilitar os alertas foi o que tornou o problema visível — era dívida preexistente, não regressão deste PR.
+
