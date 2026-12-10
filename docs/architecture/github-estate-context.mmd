@@ -1,0 +1,41 @@
+%% GitHub estate context — estado atual (2026-12-10)
+%% Fonte: docs/github-inventory-2026-12-10.md + docs/github-audit-2026-12-10.md
+flowchart TD
+  OWNER["Owner unico admin<br/>wfjajara"]
+
+  subgraph TODAY["Hoje — 8 repos privados, 1 admin, sem org"]
+    FW["aio-framework<br/>core / plataforma AIOX"]
+    HUB["aio-hub<br/>control plane"]
+    OFFICE["aio-digital-office<br/>produto / office"]
+    PROP["aio-prop-control-plane-dev<br/>produto / prop control plane"]
+    ATLAS["aio-visual-atlas<br/>prototipo"]
+    BRIDGE["gpt-openbot-bridge<br/>integracao OpenBot"]
+    IO["aio.io<br/>vazio — candidato a arquivar"]
+    MONEY["aiomoney<br/>2 KB — candidato a arquivar"]
+  end
+
+  subgraph EXT["Externos e plataforma"]
+    GH["GitHub<br/>Actions + billing"]
+    DROP["Dropbox<br/>sync"]
+    NOTION["Notion<br/>docs sync"]
+    OPENBOT["OpenBot<br/>signal.openbot.run"]
+    VERCEL["Vercel<br/>deploy hub + prop"]
+    DEPBOT["Dependabot<br/>PRs pin-a-pin"]
+  end
+
+  OWNER --> TODAY
+
+  FW -.->|"contratos implicitos<br/>sem versionamento"| HUB
+  FW -.->|"modulos consumidos<br/>sem contrato publicado"| PROP
+  HUB -.->|"sync Dropbox implementado<br/>duas vezes (hub + office)"| OFFICE
+  BRIDGE -.->|"webhook push<br/>23/23 runs em falha"| OPENBOT
+  HUB --> VERCEL
+  PROP --> VERCEL
+  OFFICE -.->|"secrets replicados<br/>DROPBOX_* / NOTION_*"| DROP
+  HUB -.->|"secrets replicados<br/>DROPBOX_* / NOTION_*"| DROP
+  OFFICE -.-> NOTION
+  TODAY -.->|"52 workflows<br/>sem teto de custo"| GH
+  DEPBOT -.->|"PRs #1-#5 + #8-#14<br/>sem agrupamento"| FW
+
+  classDef dormant stroke-dasharray:5 5,fill:#f9f9f9,color:#888
+  class IO,MONEY dormant
