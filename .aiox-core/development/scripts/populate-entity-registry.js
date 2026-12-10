@@ -307,7 +307,11 @@ function extractPurpose(content, filePath) {
     }
   }
 
-  return `Entity at ${path.relative(REPO_ROOT, filePath)}`;
+  // Normalize to POSIX separators: this string is written into the registry,
+  // and a Windows-generated backslash path would diverge from a Linux regen
+  // (validate-registry-determinism structural delta). Same pattern as the
+  // other path.relative call sites in this file.
+  return `Entity at ${path.relative(REPO_ROOT, filePath).replace(/\\/g, '/')}`;
 }
 
 const YAML_DEP_FIELDS = {
