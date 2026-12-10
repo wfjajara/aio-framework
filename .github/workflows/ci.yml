@@ -26,6 +26,13 @@ jobs:
   changes:
     name: Detect Changes
     runs-on: ubuntu-latest
+    # paths-filter lista os arquivos do PR via API em eventos pull_request e
+    # precisa de pull-requests: read ("Resource not accessible by integration"
+    # sem ele — visto no PR #6, run 48631590595). Escopo mínimo só neste job;
+    # o permissions top-level do workflow permanece contents: read.
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       code: ${{ steps.filter.outputs.code }}
       tests: ${{ steps.filter.outputs.tests }}
