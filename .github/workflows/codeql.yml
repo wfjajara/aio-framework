@@ -15,6 +15,11 @@ permissions:
 
 jobs:
   analyze:
+    # Gate explícito (remediação auditoria 2026-12-10): sem code scanning habilitado, toda
+    # execução termina em "configuration error" (log 48151143310). Habilitar via repo variable
+    # ENABLE_CODEQL=true somente após ativar Code scanning em Settings > Code security
+    # (em repo privado pode exigir GHAS). Sem a variável, o job é skipped em vez de falhar.
+    if: vars.ENABLE_CODEQL == 'true'
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
     strategy:

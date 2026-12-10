@@ -17,8 +17,8 @@ updates:
     labels:
       - "dependencies"
       - "automated"
-    reviewers:
-      - "SynkraAI/maintainers"
+    # reviewers removidos: a team de maintainers do upstream nao existe neste remote (wfjajara/aio-framework)
+    # (a config upstream SynkraAI/aiox-core mantém os seus próprios reviewers).
     groups:
       # Group minor and patch updates together
       minor-and-patch:
@@ -52,5 +52,5 @@ updates:
     labels:
       - "ci/cd"
       - "automated"
-    reviewers:
-      - "SynkraAI/maintainers"
+    # reviewers removidos: a team de maintainers do upstream nao existe neste remote (wfjajara/aio-framework)
+    # (a config upstream SynkraAI/aiox-core mantém os seus próprios reviewers).
