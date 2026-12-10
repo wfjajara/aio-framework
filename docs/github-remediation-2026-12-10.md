@@ -232,3 +232,9 @@ Isso **substitui** a linha do `aio-framework` na tabela "Segurança pós-remedia
 
 Novo item — **REM-SEC-06** `aio-framework`: atualizar dependências npm vulneráveis. Responsável: @dev (bump via PR normal ou PRs automáticos do Dependabot/security updates, já configurados) com @qa (testes). Não entra neste PR: mexer no lockfile é frente separada da remediação de CI/docs, para não misturar escopos nem quebrar o CI sem rodar a suite completa. Por quê registrar aqui: habilitar os alertas foi o que tornou o problema visível — era dívida preexistente, não regressão deste PR.
 
+## Atualização — PR #7 mergeado e este branch rebasado (2026-12-10)
+
+- **REM-SEC-06 executada em PR separado (#7, merge `79dda59c`)**: `package-lock.json` atualizado via `npm audit fix --package-lock-only` (0 critical / 3 high / 43 total; verificado localmente com `npm ci` + `npm audit --audit-level=critical` exit 0). O PR #7 também levou o cherry-pick do fix `pull-requests: read` do `ci.yml`.
+- **Este branch foi rebasado sobre a nova `main` (`79dda59c`)**: o commit do `ci.yml` foi corretamente pulado como já aplicado upstream; o diff deste PR segue apenas os arquivos de remediação (15). Com isso, o `Security Audit` deste PR tende a verde assim que o billing do Actions for regularizado (os checks do GitHub estão atualmente bloqueados na conta: *"recent account payments have failed…"* — nenhum run novo inicia).
+- `Entity Registry Determinism` e `Install Manifest Validation` já estavam verdes neste PR na rodada anterior (fixes de sort + separadores POSIX no populator + regens).
+
