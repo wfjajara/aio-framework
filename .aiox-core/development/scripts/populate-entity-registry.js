@@ -519,7 +519,10 @@ function scanCategory(config, verbose = false) {
   }
 
   const globPattern = path.posix.join(absBase.replace(/\\/g, '/'), config.glob);
-  const files = fg.sync(globPattern, { onlyFiles: true, absolute: true });
+  // Sort glob results: fast-glob follows filesystem enumeration order, which
+  // differs across OSes (NTFS vs ext4) and would make the output registry
+  // non-deterministic (see validate-registry-determinism).
+  const files = fg.sync(globPattern, { onlyFiles: true, absolute: true }).sort();
 
   const entities = {};
 
@@ -800,6 +803,18 @@ function populate(options = {}) {
   // comparison for self-references.
   const SELF_CHECKSUM_SENTINEL = 'sha256:<self-reference>';
   syncSelfRegistryEntry(registry, lastUpdated, SELF_CHECKSUM_SENTINEL);
+
+  // Determinism: relationships are resolved in scan order, so usedBy (and
+  // any encounter-ordered array) depends on filesystem enumeration order.
+  // Sort generated arrays so a regen on any OS produces the same structure
+  // (validate-registry-determinism compares parsed JSON, arrays included).
+  for (const categoryEntities of Object.values(allEntities)) {
+    for (const entity of Object.values(categoryEntities)) {
+      for (const field of ['dependencies', 'usedBy', 'externalDeps', 'plannedDeps', 'keywords']) {
+        if (Array.isArray(entity[field])) entity[field].sort();
+      }
+    }
+  }
 
   const yamlContent = yaml.dump(registry, {
     lineWidth: 120,
