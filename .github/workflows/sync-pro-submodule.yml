@@ -39,6 +39,7 @@ jobs:
         env:
           PRO_REMOTE_FALLBACK_URL: ${{ env.PRO_REMOTE_FALLBACK_URL }}
           PRO_SUBMODULE_TOKEN: ${{ secrets.PRO_SUBMODULE_TOKEN }}
+          PRO_PR_TOKEN: ${{ secrets.PRO_PR_TOKEN }}
         run: |
           PRO_REPO_URL=$(git config -f .gitmodules --get submodule.pro.url || true)
           if [ -z "$PRO_REPO_URL" ]; then
@@ -51,10 +52,24 @@ jobs:
             AUTH_URL="${PRO_REPO_URL/https:\/\/github.com\//https:\/\/x-access-token:${PRO_SUBMODULE_TOKEN}@github.com\/}"
           fi
 
+          if [ -z "$PRO_SUBMODULE_TOKEN" ] || [ -z "$PRO_PR_TOKEN" ]; then CONFIGURED=false; else CONFIGURED=true; fi
+          echo "configured=$CONFIGURED" >> "$GITHUB_OUTPUT"
           echo "repo_url=$PRO_REPO_URL" >> "$GITHUB_OUTPUT"
           echo "auth_url=$AUTH_URL" >> "$GITHUB_OUTPUT"
 
+      - name: Skip when pro credentials are not configured
+        if: steps.pro-remote.outputs.configured != 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          echo "::warning::PRO_SUBMODULE_TOKEN e/ou PRO_PR_TOKEN nao estao configurados como secrets deste repositorio; sync do submodulo pro ignorado (falha ruidosa em schedule desativada). Configure os secrets para reativar - valores nunca sao impressos."
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "::error::Execucao manual exige PRO_SUBMODULE_TOKEN e PRO_PR_TOKEN configurados."
+            exit 1
+          fi
+
       - name: Resolve upstream target
+        if: steps.pro-remote.outputs.configured == 'true'
         id: resolve
         env:
           INPUT_SHA: ${{ github.event.inputs.target_sha }}
