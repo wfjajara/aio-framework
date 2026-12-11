@@ -12,6 +12,7 @@
 | Executor | @dev |
 | Quality Gate | @architect |
 | Quality Gate Tools | jest, coderabbit |
+| Estimate | 8 pts (fatiado 3 + 5; revisão @sm, 2026-12-10) |
 | Architecture | [github-estate-architecture.md](../../../architecture/github-estate-architecture.md) · [github-audit-cli-spec.md](../../../architecture/github-audit-cli-spec.md) |
 
 ## Problem
@@ -149,9 +150,12 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 
 Rationale: 5 módulos novos + wrapper/dispatch; coletor com ~25 endpoints, duas paginasções (page + cursor) e probes tolerantes a erro; ~15 regras de classificação; análise estática por regex com risco de falso-positivo; renderizadores md/json determinísticos; harness de testes com `gh` mockado (a maior incerteza são os formatos reais de saída do `gh` por endpoint). Referência de porte: a feature `graph-dashboard` já existente. Sugestão ao @sm: se não couber num ciclo, fatiar em GHCLI-001a (inventory + collector + report) e GHCLI-001b (audit rules + deep + static analysis) mantendo os mesmos ACs por fatia.
 
+**Revisão @sm — River (2026-12-10): estimativa CONFIRMADA em 8 pts, com fatiamento interno adotado (não duas stories).** Calibração contra o precedente `graph-dashboard` entregue (12 arquivos / ~2,5k linhas): **GHCLI-001a (3 pts)** = bin wrapper + dispatch + collector (paginação de repos) + inventory md/json + testes de CLI/exit-2 — valor entregue cedo e demonstrável; **GHCLI-001b (5 pts)** = probes/regras de auditoria + `--deep` (check-runs, datas de branch, análise estática) + redações + fixtures extensas (maior incerteza: formatos de saída do `gh` por endpoint e falso-positivos da análise estática). Sequência obrigatória 1a→1b (1b consome o collector de 1a); checkpoint ao fim de 1a antes de 1b. Confiança pós-revisão: **Média-Alta para 1a, Média para 1b**. Manter story única preserva a coesão dos ACs e evita overhead de duas stories para uma capacidade só. Pendência restante do backlog: documento formal do epic `GITHUB-GOVERNANCE` (@sm/@pm) — não bloqueia o desenvolvimento desta story.
+
 ## Change Log
 
 | Date | Version | Description | Author |
 |------|---------|-------------|--------|
 | 2026-12-10 | draft | Story criada a partir da spec da arquiteta, a pedido do usuário (item 3), para entrar no backlog. Validação de prontidão (@po) e estimativa de complexidade (@sm) pendentes — não executadas aqui. | Aria (@architect) |
 | 2026-12-10 | 1.0.0 | Validated GO (8/10) — Status: Draft → Ready. Mechanical template fixes applied (executor assignment, Story statement, CodeRabbit/Tasks/Dev Notes sections); complexity assessed at 8 pts by Aria pending @sm review. | @po (Pax) via Aria |
+| 2026-12-10 | 1.0.1 | @sm complexity review: 8 pts confirmed, internally sliced 3 (inventory/collector) + 5 (audit/deep/static) with checkpoint after 1a; single story retained. | @sm (River) via Aria |
