@@ -7,7 +7,7 @@
 | Story ID | GHCLI-001 |
 | Epic | GITHUB-GOVERNANCE |
 | Wave | 1 |
-| Status | InReview |
+| Status | Done |
 | Priority | P1 |
 | Executor | @dev |
 | Quality Gate | @architect |
@@ -184,9 +184,15 @@ Rationale: 5 módulos novos + wrapper/dispatch; coletor com ~25 endpoints, duas 
 
 ### Gate Status
 
-Gate: CONCERNS → docs/qa/gates/GITHUB-GOVERNANCE.GHCLI-001-aiox-github-inventory-audit-cli.yml
+Gate: PASS → docs/qa/gates/GITHUB-GOVERNANCE.GHCLI-001-aiox-github-inventory-audit-cli.yml
 
 > Nota de ciclo de vida: veredito escopado à fatia 1a. A transição `InReview → Done` fica **adiada para o gate da GHCLI-001b** (os ACs de audit ainda não estão implementados) — desvio documentado da tabela padrão do qa-gate para entrega fatiada aprovada pelo @sm/usuário. A story permanece `InReview`.
+
+### Final Gate (full story, 2026-12-11)
+
+Gate: PASS → docs/qa/gates/GITHUB-GOVERNANCE.GHCLI-001-aiox-github-inventory-audit-cli.yml
+
+Com a fatia 1b mergeada (PR #15 @ `7f3e177f`, sobre a main já com o lock patcheado do PR #7), todos os ACs estão atendidos: inventory e audit (regras, `--deep`, redações) com evidência de testes mockados, smokes reais somente-leitura (87 achados sem `--deep`, 98 com `--deep`, exit codes corretos) e rodadas de CI Linux verdes pré-bloqueio de billing. Issues restantes são `low` não-bloqueantes (`MNT-001` truncamento silencioso em `MAX_PAGES`; `REL-001` confirmação de CI no GitHub pendente do billing da conta). Transição `InReview → Done` executada neste pass.
 
 ## Change Log
 
@@ -200,3 +206,4 @@ Gate: CONCERNS → docs/qa/gates/GITHUB-GOVERNANCE.GHCLI-001-aiox-github-invento
 | 2026-12-11 | 1.1.1 | QA Gate CONCERNS (slice 1a) — status held at InReview pending GHCLI-001b gate | @qa (Quinn) |
 | 2026-12-11 | 1.1.2 | Development resumed (yolo mode, slice 1b: audit rules/deep/redact) — Status: InReview → InProgress | @dev (Dex) |
 | 2026-12-11 | 1.2.0 | Development complete (slice 1b) — Status: InProgress → InReview | @dev (Dex) |
+| 2026-12-11 | 1.2.1 | QA Gate PASS (full story) — Status: InReview → Done | @qa (Quinn) |
