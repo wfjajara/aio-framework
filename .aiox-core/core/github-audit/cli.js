@@ -8,29 +8,33 @@
  * args.slice(1) after 'github'). Returns a process exit code:
  *   0 ok · 1 findings >= fail-on (audit, GHCLI-001b) · 2 usage/auth/gh missing
  *   3 partial collection failure
- * The `audit` subcommand lands in GHCLI-001b; in this slice it exits 2 with
- * an explicit pointer instead of pretending to work.
+ * `audit` (GHCLI-001b) layers probes/alerts/deep collection and classified
+ * findings on top of the inventory collector.
  */
 
 const path = require('path');
 const { createCollector, defaultRunner, GhUnavailableError, GhUnauthenticatedError, CollectorError } = require('./collector');
-const { writeInventory } = require('./report');
+const { writeInventory, writeAudit, severityCounts } = require('./report');
+const { buildFindings } = require('./rules');
 
 const HELP = `Usage: aiox github <command> [options]
 
 Commands:
   inventory            List accessible GitHub repositories (read-only)
-  audit                Full estate audit (GHCLI-001b — not in this slice yet)
+  audit                Full estate audit: probes, alerts, classified findings (read-only)
 
-Inventory options:
+Options:
   --org <login>        Limit to one organization
   --user [me]          Use the authenticated user's repositories (default)
   --format <md|json|both>  Output format (default: both)
   --out <dir>          Output directory (default: ./docs/github)
   --limit <n>          Maximum repositories to collect
+  --deep               Audit: PR check-runs, branch dates, static workflow analysis, runs sample
+  --fail-on <sev>      Audit: exit 1 when a finding >= sev exists (info|low|medium|high, default high)
+  --max-age-days <n>   Audit: override draft/branch staleness low thresholds
   --help, -h           Show this help
 
-Exit codes: 0 ok · 2 usage/auth/gh missing · 3 collection failure`;
+Exit codes: 0 ok · 1 findings >= --fail-on (audit) · 2 usage/auth/gh missing · 3 collection failure`;
 
 class UsageError extends Error {
   constructor(message) {
@@ -48,6 +52,9 @@ function parseArgs(argv) {
     format: 'both',
     out: path.join('.', 'docs', 'github'),
     limit: null,
+    deep: false,
+    failOn: 'high',
+    maxAgeDays: null,
     help: false,
   };
 
@@ -87,6 +94,18 @@ function parseArgs(argv) {
       if (!Number.isInteger(value) || value <= 0) throw new UsageError('--limit must be a positive integer');
       args.limit = value;
       i += 1;
+    } else if (arg === '--deep') {
+      args.deep = true;
+    } else if (arg === '--fail-on') {
+      const value = argv[i + 1];
+      if (!['info', 'low', 'medium', 'high'].includes(value)) throw new UsageError('--fail-on must be one of: info, low, medium, high');
+      args.failOn = value;
+      i += 1;
+    } else if (arg === '--max-age-days') {
+      const value = Number(argv[i + 1]);
+      if (!Number.isInteger(value) || value <= 0) throw new UsageError('--max-age-days must be a positive integer');
+      args.maxAgeDays = value;
+      i += 1;
     } else {
       throw new UsageError(`Unknown option: ${arg}`);
     }
@@ -113,6 +132,31 @@ async function runInventory(args, deps) {
     out(`⚠️  ${data.errors.length} non-fatal collection error(s) — see JSON output`);
   }
   return 0;
+}
+
+const SEVERITY_RANK = { info: 0, low: 1, medium: 2, high: 3 };
+
+async function runAudit(args, deps) {
+  const collector = createCollector(deps.runner || defaultRunner);
+  const data = await collector.collectAudit({ org: args.org, limit: args.limit, deep: args.deep });
+  const thresholds = {};
+  if (args.maxAgeDays !== null && args.maxAgeDays !== undefined) {
+    thresholds.draftLowDays = args.maxAgeDays;
+    thresholds.branchStaleDays = args.maxAgeDays;
+  }
+  const findings = buildFindings({ generated_at_utc: deps.now().toISOString(), ...data }, thresholds);
+  const document = { generated_at_utc: deps.now().toISOString(), ...data, findings };
+  const paths = writeAudit({ document, format: args.format, outDir: args.out });
+  const counts = severityCounts(findings);
+  const out = deps.stdout || ((line) => console.log(line));
+  out(`✅ Audit: ${data.repos.length} repositories · findings HIGH ${counts.HIGH} · MEDIUM ${counts.MEDIUM} · LOW ${counts.LOW} · INFO ${counts.INFO}`);
+  for (const p of paths) out(`   ${p}`);
+  if (data.rate_limit_core && typeof data.rate_limit_core.remaining === 'number') {
+    out(`   rate limit remaining: ${data.rate_limit_core.remaining}/${data.rate_limit_core.limit}`);
+  }
+  const threshold = SEVERITY_RANK[args.failOn] ?? SEVERITY_RANK.high;
+  const hit = findings.some((f) => (SEVERITY_RANK[f.severity.toLowerCase()] ?? -1) >= threshold);
+  return hit ? 1 : 0;
 }
 
 async function run(argv, deps = {}) {
@@ -142,12 +186,10 @@ async function run(argv, deps = {}) {
     return 0;
   }
 
-  if (args.command === 'audit') {
-    stderr('❌ `aiox github audit` lands in GHCLI-001b (audit rules + --deep). Use `aiox github inventory` in this slice.');
-    return 2;
-  }
-
   try {
+    if (args.command === 'audit') {
+      return await runAudit(args, runDeps);
+    }
     return await runInventory(args, runDeps);
   } catch (err) {
     if (err instanceof GhUnavailableError || err instanceof GhUnauthenticatedError) {
