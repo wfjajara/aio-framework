@@ -27,6 +27,12 @@ aiox github inventory --org <login-da-org>
 
 # Via binário direto (equivalente)
 node bin/aiox-github.js inventory --format md
+
+# Auditoria completa (probes, alertas e achados classificados)
+aiox github audit
+
+# Auditoria profunda (check-runs de PRs, datas de branches, análise estática de workflows)
+aiox github audit --deep --fail-on medium --out ./relatorios/github
 ```
 
 Saída: `github-inventory-<AAAA-MM-DD>.md` (tabela + totais + observações) e
@@ -37,19 +43,21 @@ resumo no stdout com contagem, caminhos e rate limit restante.
 
 | Código | Significado |
 |---:|---|
-| 0 | Coleta completa |
+| 0 | Coleta completa (no `audit`: nenhum achado ≥ `--fail-on`) |
+| 1 | `audit` com achado ≥ `--fail-on` (default `high`) |
 | 2 | Uso inválido, `gh` ausente ou não autenticado |
 | 3 | Falha de coleta (ex.: endpoint de repos indisponível) |
 
 ## Segurança
 
 - Somente leitura: nenhum comando mutante é executado no GitHub.
-- Nenhum valor de secret/variável é lido (nesta fatia, nem os nomes são coletados);
-  webhooks/segredos são escopo da fatia de auditoria (GHCLI-001b) com redações obrigatórias.
+- Nenhum valor de secret/variável é lido ou persistido: a auditoria coleta
+  **somente nomes** (descartando valores na coleta) e redige campos secret-like
+  e URLs de webhook com segmento tipo-token antes de escrever qualquer artefato.
 - Os artefatos contêm metadados dos repositórios (contas de issues, linguagens,
   permissões) — trate o JSON como documento interno.
 
 ## Roadmap
 
-- **GHCLI-001b:** `aiox github audit` (regras/achados classificados, `--deep`,
-  `--fail-on`) — ver spec.
+- **GHCLI-001b (entregue nesta fatia):** `aiox github audit` com regras
+  classificadas, `--deep`, `--fail-on` e redações — ver spec e story GHCLI-001.

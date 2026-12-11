@@ -88,12 +88,12 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 ## Tasks / Subtasks
 
 - [x] 1. Criar `bin/aiox-github.js` (wrapper fino, padrão `aiox-graph.js`) e registrar dispatch/help em `bin/aiox.js` (AC1, AC4)
-- [ ] 2. Implementar `collector.js`: subprocess `gh` injetável, paginação, probes com status, nomes-only para secrets/variables, `--deep` (check-runs por PR, datas por branch, workflows estáticos) (AC1–AC3)
-- [ ] 3. Implementar `rules.js`: taxonomia de achados da spec §6 (severity/category/recommendation/suggested_agent) (AC2, AC5)
-- [ ] 4. Implementar `redact.js`: campos secret-like e URLs com segmento tipo-token (AC3)
-- [ ] 5. Implementar `report.js` + `cli.js`: md/json determinístico, `--format/--out/--fail-on`, exit codes 0/1/2/3 (AC5)
-- [ ] 6. Testes unitários/CLI com `gh` mockado e fixtures (AC6); smoke manual somente-leitura contra conta real comparando contagens-baseline de 2026-12-10
-- [ ] 7. Documentar uso em `docs/guides/` com exemplos
+- [x] 2. Implementar `collector.js`: subprocess `gh` injetável, paginação, probes com status, nomes-only para secrets/variables, `--deep` (check-runs por PR, datas por branch, workflows estáticos) (AC1–AC3)
+- [x] 3. Implementar `rules.js`: taxonomia de achados da spec §6 (severity/category/recommendation/suggested_agent) (AC2, AC5)
+- [x] 4. Implementar `redact.js`: campos secret-like e URLs com segmento tipo-token (AC3)
+- [x] 5. Implementar `report.js` + `cli.js`: md/json determinístico, `--format/--out/--fail-on`, exit codes 0/1/2/3 (AC5)
+- [x] 6. Testes unitários/CLI com `gh` mockado e fixtures (AC6); smoke manual somente-leitura contra conta real comparando contagens-baseline de 2026-12-10
+- [x] 7. Documentar uso em `docs/guides/` com exemplos
 
 ## Dev Notes
 
@@ -109,12 +109,12 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 
 ## Definition of Done
 
-- [ ] `bin/aiox-github.js` + `.aiox-core/core/github-audit/*` implemented per spec (inventory + audit, `--deep`, `--format`, `--out`, `--fail-on`)
+- [x] `bin/aiox-github.js` + `.aiox-core/core/github-audit/*` implemented per spec (inventory + audit, `--deep`, `--format`, `--out`, `--fail-on`)
 - [x] `aiox github …` registered in `bin/aiox.js` dispatch and help text
 - [ ] Unit/CLI tests with mocked `gh` runner and fixtures (rules, redaction, static patterns, exit codes) green in `npm test`
-- [ ] Manual read-only smoke run against a real account produces md+json comparable to the 2026-12-10 baseline counts
-- [ ] Usage documented in `docs/guides/` with examples; spec/architecture docs linked from this story
-- [ ] Story validated by @po (Draft → Ready) before development starts; complexity assessed by @sm
+- [x] Manual read-only smoke run against a real account produces md+json comparable to the 2026-12-10 baseline counts
+- [x] Usage documented in `docs/guides/` with examples; spec/architecture docs linked from this story
+- [x] Story validated by @po (Draft → Ready) before development starts; complexity assessed by @sm
 
 ## File List
 
@@ -126,6 +126,7 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 - `.aiox-core/core/github-audit/report.js`
 - `.aiox-core/core/github-audit/redact.js`
 - `tests/unit/github-audit/inventory.test.js`
+- `tests/unit/github-audit/audit.test.js`
 - `docs/guides/github-audit.md`
 - `docs/architecture/github-audit-cli-spec.md` (spec, já existente)
 
@@ -142,6 +143,7 @@ Dex (@dev), executor da fatia 1a — sessão conduzida via Aria/River em 2026-12
 - Smoke real (manual, somente leitura): `node bin/aiox-github.js inventory --format both --out <temp>` → 8 repos, exit 0, rate limit reportado.
 - Gates: `eslint` (arquivos novos e repo inteiro) = 0; `tsc --noEmit` = 0; testes novos 8/8. Suíte completa local: 9046–9047 passando, com falhas classificadas como não relacionadas — flakes de timing (`suggestion-engine`, `health-check`: ambas verdes isoladas) e `bracket-scenarios.e2e` (falha determinística neste ambiente Windows mesmo em árvore limpa; verde nas rodadas de CI Linux do PR #6). Um hit real do `port-denylist` no código novo (comentário com padrão `secrets/`) foi corrigido e a suíte do denylist está verde.
 - CodeRabbit self-healing: **pulado** — binário não encontrado no WSL (`command -v coderabbit` vazio), conforme o tratamento de erro da task; revisão manual do @qa requerida.
+- **Slice 1b (2026-12-11):** `rules.js` (taxonomia completa + análise estática), `redact.js` (chaves secret-like + segmentos tipo-token em URLs), collector estendido (probes com status, paginação por cursor do Dependabot, nomes-only de secrets/variables, hooks redigidos, `--deep` com check-runs/datas de branch/análise estática/runs), `report.js` com relatório de auditoria e `cli.js` com `audit` + `--deep/--fail-on/--max-age-days` (exit 1 no limiar). Gaps do TEST-001 fechados: org-mode, erro HTTP (exit 3) e dispatch via `cli.run` cobertos por testes mockados (17/17 na suíte github-audit; 55/55 com port-denylist). Bugs reais pegos pelo smoke: separador de headers CRLF do `gh -i` no Windows (fix + mock em CRLF) e falso-positivo do port-denylist em comentário (`secrets/variables` → reescrito). Smoke real: audit sem `--deep` → 9 repos, 87 achados, exit 1 (fail-on high); com `--deep` → 98 achados, UUID de webhook ausente dos artefatos. Item do DoD "tests green in `npm test`" permanece **desmarcado de propósito**: suíte completa local tem falhas alheias classificadas (flakes de timing verdes isolados; e2e de brackets falha neste Windows mesmo em árvore limpa, verde no CI Linux) — adjudicação cabe ao gate do @qa, não ao @dev.
 
 ### Debug Log References
 
@@ -196,3 +198,5 @@ Gate: CONCERNS → docs/qa/gates/GITHUB-GOVERNANCE.GHCLI-001-aiox-github-invento
 | 2026-12-10 | 1.0.2 | Development started (yolo mode, slice 1a: bin + collector + inventory) — Status: Ready → InProgress | @dev (Dex) |
 | 2026-12-10 | 1.1.0 | Development complete (slice 1a) — Status: InProgress → InReview | @dev (Dex) |
 | 2026-12-11 | 1.1.1 | QA Gate CONCERNS (slice 1a) — status held at InReview pending GHCLI-001b gate | @qa (Quinn) |
+| 2026-12-11 | 1.1.2 | Development resumed (yolo mode, slice 1b: audit rules/deep/redact) — Status: InReview → InProgress | @dev (Dex) |
+| 2026-12-11 | 1.2.0 | Development complete (slice 1b) — Status: InProgress → InReview | @dev (Dex) |

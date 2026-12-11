@@ -187,11 +187,13 @@ describe('aiox github inventory CLI', () => {
     expect(stderr.text()).toContain('mutually exclusive');
   });
 
-  test('audit subcommand is an explicit slice boundary (exit 2, GHCLI-001b)', async () => {
+  test('audit subcommand dispatches to the audit implementation (GHCLI-001b)', async () => {
     const stderr = capture();
-    const code = await run(['audit'], { runner: makeRunner({}), now: () => NOW, stdout: capture().write, stderr: stderr.write });
-    expect(code).toBe(2);
-    expect(stderr.text()).toContain('GHCLI-001b');
+    // Inventory-only mock: audit probes 404 into tolerated findings (<= medium),
+    // so with the default --fail-on high the run exits 0 and no slice-boundary error is printed.
+    const code = await run(['audit', '--out', outDir], { runner: makeRunner({}), now: () => NOW, stdout: capture().write, stderr: stderr.write });
+    expect(code).toBe(0);
+    expect(stderr.text()).not.toContain('GHCLI-001b');
   });
 
   test('parseArgs defaults and --user me consumption', () => {
