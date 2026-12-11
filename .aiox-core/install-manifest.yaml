@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-09T03:26:25.446Z"
+generated_at: "2026-12-10T21:10:40.388Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1172
 files:
@@ -1393,9 +1393,9 @@ files:
     type: data
     size: 9590
   - path: data/entity-registry.yaml
-    hash: sha256:ff70738291b3866633351594234079a618a65d796848df596c0d182fadcd02cc
+    hash: sha256:d0cffded240e824644cb40c3f957a72959db85300a8002a1e51e33123da89d65
     type: data
-    size: 596246
+    size: 595922
   - path: data/learned-patterns.yaml
     hash: sha256:24ac0b160615583a0ff783d3da8af80b7f94191575d6db2054ec8e10a3f945dc
     type: data
@@ -1765,9 +1765,9 @@ files:
     type: script
     size: 23410
   - path: development/scripts/populate-entity-registry.js
-    hash: sha256:39318f22792b2074a86d496f4779162ea223fdb229fc2bb0ba478b754dafe30e
+    hash: sha256:0208acc39b57033c972ffaa35f96382ed84077c8793f625f99102b7d875f994c
     type: script
-    size: 33708
+    size: 34835
   - path: development/scripts/refactoring-suggester.js
     hash: sha256:d50ea6b609c9cf8385979386fee4b4385d11ebcde15460260f66d04c705f6cd9
     type: script

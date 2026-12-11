@@ -1,0 +1,2770 @@
+{
+  "generated_at_utc": "2026-12-10T18:13:09.075371+00:00",
+  "user": {
+    "login": "wfjajara",
+    "id": 318816915,
+    "node_id": "U_kgDOEwDCkw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/wfjajara",
+    "html_url": "https://github.com/wfjajara",
+    "followers_url": "https://api.github.com/users/wfjajara/followers",
+    "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+    "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+    "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+    "repos_url": "https://api.github.com/users/wfjajara/repos",
+    "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false,
+    "name": "aio.io",
+    "company": null,
+    "blog": "",
+    "location": null,
+    "email": null,
+    "hireable": null,
+    "bio": null,
+    "twitter_username": null,
+    "notification_email": null,
+    "public_repos": 0,
+    "public_gists": 0,
+    "followers": 0,
+    "following": 1,
+    "created_at": "2026-08-19T23:35:47Z",
+    "updated_at": "2026-12-08T23:33:20Z"
+  },
+  "orgs": [],
+  "memberships": [],
+  "rate_limit_core_after": {
+    "limit": 5000,
+    "used": 49,
+    "remaining": 4951,
+    "reset": 1796928137
+  },
+  "repos": [
+    {
+      "repo": {
+        "id": 1487566873,
+        "node_id": "R_kgDOWKp4GQ",
+        "name": "aio-framework",
+        "full_name": "wfjajara/aio-framework",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aio-framework",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aio-framework",
+        "forks_url": "https://api.github.com/repos/wfjajara/aio-framework/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aio-framework/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aio-framework/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aio-framework/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aio-framework/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aio-framework/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aio-framework/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aio-framework/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aio-framework/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aio-framework/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aio-framework/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aio-framework/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aio-framework/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aio-framework/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aio-framework/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aio-framework/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aio-framework/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aio-framework/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aio-framework/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aio-framework/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aio-framework/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aio-framework/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aio-framework/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aio-framework/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aio-framework/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aio-framework/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aio-framework/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aio-framework/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aio-framework/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aio-framework/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aio-framework/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aio-framework/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aio-framework/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aio-framework/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aio-framework/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aio-framework/deployments",
+        "created_at": "2026-12-07T20:22:03Z",
+        "updated_at": "2026-12-07T20:35:00Z",
+        "pushed_at": "2026-12-08T20:12:54Z",
+        "git_url": "git://github.com/wfjajara/aio-framework.git",
+        "ssh_url": "git@github.com:wfjajara/aio-framework.git",
+        "clone_url": "https://github.com/wfjajara/aio-framework.git",
+        "svn_url": "https://github.com/wfjajara/aio-framework",
+        "homepage": null,
+        "size": 33921,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": "JavaScript",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 0,
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 0,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {
+        "JavaScript": 12494706,
+        "Shell": 135554,
+        "Python": 134208,
+        "Handlebars": 64108,
+        "PLpgSQL": 43221,
+        "CSS": 30915,
+        "PowerShell": 17913,
+        "HTML": 17432,
+        "Batchfile": 12915,
+        "Go Template": 3807,
+        "TypeScript": 2588,
+        "Mermaid": 2393
+      },
+      "open_pulls": [],
+      "open_issues_including_prs_count": 0,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "9943b1194075381f2fd5aab4dabba59e24c73a0d"
+        }
+      ],
+      "workflows": {
+        "total_count": 19,
+        "workflows": [
+          {
+            "name": "Bob Integration Tests",
+            "path": ".github/workflows/bob-integration.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:45.000-04:00",
+            "updated_at": "2026-12-07T16:33:45.000-04:00"
+          },
+          {
+            "name": "CI",
+            "path": ".github/workflows/ci.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:45.000-04:00",
+            "updated_at": "2026-12-07T16:33:45.000-04:00"
+          },
+          {
+            "name": "CodeQL",
+            "path": ".github/workflows/codeql.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:45.000-04:00",
+            "updated_at": "2026-12-07T16:33:45.000-04:00"
+          },
+          {
+            "name": "Cross-Platform Bob Tests",
+            "path": ".github/workflows/cross-platform-bob.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:45.000-04:00",
+            "updated_at": "2026-12-07T16:33:45.000-04:00"
+          },
+          {
+            "name": "Installer Smoke Matrix",
+            "path": ".github/workflows/installer-smoke-matrix.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:45.000-04:00",
+            "updated_at": "2026-12-07T16:33:45.000-04:00"
+          },
+          {
+            "name": "Issue Labeler",
+            "path": ".github/workflows/issue-labeler.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "macOS Testing & Validation",
+            "path": ".github/workflows/macos-testing.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Publish to NPM",
+            "path": ".github/workflows/npm-publish.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "PR Automation",
+            "path": ".github/workflows/pr-automation.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "PR Labeling",
+            "path": ".github/workflows/pr-labeling.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Pro Integration",
+            "path": ".github/workflows/pro-integration.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Publish AIOX Pro",
+            "path": ".github/workflows/publish-pro.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Quarterly Architecture Gap Audit",
+            "path": ".github/workflows/quarterly-gap-audit.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Release",
+            "path": ".github/workflows/release.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Semantic Release",
+            "path": ".github/workflows/semantic-release.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Manage Stale Issues",
+            "path": ".github/workflows/stale.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Sync Pro Submodule Fallback",
+            "path": ".github/workflows/sync-pro-submodule.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Test",
+            "path": ".github/workflows/test.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          },
+          {
+            "name": "Welcome New Contributors",
+            "path": ".github/workflows/welcome.yml",
+            "state": "active",
+            "created_at": "2026-12-07T16:33:46.000-04:00",
+            "updated_at": "2026-12-07T16:33:46.000-04:00"
+          }
+        ]
+      },
+      "runs_total_count": 30,
+      "recent_runs": [
+        {
+          "name": "Manage Stale Issues",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-10T15:50:44Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48585124925"
+        },
+        {
+          "name": "Sync Pro Submodule Fallback",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-09T23:56:23Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48435148310"
+        },
+        {
+          "name": "Manage Stale Issues",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-09T13:24:50Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48312002243"
+        },
+        {
+          "name": "Sync Pro Submodule Fallback",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-08T21:13:14Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48162680050"
+        },
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-08T20:12:56Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48151143318"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-08T20:12:56Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48151143310"
+        },
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-08T19:45:25Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48145798666"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-08T19:45:25Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48145798661"
+        },
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-08T19:40:04Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48144751121"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-08T19:40:04Z",
+          "html_url": "https://github.com/wfjajara/aio-framework/actions/runs/48144751010"
+        }
+      ],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 85,
+        "description": null,
+        "documentation": "https://github.com/wfjajara/aio-framework/tree/master/docs",
+        "files": {
+          "code_of_conduct": {
+            "key": "contributor_covenant",
+            "name": "Contributor Covenant",
+            "html_url": "https://github.com/wfjajara/aio-framework/blob/main/CODE_OF_CONDUCT.md",
+            "url": "https://api.github.com/repos/wfjajara/aio-framework/community/code_of_conduct"
+          },
+          "code_of_conduct_file": {
+            "url": "https://api.github.com/repos/wfjajara/aio-framework/contents/CODE_OF_CONDUCT.md",
+            "html_url": "https://github.com/wfjajara/aio-framework/blob/main/CODE_OF_CONDUCT.md"
+          },
+          "contributing": {
+            "url": "https://api.github.com/repos/wfjajara/aio-framework/contents/CONTRIBUTING.md",
+            "html_url": "https://github.com/wfjajara/aio-framework/blob/main/CONTRIBUTING.md"
+          },
+          "issue_template": null,
+          "pull_request_template": {
+            "url": "https://api.github.com/repos/wfjajara/aio-framework/contents/.github/PULL_REQUEST_TEMPLATE.md",
+            "html_url": "https://github.com/wfjajara/aio-framework/blob/main/.github/PULL_REQUEST_TEMPLATE.md"
+          },
+          "license": {
+            "key": "other",
+            "name": "Other",
+            "spdx_id": "NOASSERTION",
+            "url": null,
+            "node_id": "MDc6TGljZW5zZTA=",
+            "html_url": "https://github.com/wfjajara/aio-framework/blob/main/LICENSE"
+          },
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/aio-framework/contents/README.md",
+            "html_url": "https://github.com/wfjajara/aio-framework/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1445146693,
+        "node_id": "R_kgDOViMwRQ",
+        "name": "aio-digital-office",
+        "full_name": "wfjajara/aio-digital-office",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aio-digital-office",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aio-digital-office",
+        "forks_url": "https://api.github.com/repos/wfjajara/aio-digital-office/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aio-digital-office/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aio-digital-office/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aio-digital-office/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aio-digital-office/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aio-digital-office/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aio-digital-office/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aio-digital-office/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aio-digital-office/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aio-digital-office/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aio-digital-office/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aio-digital-office/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aio-digital-office/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aio-digital-office/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aio-digital-office/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aio-digital-office/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aio-digital-office/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aio-digital-office/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aio-digital-office/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aio-digital-office/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aio-digital-office/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aio-digital-office/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aio-digital-office/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aio-digital-office/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aio-digital-office/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aio-digital-office/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aio-digital-office/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aio-digital-office/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aio-digital-office/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aio-digital-office/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aio-digital-office/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aio-digital-office/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aio-digital-office/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aio-digital-office/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aio-digital-office/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aio-digital-office/deployments",
+        "created_at": "2026-11-04T04:13:33Z",
+        "updated_at": "2026-12-06T16:43:10Z",
+        "pushed_at": "2026-12-10T11:36:38Z",
+        "git_url": "git://github.com/wfjajara/aio-digital-office.git",
+        "ssh_url": "git@github.com:wfjajara/aio-digital-office.git",
+        "clone_url": "https://github.com/wfjajara/aio-digital-office.git",
+        "svn_url": "https://github.com/wfjajara/aio-digital-office",
+        "homepage": null,
+        "size": 11446,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": "Python",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 2,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 2,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {
+        "Python": 33439
+      },
+      "open_pulls": [
+        {
+          "number": 7,
+          "title": "[DRAFT] Harden Dropbox sync error reporting",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-digital-office/pull/7",
+          "created_at": "2026-12-07T13:16:58Z",
+          "updated_at": "2026-12-07T13:26:25Z",
+          "user": "wfjajara",
+          "head": "fix/dropbox-sync-safety-2026-12-07",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 1,
+          "title": "docs: clarify AIO Digital Office governance and module boundaries",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-digital-office/pull/1",
+          "created_at": "2026-11-27T03:13:41Z",
+          "updated_at": "2026-11-27T03:13:41Z",
+          "user": "wfjajara",
+          "head": "docs/readme-governance-boundaries-2026-11-27",
+          "base": "main",
+          "labels": []
+        }
+      ],
+      "open_issues_including_prs_count": 2,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "docs/aiox-architecture-governance",
+          "protected": false,
+          "commit_sha": "dc01ee69ffe8e748d4a8e8986b7bb81b123fd53a"
+        },
+        {
+          "name": "docs/aiox-core-audit-2026-12-07",
+          "protected": false,
+          "commit_sha": "9edfedd7c2a48ac468704a329c310372e4c5babb"
+        },
+        {
+          "name": "docs/cross-repository-reconciliation-2026-12-06",
+          "protected": false,
+          "commit_sha": "64dfa58c96922d7ba68e30131348e4d58f665443"
+        },
+        {
+          "name": "docs/readme-governance-boundaries-2026-11-27",
+          "protected": false,
+          "commit_sha": "1a7bd2ac08ea49f44280cc89ad3c93a1720ec645"
+        },
+        {
+          "name": "feat/global-architecture-and-module-boundaries-v1",
+          "protected": false,
+          "commit_sha": "ba5fd1fc636f76e51c10037a6b9348cea59e7577"
+        },
+        {
+          "name": "feat/install-aiox-core-v5.4.1",
+          "protected": false,
+          "commit_sha": "f6d38e9bc2cd648b7db7da4414cfab62d858ef4f"
+        },
+        {
+          "name": "fix/dropbox-sync-safety-2026-12-07",
+          "protected": false,
+          "commit_sha": "67732389f6db68c721a77b1de77a270f67fae323"
+        },
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "6296f891f4725195623e5180ccb51c80a5b8838f"
+        },
+        {
+          "name": "pilot/aiox-installation-smoke-test",
+          "protected": false,
+          "commit_sha": "3de8d419a57b31c16f0d1b714ddec174aa71c6bd"
+        }
+      ],
+      "workflows": {
+        "total_count": 1,
+        "workflows": [
+          {
+            "name": "Synchronize documentation sources",
+            "path": ".github/workflows/document-sync.yml",
+            "state": "active",
+            "created_at": "2026-12-06T12:43:06.000-04:00",
+            "updated_at": "2026-12-06T12:43:06.000-04:00"
+          }
+        ]
+      },
+      "runs_total_count": 11,
+      "recent_runs": [
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-09T20:23:23Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/48397084558"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-08T17:57:40Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/48124478595"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "head_branch": "main",
+          "event": "schedule",
+          "created_at": "2026-12-07T18:54:38Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47896163217"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T20:14:29Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47696379715"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T19:48:41Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47693707873"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T18:07:56Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47683325734"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T17:43:26Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47680836958"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T17:39:54Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47680478741"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T17:32:15Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47679704142"
+        },
+        {
+          "name": "Synchronize documentation sources",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-06T16:45:50Z",
+          "html_url": "https://github.com/wfjajara/aio-digital-office/actions/runs/47675009215"
+        }
+      ],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 14,
+        "description": null,
+        "documentation": "https://github.com/wfjajara/aio-digital-office/tree/master/docs",
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/aio-digital-office/contents/README.md",
+            "html_url": "https://github.com/wfjajara/aio-digital-office/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1484610731,
+        "node_id": "R_kgDOWH1cqw",
+        "name": "aio.io",
+        "full_name": "wfjajara/aio.io",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aio.io",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aio.io",
+        "forks_url": "https://api.github.com/repos/wfjajara/aio.io/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aio.io/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aio.io/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aio.io/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aio.io/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aio.io/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aio.io/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aio.io/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aio.io/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aio.io/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aio.io/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aio.io/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aio.io/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aio.io/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aio.io/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aio.io/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aio.io/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aio.io/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aio.io/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aio.io/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aio.io/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aio.io/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aio.io/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aio.io/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aio.io/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aio.io/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aio.io/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aio.io/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aio.io/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aio.io/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aio.io/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aio.io/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aio.io/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aio.io/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aio.io/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aio.io/deployments",
+        "created_at": "2026-12-05T11:34:31Z",
+        "updated_at": "2026-12-05T11:34:32Z",
+        "pushed_at": "2026-12-05T11:34:41Z",
+        "git_url": "git://github.com/wfjajara/aio.io.git",
+        "ssh_url": "git@github.com:wfjajara/aio.io.git",
+        "clone_url": "https://github.com/wfjajara/aio.io.git",
+        "svn_url": "https://github.com/wfjajara/aio.io",
+        "homepage": null,
+        "size": 0,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": null,
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 0,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 0,
+        "watchers": 0,
+        "default_branch": "master",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {},
+      "open_pulls": [],
+      "open_issues_including_prs_count": 0,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "master",
+          "protected": false,
+          "commit_sha": "30b83fc4755a0d215dd3cac5b842dfbc6c5ddcc2"
+        }
+      ],
+      "workflows": {
+        "total_count": 0,
+        "workflows": []
+      },
+      "runs_total_count": 0,
+      "recent_runs": [],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 0,
+        "description": null,
+        "documentation": null,
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": null
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1478226949,
+        "node_id": "R_kgDOWBv0BQ",
+        "name": "gpt-openbot-bridge",
+        "full_name": "wfjajara/gpt-openbot-bridge",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/gpt-openbot-bridge",
+        "description": "OpenBot agent specs and webhook automation",
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge",
+        "forks_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/deployments",
+        "created_at": "2026-11-30T17:49:43Z",
+        "updated_at": "2026-11-30T17:49:44Z",
+        "pushed_at": "2026-12-07T17:33:58Z",
+        "git_url": "git://github.com/wfjajara/gpt-openbot-bridge.git",
+        "ssh_url": "git@github.com:wfjajara/gpt-openbot-bridge.git",
+        "clone_url": "https://github.com/wfjajara/gpt-openbot-bridge.git",
+        "svn_url": "https://github.com/wfjajara/gpt-openbot-bridge",
+        "homepage": null,
+        "size": 67,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": null,
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 1,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 1,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {},
+      "open_pulls": [
+        {
+          "number": 1,
+          "title": "[DRAFT] Harden event-driven OpenBot webhook delivery",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/pull/1",
+          "created_at": "2026-12-07T17:05:01Z",
+          "updated_at": "2026-12-07T17:17:49Z",
+          "user": "wfjajara",
+          "head": "feat/event-driven-openbot-communication-2026-12-07",
+          "base": "main",
+          "labels": []
+        }
+      ],
+      "open_issues_including_prs_count": 1,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "feat/event-driven-openbot-communication-2026-12-07",
+          "protected": false,
+          "commit_sha": "1371ba7cd0b27f88f3b5de582a343e2f8c1b537f"
+        },
+        {
+          "name": "fix/event-driven-webhook-hardening-2026-12-07",
+          "protected": false,
+          "commit_sha": "dd0e3fc5a7a6ef05925b8d9880c180212a34b1a8"
+        },
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "23643382f4466cc1ecbdaf12cc4890111d26f03c"
+        }
+      ],
+      "workflows": {
+        "total_count": 2,
+        "workflows": [
+          {
+            "name": "Notify OpenBot about agent spec changes",
+            "path": ".github/workflows/openbot-spec.yml",
+            "state": "active",
+            "created_at": "2026-11-30T14:28:02.000-04:00",
+            "updated_at": "2026-11-30T14:28:02.000-04:00"
+          },
+          {
+            "name": "Test OpenBot bridge",
+            "path": ".github/workflows/test-openbot-bridge.yml",
+            "state": "active",
+            "created_at": "2026-12-07T13:17:35.000-04:00",
+            "updated_at": "2026-12-07T13:17:35.000-04:00"
+          }
+        ]
+      },
+      "runs_total_count": 23,
+      "recent_runs": [
+        {
+          "name": "Test OpenBot bridge",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/event-driven-openbot-communication-2026-12-07",
+          "event": "pull_request",
+          "created_at": "2026-12-07T17:17:54Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/47877027006"
+        },
+        {
+          "name": "Test OpenBot bridge",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/event-driven-openbot-communication-2026-12-07",
+          "event": "push",
+          "created_at": "2026-12-07T17:17:50Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/47877016281"
+        },
+        {
+          "name": "Test OpenBot bridge",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/event-driven-openbot-communication-2026-12-07",
+          "event": "pull_request",
+          "created_at": "2026-12-07T17:17:38Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/47876977270"
+        },
+        {
+          "name": "Test OpenBot bridge",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/event-driven-openbot-communication-2026-12-07",
+          "event": "push",
+          "created_at": "2026-12-07T17:17:35Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/47876965472"
+        },
+        {
+          "name": "Notify OpenBot about agent spec changes",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-01T03:08:05Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/46566263508"
+        },
+        {
+          "name": "Notify OpenBot about agent spec changes",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-01T02:56:55Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/46564880825"
+        },
+        {
+          "name": "Notify OpenBot about agent spec changes",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-01T02:46:08Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/46563555831"
+        },
+        {
+          "name": "Notify OpenBot about agent spec changes",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-01T01:38:00Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/46554878368"
+        },
+        {
+          "name": "Notify OpenBot about agent spec changes",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-12-01T00:24:54Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/46544999286"
+        },
+        {
+          "name": "Notify OpenBot about agent spec changes",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "main",
+          "event": "push",
+          "created_at": "2026-11-30T23:57:18Z",
+          "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/46541096042"
+        }
+      ],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 28,
+        "description": "OpenBot agent specs and webhook automation",
+        "documentation": null,
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/gpt-openbot-bridge/contents/README.md",
+            "html_url": "https://github.com/wfjajara/gpt-openbot-bridge/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1346811826,
+        "node_id": "R_kgDOUEa3sg",
+        "name": "aiomoney",
+        "full_name": "wfjajara/aiomoney",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aiomoney",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aiomoney",
+        "forks_url": "https://api.github.com/repos/wfjajara/aiomoney/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aiomoney/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aiomoney/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aiomoney/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aiomoney/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aiomoney/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aiomoney/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aiomoney/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aiomoney/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aiomoney/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aiomoney/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aiomoney/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aiomoney/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aiomoney/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aiomoney/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aiomoney/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aiomoney/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aiomoney/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aiomoney/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aiomoney/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aiomoney/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aiomoney/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aiomoney/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aiomoney/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aiomoney/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aiomoney/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aiomoney/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aiomoney/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aiomoney/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aiomoney/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aiomoney/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aiomoney/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aiomoney/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aiomoney/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aiomoney/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aiomoney/deployments",
+        "created_at": "2026-08-26T02:13:27Z",
+        "updated_at": "2026-11-26T21:55:18Z",
+        "pushed_at": "2026-11-27T03:13:21Z",
+        "git_url": "git://github.com/wfjajara/aiomoney.git",
+        "ssh_url": "git@github.com:wfjajara/aiomoney.git",
+        "clone_url": "https://github.com/wfjajara/aiomoney.git",
+        "svn_url": "https://github.com/wfjajara/aiomoney",
+        "homepage": null,
+        "size": 2,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": null,
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 1,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 1,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {},
+      "open_pulls": [
+        {
+          "number": 1,
+          "title": "docs: establish AIO Money repository identity and evidence boundaries",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aiomoney/pull/1",
+          "created_at": "2026-11-27T03:13:46Z",
+          "updated_at": "2026-11-27T03:13:46Z",
+          "user": "wfjajara",
+          "head": "docs/readme-project-identity-2026-11-27",
+          "base": "main",
+          "labels": []
+        }
+      ],
+      "open_issues_including_prs_count": 1,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "docs/readme-project-identity-2026-11-27",
+          "protected": false,
+          "commit_sha": "673f3d85ef599dffe6806eb26261aabf4ba2b6f9"
+        },
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "25c9389e7d837e46137edb0a05b92c0500050d9c"
+        }
+      ],
+      "workflows": {
+        "total_count": 0,
+        "workflows": []
+      },
+      "runs_total_count": 0,
+      "recent_runs": [],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 14,
+        "description": null,
+        "documentation": null,
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/aiomoney/contents/README.md",
+            "html_url": "https://github.com/wfjajara/aiomoney/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1472356881,
+        "node_id": "R_kgDOV8JiEQ",
+        "name": "aio-visual-atlas",
+        "full_name": "wfjajara/aio-visual-atlas",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aio-visual-atlas",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aio-visual-atlas",
+        "forks_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/deployments",
+        "created_at": "2026-11-25T21:26:56Z",
+        "updated_at": "2026-11-26T20:33:23Z",
+        "pushed_at": "2026-11-27T03:13:26Z",
+        "git_url": "git://github.com/wfjajara/aio-visual-atlas.git",
+        "ssh_url": "git@github.com:wfjajara/aio-visual-atlas.git",
+        "clone_url": "https://github.com/wfjajara/aio-visual-atlas.git",
+        "svn_url": "https://github.com/wfjajara/aio-visual-atlas",
+        "homepage": null,
+        "size": 287,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": "Batchfile",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 1,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 1,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {
+        "Batchfile": 3971
+      },
+      "open_pulls": [
+        {
+          "number": 1,
+          "title": "docs: clarify Visual Atlas transversal capability and prototype status",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-visual-atlas/pull/1",
+          "created_at": "2026-11-27T03:13:52Z",
+          "updated_at": "2026-11-27T03:13:52Z",
+          "user": "wfjajara",
+          "head": "docs/readme-transversal-capability-2026-11-27",
+          "base": "main",
+          "labels": []
+        }
+      ],
+      "open_issues_including_prs_count": 1,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "docs/readme-transversal-capability-2026-11-27",
+          "protected": false,
+          "commit_sha": "f3721ff703151e20267159d107b95646ecbfc9fe"
+        },
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "a6946050b7531240ee003f23819707622d1d00d2"
+        },
+        {
+          "name": "n3-prototype-work",
+          "protected": false,
+          "commit_sha": "9942d35b33d2db24d45c69a5df5c78c39927350b"
+        },
+        {
+          "name": "spike/n2-static-prototype-2026-11-25",
+          "protected": false,
+          "commit_sha": "50a182ba2967efdf11dccb3a02c3f1d73b6086c8"
+        },
+        {
+          "name": "spike/n3-knowledge-map-2026-11-26",
+          "protected": false,
+          "commit_sha": "2c877400426a48037eef2904fbf0c5bf8e55257e"
+        }
+      ],
+      "workflows": {
+        "total_count": 0,
+        "workflows": []
+      },
+      "runs_total_count": 0,
+      "recent_runs": [],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 14,
+        "description": null,
+        "documentation": "https://github.com/wfjajara/aio-visual-atlas/tree/master/docs",
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/aio-visual-atlas/contents/README.md",
+            "html_url": "https://github.com/wfjajara/aio-visual-atlas/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1440114668,
+        "node_id": "R_kgDOVdZn7A",
+        "name": "aio-hub",
+        "full_name": "wfjajara/aio-hub",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aio-hub",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aio-hub",
+        "forks_url": "https://api.github.com/repos/wfjajara/aio-hub/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aio-hub/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aio-hub/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aio-hub/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aio-hub/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aio-hub/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aio-hub/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aio-hub/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aio-hub/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aio-hub/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aio-hub/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aio-hub/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aio-hub/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aio-hub/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aio-hub/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aio-hub/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aio-hub/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aio-hub/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aio-hub/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aio-hub/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aio-hub/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aio-hub/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aio-hub/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aio-hub/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aio-hub/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aio-hub/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aio-hub/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aio-hub/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aio-hub/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aio-hub/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aio-hub/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aio-hub/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aio-hub/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aio-hub/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aio-hub/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aio-hub/deployments",
+        "created_at": "2026-10-30T18:49:38Z",
+        "updated_at": "2026-11-04T23:14:16Z",
+        "pushed_at": "2026-11-27T03:13:19Z",
+        "git_url": "git://github.com/wfjajara/aio-hub.git",
+        "ssh_url": "git@github.com:wfjajara/aio-hub.git",
+        "clone_url": "https://github.com/wfjajara/aio-hub.git",
+        "svn_url": "https://github.com/wfjajara/aio-hub",
+        "homepage": "https://aio-hub-rouge.vercel.app",
+        "size": 811,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": "JavaScript",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 8,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 8,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {
+        "JavaScript": 1474
+      },
+      "open_pulls": [
+        {
+          "number": 8,
+          "title": "docs: separate AIO Hub institutional authority from operational dispatch",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/8",
+          "created_at": "2026-11-27T03:13:44Z",
+          "updated_at": "2026-11-27T03:13:48Z",
+          "user": "wfjajara",
+          "head": "docs/readme-institutional-authority-2026-11-27",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 7,
+          "title": "Draft: Dropbox sync engine v0.1 — read-only-first",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/7",
+          "created_at": "2026-11-04T22:51:42Z",
+          "updated_at": "2026-11-27T03:22:47Z",
+          "user": "wfjajara",
+          "head": "feat/dropbox-sync-engine-readonly-v0.1",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 6,
+          "title": "SEC-REV-001 — fail-closed SQL admission hardening",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/6",
+          "created_at": "2026-11-04T19:48:41Z",
+          "updated_at": "2026-11-27T03:23:05Z",
+          "user": "wfjajara",
+          "head": "fix/sec-rev-001-fail-closed-admission-v2",
+          "base": "fix/sec-rev-001-immediate-revocation",
+          "labels": []
+        },
+        {
+          "number": 5,
+          "title": "SEC-REV-001 — restore adapter integrity and validate authorization generation",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/5",
+          "created_at": "2026-11-04T19:19:53Z",
+          "updated_at": "2026-11-27T03:23:02Z",
+          "user": "wfjajara",
+          "head": "fix/sec-rev-001-immediate-revocation",
+          "base": "feat/aio-hub-durable-vertical-slice-001",
+          "labels": []
+        },
+        {
+          "number": 4,
+          "title": "AIO Hub — Durable Vertical Slice 001 and Office/Hub/Portal contracts",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/4",
+          "created_at": "2026-10-31T06:40:49Z",
+          "updated_at": "2026-11-27T03:22:46Z",
+          "user": "wfjajara",
+          "head": "feat/aio-hub-durable-vertical-slice-001",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 3,
+          "title": "docs(audit): normative resolution specification for AUD9-03 through AUD9-08",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/3",
+          "created_at": "2026-10-31T02:05:02Z",
+          "updated_at": "2026-10-31T02:07:27Z",
+          "user": "wfjajara",
+          "head": "docs/aud9-03-08-resolution-specification-001",
+          "base": "feat/p0-blocker-resolution-isolated-001",
+          "labels": []
+        },
+        {
+          "number": 2,
+          "title": "feat(p0): isolated reference model for AUD9-01 and AUD9-02",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/2",
+          "created_at": "2026-10-30T22:16:39Z",
+          "updated_at": "2026-10-30T23:52:05Z",
+          "user": "wfjajara",
+          "head": "feat/p0-blocker-resolution-isolated-001",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 1,
+          "title": "docs(audit): P0 technical execution inventory checkpoint 001",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-hub/pull/1",
+          "created_at": "2026-10-30T20:36:15Z",
+          "updated_at": "2026-10-30T20:37:13Z",
+          "user": "wfjajara",
+          "head": "audit/p0-technical-execution-checkpoint-001",
+          "base": "main",
+          "labels": []
+        }
+      ],
+      "open_issues_including_prs_count": 8,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "aio-validation/orchestrator-exact-80049c1",
+          "protected": false,
+          "commit_sha": "84ee50ed36d1e7f5da3b7dff884c241fce00a89a"
+        },
+        {
+          "name": "audit/p0-technical-execution-checkpoint-001",
+          "protected": false,
+          "commit_sha": "e9b836a46a9b203079f3f6a07b6f4799bef057ce"
+        },
+        {
+          "name": "docs/aud9-03-08-resolution-specification-001",
+          "protected": false,
+          "commit_sha": "60978e27eb1d76f05f24012ec0cbb13c37482513"
+        },
+        {
+          "name": "docs/readme-institutional-authority-2026-11-27",
+          "protected": false,
+          "commit_sha": "fc406213ea5c95901b3c04b44d56b381fbaa6861"
+        },
+        {
+          "name": "docs/sec-rev-001-external-review-package",
+          "protected": false,
+          "commit_sha": "b51e7bb04140edb34c6d3457b1d38b2cafd78500"
+        },
+        {
+          "name": "feat/aio-hub-durable-vertical-slice-001",
+          "protected": false,
+          "commit_sha": "f79bdb464ed765fa9eab417850c0268052e5d4c7"
+        },
+        {
+          "name": "feat/dropbox-sync-engine-readonly-v0.1",
+          "protected": false,
+          "commit_sha": "38704b440376e36c58c182adbff4c2670d517fa7"
+        },
+        {
+          "name": "feat/p0-blocker-resolution-isolated-001",
+          "protected": false,
+          "commit_sha": "71d3ca7dfcb067c63d046a2cc3eb33358f35d5f9"
+        },
+        {
+          "name": "feat/unified-portal-modular-workspace-v1",
+          "protected": false,
+          "commit_sha": "84cd144f660ff3cbc6d17a3ba639c06742a84893"
+        },
+        {
+          "name": "fix/sec-rev-001-fail-closed-admission-v2",
+          "protected": false,
+          "commit_sha": "cb8ee043d9a657cdf21278b94c40bc3dd1bfe878"
+        },
+        {
+          "name": "fix/sec-rev-001-immediate-revocation",
+          "protected": false,
+          "commit_sha": "212336b79f04e0c81e45f74e2e230ce435dce02e"
+        },
+        {
+          "name": "governance/ceo-engineering-authority-001",
+          "protected": false,
+          "commit_sha": "c83ead91c2d861b8a5f8554ebe140261875b996c"
+        },
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "2b4da4e656ca255868069ac3168126dade493fbf"
+        },
+        {
+          "name": "preserve/pr-7-audit-38704b4",
+          "protected": false,
+          "commit_sha": "38704b440376e36c58c182adbff4c2670d517fa7"
+        },
+        {
+          "name": "sma/continuous-sync-design-v1.0",
+          "protected": false,
+          "commit_sha": "908b80796434a2c215f2851c00424a9ce1b14b0d"
+        },
+        {
+          "name": "sma/global-sync-v1.0",
+          "protected": false,
+          "commit_sha": "42529adf4f7d80beabd7c17acb275f002cd74778"
+        }
+      ],
+      "workflows": {
+        "total_count": 10,
+        "workflows": [
+          {
+            "name": "AIO Exact-Commit Orchestrator Validation",
+            "path": ".github/workflows/aio-orchestrator-exact-commit-validation.yml",
+            "state": "active",
+            "created_at": "2026-11-03T21:57:27.000-04:00",
+            "updated_at": "2026-11-03T21:57:27.000-04:00"
+          },
+          {
+            "name": "Dropbox Sync Engine Tests",
+            "path": ".github/workflows/dropbox-sync-tests.yml",
+            "state": "active",
+            "created_at": "2026-11-04T18:51:31.000-04:00",
+            "updated_at": "2026-11-04T18:51:31.000-04:00"
+          },
+          {
+            "name": "Central Orchestrator Acceptance Tests",
+            "path": ".github/workflows/orchestrator-acceptance.yml",
+            "state": "active",
+            "created_at": "2026-11-01T21:13:24.000-04:00",
+            "updated_at": "2026-11-01T21:13:24.000-04:00"
+          },
+          {
+            "name": "P0 Contract Tests",
+            "path": ".github/workflows/p0-contract-tests.yml",
+            "state": "active",
+            "created_at": "2026-10-31T02:45:18.000-04:00",
+            "updated_at": "2026-10-31T02:45:18.000-04:00"
+          },
+          {
+            "name": "PostgreSQL 18 Integration",
+            "path": ".github/workflows/postgres18-integration.yml",
+            "state": "active",
+            "created_at": "2026-10-31T03:22:38.000-04:00",
+            "updated_at": "2026-10-31T03:22:38.000-04:00"
+          },
+          {
+            "name": "Runtime Tests",
+            "path": ".github/workflows/runtime-tests.yml",
+            "state": "active",
+            "created_at": "2026-10-31T04:37:48.000-04:00",
+            "updated_at": "2026-10-31T04:37:48.000-04:00"
+          },
+          {
+            "name": "SEC-REV-001 PostgreSQL generation integration",
+            "path": ".github/workflows/sec-rev-001-generation.yml",
+            "state": "active",
+            "created_at": "2026-11-03T22:29:28.000-04:00",
+            "updated_at": "2026-11-03T22:29:28.000-04:00"
+          },
+          {
+            "name": "SMA Package Integrity",
+            "path": ".github/workflows/sma-package-integrity.yml",
+            "state": "active",
+            "created_at": "2026-11-02T04:48:39.000-04:00",
+            "updated_at": "2026-11-02T04:48:39.000-04:00"
+          },
+          {
+            "name": "SMA Runtime Validation v1.5",
+            "path": ".github/workflows/sma-runtime-validation-v1.5.yml",
+            "state": "active",
+            "created_at": "2026-11-02T10:45:46.000-04:00",
+            "updated_at": "2026-11-02T10:45:46.000-04:00"
+          },
+          {
+            "name": "SMA Runtime Module Validation",
+            "path": ".github/workflows/sma-runtime-validation.yml",
+            "state": "active",
+            "created_at": "2026-11-02T05:09:26.000-04:00",
+            "updated_at": "2026-11-02T05:09:26.000-04:00"
+          }
+        ]
+      },
+      "runs_total_count": 766,
+      "recent_runs": [
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-05T00:00:57Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41938130416"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:45:05Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41936162361"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:44:41Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41936111318"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:44:39Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41936107161"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:42:37Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41935849081"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:42:35Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41935843303"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:42:32Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41935838547"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:38:22Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41935299116"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:37:48Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41935223472"
+        },
+        {
+          "name": "Dropbox Sync Engine Tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "feat/dropbox-sync-engine-readonly-v0.1",
+          "event": "push",
+          "created_at": "2026-11-04T23:37:16Z",
+          "html_url": "https://github.com/wfjajara/aio-hub/actions/runs/41935158465"
+        }
+      ],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 14,
+        "description": null,
+        "documentation": "https://aio-hub-rouge.vercel.app",
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/aio-hub/contents/README.md",
+            "html_url": "https://github.com/wfjajara/aio-hub/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    },
+    {
+      "repo": {
+        "id": 1359463287,
+        "node_id": "R_kgDOUQfDdw",
+        "name": "aio-prop-control-plane-dev",
+        "full_name": "wfjajara/aio-prop-control-plane-dev",
+        "private": true,
+        "owner": {
+          "login": "wfjajara",
+          "id": 318816915,
+          "node_id": "U_kgDOEwDCkw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/318816915?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wfjajara",
+          "html_url": "https://github.com/wfjajara",
+          "followers_url": "https://api.github.com/users/wfjajara/followers",
+          "following_url": "https://api.github.com/users/wfjajara/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wfjajara/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wfjajara/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wfjajara/subscriptions",
+          "organizations_url": "https://api.github.com/users/wfjajara/orgs",
+          "repos_url": "https://api.github.com/users/wfjajara/repos",
+          "events_url": "https://api.github.com/users/wfjajara/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wfjajara/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev",
+        "description": null,
+        "fork": false,
+        "url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev",
+        "forks_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/forks",
+        "keys_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/teams",
+        "hooks_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/hooks",
+        "issue_events_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/events",
+        "assignees_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/tags",
+        "blobs_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/languages",
+        "stargazers_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/stargazers",
+        "contributors_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/contributors",
+        "subscribers_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/subscribers",
+        "subscription_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/subscription",
+        "commits_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/merges",
+        "archive_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/downloads",
+        "issues_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/labels{/name}",
+        "releases_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/deployments",
+        "created_at": "2026-09-06T19:43:27Z",
+        "updated_at": "2026-09-07T20:43:25Z",
+        "pushed_at": "2026-11-27T03:17:41Z",
+        "git_url": "git://github.com/wfjajara/aio-prop-control-plane-dev.git",
+        "ssh_url": "git@github.com:wfjajara/aio-prop-control-plane-dev.git",
+        "clone_url": "https://github.com/wfjajara/aio-prop-control-plane-dev.git",
+        "svn_url": "https://github.com/wfjajara/aio-prop-control-plane-dev",
+        "homepage": "https://aio-prop-control-plane-dev.vercel.app",
+        "size": 409,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "language": "JavaScript",
+        "has_issues": true,
+        "has_projects": true,
+        "has_downloads": false,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_discussions": false,
+        "forks_count": 0,
+        "mirror_url": null,
+        "archived": false,
+        "disabled": false,
+        "open_issues_count": 9,
+        "license": null,
+        "allow_forking": true,
+        "is_template": false,
+        "web_commit_signoff_required": false,
+        "has_pull_requests": true,
+        "pull_request_creation_policy": "all",
+        "topics": [],
+        "visibility": "private",
+        "forks": 0,
+        "open_issues": 9,
+        "watchers": 0,
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      },
+      "languages": {
+        "JavaScript": 71704
+      },
+      "open_pulls": [
+        {
+          "number": 11,
+          "title": "ci: pin PRC Playwright runner to Ubuntu 24.04",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/11",
+          "created_at": "2026-11-27T03:17:47Z",
+          "updated_at": "2026-11-27T03:20:24Z",
+          "user": "wfjajara",
+          "head": "fix/prc-e2e-runner-ubuntu-24-04-2026-11-27",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 10,
+          "title": "docs: clarify AIO Prop control-plane scope and security boundaries",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/10",
+          "created_at": "2026-11-27T03:13:49Z",
+          "updated_at": "2026-11-27T03:20:28Z",
+          "user": "wfjajara",
+          "head": "docs/readme-control-plane-boundaries-2026-11-27",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 9,
+          "title": "Tiny Workers MVP v1 — fail-closed microexecution fabric",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/9",
+          "created_at": "2026-09-08T15:55:44Z",
+          "updated_at": "2026-11-27T03:22:57Z",
+          "user": "wfjajara",
+          "head": "tiny-workers-mvp-v1",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 8,
+          "title": "DIS-19: External Decision API Closure Wave",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/8",
+          "created_at": "2026-09-08T02:58:52Z",
+          "updated_at": "2026-11-27T03:22:55Z",
+          "user": "wfjajara",
+          "head": "dis-19-external-decision-api-closure-wave",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 7,
+          "title": "PQB-v2 Answer Surface Closure v1",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/7",
+          "created_at": "2026-09-08T02:19:36Z",
+          "updated_at": "2026-10-29T13:10:50Z",
+          "user": "wfjajara",
+          "head": "pqb-v2-answer-surface-closure-v1",
+          "base": "development",
+          "labels": []
+        },
+        {
+          "number": 6,
+          "title": "Add Vercel Web Analytics integration",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/6",
+          "created_at": "2026-09-08T02:12:12Z",
+          "updated_at": "2026-11-27T03:22:54Z",
+          "user": "vercel[bot]",
+          "head": "vercel/vercel-web-analytics-integrati-7nd18q",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 5,
+          "title": "TSI W2 Serving Runtime Closure v1 (Preview only)",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/5",
+          "created_at": "2026-09-08T01:19:51Z",
+          "updated_at": "2026-09-08T15:35:14Z",
+          "user": "wfjajara",
+          "head": "tsi-w2-serving-runtime-closure-v1",
+          "base": "development",
+          "labels": []
+        },
+        {
+          "number": 4,
+          "title": "Prop Web Canonical Reconciliation & Backend Sync Wave v1",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/4",
+          "created_at": "2026-09-08T00:23:36Z",
+          "updated_at": "2026-11-27T03:22:52Z",
+          "user": "wfjajara",
+          "head": "prop-web-canonical-reconciliation-v1",
+          "base": "main",
+          "labels": []
+        },
+        {
+          "number": 3,
+          "title": "PRC Wave1 Closure Patch + D10 Evidence Matrix — NO MERGE",
+          "draft": true,
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/pull/3",
+          "created_at": "2026-09-07T20:50:10Z",
+          "updated_at": "2026-11-27T03:22:49Z",
+          "user": "wfjajara",
+          "head": "prc-wave1-slo-auth-ux-v1",
+          "base": "main",
+          "labels": []
+        }
+      ],
+      "open_issues_including_prs_count": 9,
+      "open_issues": [],
+      "releases": [],
+      "tags": [],
+      "branches": [
+        {
+          "name": "development",
+          "protected": false,
+          "commit_sha": "f85bdba42e97668376a41598c9f4d10aab218fe4"
+        },
+        {
+          "name": "dis19-exact-head-validation-12c5b534",
+          "protected": false,
+          "commit_sha": "12c5b534a5a15780a8590a24112b840038017110"
+        },
+        {
+          "name": "dis-19-external-decision-api-closure-wave",
+          "protected": false,
+          "commit_sha": "12c5b534a5a15780a8590a24112b840038017110"
+        },
+        {
+          "name": "dis-19-preview-retry-05ae0d16",
+          "protected": false,
+          "commit_sha": "05ae0d16d7c5889676d516fa41bea171b2c3a939"
+        },
+        {
+          "name": "docs/readme-control-plane-boundaries-2026-11-27",
+          "protected": false,
+          "commit_sha": "3b8ab3224cd0270b68b8140f969680e96463b86c"
+        },
+        {
+          "name": "fix/prc-e2e-runner-ubuntu-24-04-2026-11-27",
+          "protected": false,
+          "commit_sha": "6805444069ac5726865e818f5293ac2063aaec52"
+        },
+        {
+          "name": "main",
+          "protected": false,
+          "commit_sha": "cc53fd576bef0b7c0039723beea44840a2a924bf"
+        },
+        {
+          "name": "pc-wave2-frontend-cutover-v1",
+          "protected": false,
+          "commit_sha": "0883f87db55c36ebeb549d54e314b3640d02edc1"
+        },
+        {
+          "name": "pqb-v2-answer-surface-closure-v1",
+          "protected": false,
+          "commit_sha": "a0624730eb1a694a19e10f502fe812cb671abf93"
+        },
+        {
+          "name": "prc-wave1-session-proxy-verify",
+          "protected": false,
+          "commit_sha": "392d845afcde8781d32bae1293d50a0b401a137d"
+        },
+        {
+          "name": "prc-wave1-slo-auth-ux-v1",
+          "protected": false,
+          "commit_sha": "d4507919e075848dd4b5f1cfba1e13c069897e9d"
+        },
+        {
+          "name": "prc-wave2-1-performance-handlers-v1",
+          "protected": false,
+          "commit_sha": "471feff31abcf2d439ec92175f8e5d5f458087e6"
+        },
+        {
+          "name": "prc-wave2-per-v1",
+          "protected": false,
+          "commit_sha": "cc53fd576bef0b7c0039723beea44840a2a924bf"
+        },
+        {
+          "name": "prod-safe-4gate-validation-20260907",
+          "protected": false,
+          "commit_sha": "dfbc822a74d87fa052be324b7bf85bf4a87881d9"
+        },
+        {
+          "name": "prop-web-canonical-reconciliation-v1",
+          "protected": false,
+          "commit_sha": "19ba2b429c8907d1159e1167cdcb2c63ef713d79"
+        },
+        {
+          "name": "rebaseline-6cbdb6c31-cutover",
+          "protected": false,
+          "commit_sha": "9bfca98ff6c973435fc714e9a5a88cc50528f7c1"
+        },
+        {
+          "name": "tiny-workers-mvp-v1",
+          "protected": false,
+          "commit_sha": "2acea4ec13d45c55f2c3c5d11646b35019890122"
+        },
+        {
+          "name": "tsi-w2-serving-runtime-closure-v1",
+          "protected": false,
+          "commit_sha": "bd82f6afccd585e978e20793eeee7acd156930d8"
+        },
+        {
+          "name": "vercel/vercel-web-analytics-integrati-7nd18q",
+          "protected": false,
+          "commit_sha": "050164e1767eb15a6c468211e6e294c93232258d"
+        }
+      ],
+      "workflows": {
+        "total_count": 20,
+        "workflows": [
+          {
+            "name": "DIS-19 Exact Head External Validation",
+            "path": ".github/workflows/dis19-exact-head-validation-run.yml",
+            "state": "active",
+            "created_at": "2026-09-08T00:17:25.000-04:00",
+            "updated_at": "2026-09-08T00:17:25.000-04:00"
+          },
+          {
+            "name": "DIS-19 External Decision API Build Gate",
+            "path": ".github/workflows/dis19-external-api-build.yml",
+            "state": "active",
+            "created_at": "2026-09-07T22:58:11.000-04:00",
+            "updated_at": "2026-09-07T22:58:11.000-04:00"
+          },
+          {
+            "name": "Governance Wave B Controls",
+            "path": ".github/workflows/governance-wave-b.yml",
+            "state": "active",
+            "created_at": "2026-09-07T17:21:21.000-04:00",
+            "updated_at": "2026-09-07T17:21:21.000-04:00"
+          },
+          {
+            "name": "Governance Wave C Controls",
+            "path": ".github/workflows/governance-wave-c.yml",
+            "state": "active",
+            "created_at": "2026-09-07T19:51:23.000-04:00",
+            "updated_at": "2026-09-07T19:51:23.000-04:00"
+          },
+          {
+            "name": "Governance Wave D Controls",
+            "path": ".github/workflows/governance-wave-d.yml",
+            "state": "active",
+            "created_at": "2026-09-07T20:35:55.000-04:00",
+            "updated_at": "2026-09-07T20:35:55.000-04:00"
+          },
+          {
+            "name": "Governance Wave E Controls",
+            "path": ".github/workflows/governance-wave-e.yml",
+            "state": "active",
+            "created_at": "2026-09-07T20:52:26.000-04:00",
+            "updated_at": "2026-09-07T20:52:26.000-04:00"
+          },
+          {
+            "name": "Governance Wave F Closure",
+            "path": ".github/workflows/governance-wave-f-closure.yml",
+            "state": "active",
+            "created_at": "2026-09-07T22:59:28.000-04:00",
+            "updated_at": "2026-09-07T22:59:28.000-04:00"
+          },
+          {
+            "name": "Governance Wave F Controls",
+            "path": ".github/workflows/governance-wave-f.yml",
+            "state": "active",
+            "created_at": "2026-09-07T22:10:41.000-04:00",
+            "updated_at": "2026-09-07T22:10:41.000-04:00"
+          },
+          {
+            "name": "Governance Wave F.2 Trust Boundary Diagnosis",
+            "path": ".github/workflows/governance-wave-f2-trust-boundary.yml",
+            "state": "active",
+            "created_at": "2026-09-08T12:20:39.000-04:00",
+            "updated_at": "2026-09-08T12:20:39.000-04:00"
+          },
+          {
+            "name": "JEEL Rollout Gate",
+            "path": ".github/workflows/jeel-rollout-gate.yml",
+            "state": "active",
+            "created_at": "2026-09-07T17:51:43.000-04:00",
+            "updated_at": "2026-09-07T17:51:43.000-04:00"
+          },
+          {
+            "name": "PRC Wave1 Browser E2E",
+            "path": ".github/workflows/prc-wave1-browser-e2e.yml",
+            "state": "active",
+            "created_at": "2026-09-07T14:36:51.000-04:00",
+            "updated_at": "2026-09-07T16:43:20.000-04:00"
+          },
+          {
+            "name": "PRC Wave1 Session Proxy Auth Diagnostic",
+            "path": ".github/workflows/prc-wave1-session-proxy-auth-diagnostic.yml",
+            "state": "active",
+            "created_at": "2026-09-07T17:18:23.000-04:00",
+            "updated_at": "2026-09-07T17:18:23.000-04:00"
+          },
+          {
+            "name": "PRC Wave1 Session Proxy Tenant Write E2E",
+            "path": ".github/workflows/prc-wave1-session-proxy-tenant-write-e2e.yml",
+            "state": "active",
+            "created_at": "2026-09-07T17:15:58.000-04:00",
+            "updated_at": "2026-09-07T17:15:58.000-04:00"
+          },
+          {
+            "name": "PRC Wave2.1 Preview E2E",
+            "path": ".github/workflows/prc-wave2-1-preview-e2e.yml",
+            "state": "active",
+            "created_at": "2026-09-07T20:48:19.000-04:00",
+            "updated_at": "2026-09-07T20:48:19.000-04:00"
+          },
+          {
+            "name": "Production Safe 4-Gate Validation",
+            "path": ".github/workflows/prod-safe-4gate-validation.yml",
+            "state": "active",
+            "created_at": "2026-09-07T14:37:29.000-04:00",
+            "updated_at": "2026-09-07T14:37:29.000-04:00"
+          },
+          {
+            "name": "Tiny Workers MVP",
+            "path": ".github/workflows/tiny-workers-mvp.yml",
+            "state": "active",
+            "created_at": "2026-09-08T11:55:36.000-04:00",
+            "updated_at": "2026-09-08T11:55:36.000-04:00"
+          },
+          {
+            "name": "Wave2 Auth Diagnose",
+            "path": ".github/workflows/wave2-auth-diagnose.yml",
+            "state": "active",
+            "created_at": "2026-09-07T13:25:25.000-04:00",
+            "updated_at": "2026-09-07T13:31:53.000-04:00"
+          },
+          {
+            "name": "Wave2 Auth E2E",
+            "path": ".github/workflows/wave2-auth-e2e.yml",
+            "state": "active",
+            "created_at": "2026-09-07T12:06:44.000-04:00",
+            "updated_at": "2026-09-07T13:31:53.000-04:00"
+          },
+          {
+            "name": "Wave2 Browser E2E",
+            "path": ".github/workflows/wave2-browser-e2e.yml",
+            "state": "active",
+            "created_at": "2026-09-07T13:20:14.000-04:00",
+            "updated_at": "2026-09-07T13:31:53.000-04:00"
+          },
+          {
+            "name": "ZCP Production Gate",
+            "path": ".github/workflows/zcp-production-gate.yml",
+            "state": "active",
+            "created_at": "2026-09-07T17:30:45.000-04:00",
+            "updated_at": "2026-09-07T17:30:45.000-04:00"
+          }
+        ]
+      },
+      "runs_total_count": 555,
+      "recent_runs": [
+        {
+          "name": "PRC Wave1 Browser E2E",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "fix/prc-e2e-runner-ubuntu-24-04-2026-11-27",
+          "event": "pull_request",
+          "created_at": "2026-11-27T03:17:50Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/45933338176"
+        },
+        {
+          "name": "PRC Wave1 Browser E2E",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "docs/readme-control-plane-boundaries-2026-11-27",
+          "event": "pull_request",
+          "created_at": "2026-11-27T03:13:52Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/45932936288"
+        },
+        {
+          "name": "PRC Wave1 Browser E2E",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "prop-web-canonical-reconciliation-v1",
+          "event": "pull_request",
+          "created_at": "2026-09-09T17:05:17Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34380754383"
+        },
+        {
+          "name": "Tiny Workers MVP",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "pull_request",
+          "created_at": "2026-09-09T02:37:45Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34303971052"
+        },
+        {
+          "name": "PRC Wave1 Browser E2E",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "pull_request",
+          "created_at": "2026-09-09T02:37:45Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34303970997"
+        },
+        {
+          "name": "Tiny Workers MVP",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "push",
+          "created_at": "2026-09-09T02:37:42Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34303968227"
+        },
+        {
+          "name": "PRC Wave1 Browser E2E",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "pull_request",
+          "created_at": "2026-09-09T02:37:31Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34303957156"
+        },
+        {
+          "name": "Tiny Workers MVP",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "pull_request",
+          "created_at": "2026-09-09T02:37:31Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34303957113"
+        },
+        {
+          "name": "Tiny Workers MVP",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "push",
+          "created_at": "2026-09-09T02:37:29Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34303955237"
+        },
+        {
+          "name": "PRC Wave1 Browser E2E",
+          "status": "completed",
+          "conclusion": "success",
+          "head_branch": "tiny-workers-mvp-v1",
+          "event": "pull_request",
+          "created_at": "2026-09-08T22:59:45Z",
+          "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/actions/runs/34288584686"
+        }
+      ],
+      "collaborators": [
+        {
+          "login": "wfjajara",
+          "type": "User",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        }
+      ],
+      "teams": [],
+      "invitations": {
+        "count": 0,
+        "invitations": []
+      },
+      "community": {
+        "health_percentage": 14,
+        "description": null,
+        "documentation": "https://aio-prop-control-plane-dev.vercel.app",
+        "files": {
+          "code_of_conduct": null,
+          "code_of_conduct_file": null,
+          "contributing": null,
+          "issue_template": null,
+          "pull_request_template": null,
+          "license": null,
+          "readme": {
+            "url": "https://api.github.com/repos/wfjajara/aio-prop-control-plane-dev/contents/README.md",
+            "html_url": "https://github.com/wfjajara/aio-prop-control-plane-dev/blob/main/README.md"
+          }
+        },
+        "updated_at": null
+      }
+    }
+  ],
+  "rate_limit_core_at_end": {
+    "limit": 5000,
+    "used": 148,
+    "remaining": 4852,
+    "reset": 1796928137
+  }
+}
