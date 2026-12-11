@@ -170,6 +170,22 @@ Rationale: 5 módulos novos + wrapper/dispatch; coletor com ~25 endpoints, duas 
 
 **Revisão @sm — River (2026-12-10): estimativa CONFIRMADA em 8 pts, com fatiamento interno adotado (não duas stories).** Calibração contra o precedente `graph-dashboard` entregue (12 arquivos / ~2,5k linhas): **GHCLI-001a (3 pts)** = bin wrapper + dispatch + collector (paginação de repos) + inventory md/json + testes de CLI/exit-2 — valor entregue cedo e demonstrável; **GHCLI-001b (5 pts)** = probes/regras de auditoria + `--deep` (check-runs, datas de branch, análise estática) + redações + fixtures extensas (maior incerteza: formatos de saída do `gh` por endpoint e falso-positivos da análise estática). Sequência obrigatória 1a→1b (1b consome o collector de 1a); checkpoint ao fim de 1a antes de 1b. Confiança pós-revisão: **Média-Alta para 1a, Média para 1b**. Manter story única preserva a coesão dos ACs e evita overhead de duas stories para uma capacidade só. Pendência restante do backlog: documento formal do epic `GITHUB-GOVERNANCE` (@sm/@pm) — não bloqueia o desenvolvimento desta story.
 
+## QA Results
+
+### Review Date: 2026-12-11
+
+### Reviewed By: Quinn (Test Architect) — revisão independente da implementação (Dex/@dev), escopo: fatia GHCLI-001a / PR #15 @ `1be50474`
+
+- Re-execução independente nesta sessão: `tests/unit/github-audit/inventory.test.js` + `tests/unit/port-denylist.test.js` — **46/46 verdes**.
+- Inspeção de código: coletor somente-leitura com slimming na coleta, preflight tipado (`gh` ausente/não autenticado → exit 2), paginação correta, dispatcher com exit codes propagados; nenhum valor de segredo tocado nesta fatia. Sem issues de severidade alta no escopo 1a.
+- Concerns registrados no gate: cobertura de testes dos caminhos org-mode/erro-HTTP/dispatch; truncamento silencioso em `MAX_PAGES`; e a pendência planejada da 1b (`audit`, regras, `--deep`, redações).
+
+### Gate Status
+
+Gate: CONCERNS → docs/qa/gates/GITHUB-GOVERNANCE.GHCLI-001-aiox-github-inventory-audit-cli.yml
+
+> Nota de ciclo de vida: veredito escopado à fatia 1a. A transição `InReview → Done` fica **adiada para o gate da GHCLI-001b** (os ACs de audit ainda não estão implementados) — desvio documentado da tabela padrão do qa-gate para entrega fatiada aprovada pelo @sm/usuário. A story permanece `InReview`.
+
 ## Change Log
 
 | Date | Version | Description | Author |
@@ -179,3 +195,4 @@ Rationale: 5 módulos novos + wrapper/dispatch; coletor com ~25 endpoints, duas 
 | 2026-12-10 | 1.0.1 | @sm complexity review: 8 pts confirmed, internally sliced 3 (inventory/collector) + 5 (audit/deep/static) with checkpoint after 1a; single story retained. | @sm (River) via Aria |
 | 2026-12-10 | 1.0.2 | Development started (yolo mode, slice 1a: bin + collector + inventory) — Status: Ready → InProgress | @dev (Dex) |
 | 2026-12-10 | 1.1.0 | Development complete (slice 1a) — Status: InProgress → InReview | @dev (Dex) |
+| 2026-12-11 | 1.1.1 | QA Gate CONCERNS (slice 1a) — status held at InReview pending GHCLI-001b gate | @qa (Quinn) |
