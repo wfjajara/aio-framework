@@ -203,3 +203,33 @@ describe('aiox github inventory CLI', () => {
     expect(() => parseArgs(['inventory', '--format', 'yaml'])).toThrow(/--format/);
   });
 });
+
+describe('github-audit pagination cap (MNT-001)', () => {
+  function infinitePagesRunner({ emptyAfterCap }) {
+    const base = makeRunner({});
+    return async (args) => {
+      const key = args.join(' ');
+      if (key.startsWith('api user/repos?')) {
+        const page = Number(new URLSearchParams(key.slice('api user/repos?'.length)).get('page') || 1);
+        if (emptyAfterCap && page > 200) return { status: 0, stdout: '[]', stderr: '' };
+        const items = Array.from({ length: 100 }, (_, i) => repoFixture((page - 1) * 100 + i + 1));
+        return { status: 0, stdout: JSON.stringify(items), stderr: '' };
+      }
+      return base(args);
+    };
+  }
+
+  test('surfaces truncation in errors when pages continue past MAX_PAGES', async () => {
+    const collector = createCollector(infinitePagesRunner({ emptyAfterCap: false }));
+    const data = await collector.collectInventory({});
+    expect(data.repos).toHaveLength(20000);
+    expect(data.errors.some((e) => /truncated at MAX_PAGES=200/.test(e.message))).toBe(true);
+  });
+
+  test('exactly at cap with empty probe page is not truncated', async () => {
+    const collector = createCollector(infinitePagesRunner({ emptyAfterCap: true }));
+    const data = await collector.collectInventory({});
+    expect(data.repos).toHaveLength(20000);
+    expect(data.errors.some((e) => /truncated/.test(e.message))).toBe(false);
+  });
+});
