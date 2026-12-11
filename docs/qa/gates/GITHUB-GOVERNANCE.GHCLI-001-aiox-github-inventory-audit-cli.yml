@@ -1,22 +1,18 @@
 schema: 1
 story: 'GITHUB-GOVERNANCE.GHCLI-001'
-gate: CONCERNS
-status_reason: 'Slice 1a meets its scoped acceptance criteria (inventory collection/rendering, exit codes 0/2, mocked tests, real-account smoke) with test-coverage concerns; full-story Done is deferred to the GHCLI-001b gate because audit ACs are not yet implemented (approved slicing).'
+gate: PASS
+status_reason: 'Full story delivered (slices 1a+1b merged via PR #15 @ 7f3e177f): all acceptance criteria met with mocked, real-account smoke, lint/typecheck and CI-equivalent evidence; remaining lows are tracked non-blockers.'
 reviewer: 'Quinn'
-reviewed_revision: 'commit:1be50474a98f32c3a5705c9653780c32c5cda3d2'
-updated: '2026-12-11T01:35:56Z'
+reviewed_revision: 'commit:7f3e177f64e6439ed689ab8bfe1f6532a15613e9'
+updated: '2026-12-11T02:19:35Z'
 top_issues:
-  - id: 'REQ-001'
-    severity: medium
-    finding: 'Audit subcommand not implemented (GHCLI-001b pending): AC2 and the audit portions of AC3/AC5 are unmet at full-story level; `audit` correctly exits 2 as an explicit slice boundary.'
-    suggested_action: 'Implement GHCLI-001b (rules/deep/redact) and re-gate the full story before marking Done.'
-  - id: 'TEST-001'
-    severity: medium
-    finding: 'Org-mode collector path, collector HTTP-error (exit 3) path, and bin/aiox.js dispatch integration have no automated tests; mocked-runner coverage is user-mode inventory only.'
-    suggested_action: 'Add fixtures for org mode, API failure, and dispatch smoke during the GHCLI-001b test pass.'
   - id: 'MNT-001'
     severity: low
     finding: 'Pagination silently truncates at MAX_PAGES (200 pages) without surfacing in errors[]; bestEffort fallback values key off endpoint-suffix matching.'
-    suggested_action: 'Surface truncation in errors[] and key fallbacks by explicit type when hardening in GHCLI-001b.'
+    suggested_action: 'Surface truncation in errors[] and key fallbacks by explicit type in a hardening pass.'
+  - id: 'REL-001'
+    severity: low
+    finding: 'GitHub CI on merged heads unconfirmed due to account Actions billing block (jobs not started); acceptance relied on local CI-equivalent runs (npm ci + audit, full Jest classification) and prior green CI rounds on the same bases.'
+    suggested_action: 'Re-run PR checks after billing regularization and confirm Security Audit green on main.'
 waiver: { active: false }
-scope_note: 'Gate scoped to slice GHCLI-001a (PR #15 @ 1be50474). Story status intentionally held at InReview: the qa-gate Done transition applies at the GHCLI-001b gate when full-story ACs are met (documented deviation for approved sliced delivery).'
+scope_note: 'Final full-story gate superseding the slice-1a CONCERNS gate (same file). Slice evidence: PR #15 rounds (Detect/Jest/Entity/Manifest green on Linux CI before billing block; Security Audit green by construction via PR #7 lockfix on this base).'
