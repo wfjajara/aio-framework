@@ -1,0 +1,105 @@
+name: PR Metrics Apply
+
+# Workflow PRIVILEGIADO (remediação AUD-001, auditoria GitHub 2026-12-10).
+# Dispara apenas após o término do "PR Automation" (workflow_run roda a partir
+# da branch default, com o código confiável deste repositório). Ele NÃO executa
+# código do PR: apenas baixa o artefato de métricas, valida os dados (JSON +
+# metadados) e faz commit/push do arquivo de métricas na branch do PR.
+# O workflow que executa código do PR (pr-automation.yml) é read-only.
+
+on:
+  workflow_run:
+    workflows: ["PR Automation"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: pr-metrics-apply-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    name: Apply PR metrics to head branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request'
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download metrics artifact from PR Automation run
+        uses: actions/download-artifact@v4
+        with:
+          name: pr-metrics
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          # Fora do workspace: o checkout posterior não pode apagar o artefato.
+          path: ${{ runner.temp }}/pr-metrics-artifact
+
+      - name: Validate artifact metadata (treat as untrusted data)
+        id: meta
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/pr-metrics-artifact
+        run: |
+          META="$ARTIFACT_DIR/pr-metrics-metadata.json"
+          test -f "$META"
+          jq -e . "$ARTIFACT_DIR/quality-metrics.json" > /dev/null
+
+          PR_NUMBER=$(jq -r '.pr_number' "$META")
+          HEAD_REF=$(jq -r '.head_ref' "$META")
+          SAME_REPO=$(jq -r '.same_repo' "$META")
+
+          case "$PR_NUMBER" in
+            ''|*[!0-9]*) echo "::error::pr_number inválido no artefato."; exit 1 ;;
+          esac
+          if ! [[ "$HEAD_REF" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]] || [[ "$HEAD_REF" == *".."* ]]; then
+            echo "::error::head_ref inválido no artefato."
+            exit 1
+          fi
+          case "$SAME_REPO" in
+            true|false) ;;
+            *) echo "::error::same_repo inválido no artefato."; exit 1 ;;
+          esac
+
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
+          echo "same_repo=$SAME_REPO" >> "$GITHUB_OUTPUT"
+
+      - name: Skip fork PRs (push requires a same-repo head branch)
+        if: steps.meta.outputs.same_repo != 'true'
+        env:
+          PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
+        run: |
+          echo "::warning::PR #${PR_NUMBER} é de fork: métricas registradas como artefato, sem push para a branch do fork."
+
+      - name: Checkout PR head branch (no code execution in this job)
+        if: steps.meta.outputs.same_repo == 'true'
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.meta.outputs.head_ref }}
+          fetch-depth: 0
+          # Credenciais persistidas SOMENTE neste job privilegiado (necessárias ao push).
+          persist-credentials: true
+
+      - name: Copy metrics, commit and push
+        if: steps.meta.outputs.same_repo == 'true'
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/pr-metrics-artifact
+          HEAD_REF: ${{ steps.meta.outputs.head_ref }}
+        run: |
+          mkdir -p .aiox/data
+          cp "$ARTIFACT_DIR/quality-metrics.json" .aiox/data/quality-metrics.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- .aiox/data/quality-metrics.json; then
+            echo "No metrics changes to commit."
+            exit 0
+          fi
+          git add .aiox/data/quality-metrics.json
+          git commit -m "chore(metrics): update quality metrics [skip ci]"
+          git push origin "HEAD:$HEAD_REF"
