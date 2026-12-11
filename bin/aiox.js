@@ -77,6 +77,7 @@ USAGE:
   aiox sdc plan <story.md>          # Lean full-sdc plan/progress
   aiox sdc next <story-id>          # Next SDC phase + skill
   aiox wave plan --stories a,b      # Lean wave-execute DAG plan
+  aiox github inventory [--out <dir>] [--format md|json|both]  # GitHub estate inventory (read-only)
   aiox-delegate codex -t <slug>     # Delegate implementation to external executor
   npx aiox-core@latest enterprise upgrade --target . --dry-run --enterprise-source <path>
                                        # Plan Pro to Enterprise upgrade
@@ -943,6 +944,19 @@ async function main() {
         process.exit(1);
       }
       break;
+
+    case 'github': {
+      // GitHub estate inventory/audit (read-only) — GHCLI-001
+      try {
+        const { run } = require('../.aiox-core/core/github-audit/cli');
+        const code = await run(args.slice(1));
+        if (code) process.exit(code);
+      } catch (error) {
+        console.error(`❌ GitHub command error: ${error.message}`);
+        process.exit(1);
+      }
+      break;
+    }
 
     case 'enterprise':
       // AIOX Enterprise Upgrade Planning - Story PEM.1

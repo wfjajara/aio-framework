@@ -7,7 +7,7 @@
 | Story ID | GHCLI-001 |
 | Epic | GITHUB-GOVERNANCE |
 | Wave | 1 |
-| Status | Ready |
+| Status | InReview |
 | Priority | P1 |
 | Executor | @dev |
 | Quality Gate | @architect |
@@ -87,7 +87,7 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 
 ## Tasks / Subtasks
 
-- [ ] 1. Criar `bin/aiox-github.js` (wrapper fino, padrão `aiox-graph.js`) e registrar dispatch/help em `bin/aiox.js` (AC1, AC4)
+- [x] 1. Criar `bin/aiox-github.js` (wrapper fino, padrão `aiox-graph.js`) e registrar dispatch/help em `bin/aiox.js` (AC1, AC4)
 - [ ] 2. Implementar `collector.js`: subprocess `gh` injetável, paginação, probes com status, nomes-only para secrets/variables, `--deep` (check-runs por PR, datas por branch, workflows estáticos) (AC1–AC3)
 - [ ] 3. Implementar `rules.js`: taxonomia de achados da spec §6 (severity/category/recommendation/suggested_agent) (AC2, AC5)
 - [ ] 4. Implementar `redact.js`: campos secret-like e URLs com segmento tipo-token (AC3)
@@ -110,7 +110,7 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 ## Definition of Done
 
 - [ ] `bin/aiox-github.js` + `.aiox-core/core/github-audit/*` implemented per spec (inventory + audit, `--deep`, `--format`, `--out`, `--fail-on`)
-- [ ] `aiox github …` registered in `bin/aiox.js` dispatch and help text
+- [x] `aiox github …` registered in `bin/aiox.js` dispatch and help text
 - [ ] Unit/CLI tests with mocked `gh` runner and fixtures (rules, redaction, static patterns, exit codes) green in `npm test`
 - [ ] Manual read-only smoke run against a real account produces md+json comparable to the 2026-12-10 baseline counts
 - [ ] Usage documented in `docs/guides/` with examples; spec/architecture docs linked from this story
@@ -125,9 +125,27 @@ O inventário/auditoria do GitHub de 2026-12-10 foram executados com scripts ad-
 - `.aiox-core/core/github-audit/rules.js`
 - `.aiox-core/core/github-audit/report.js`
 - `.aiox-core/core/github-audit/redact.js`
-- `tests/unit/github-audit/*.test.js` (exact layout follows repo test conventions at implementation time)
+- `tests/unit/github-audit/inventory.test.js`
 - `docs/guides/github-audit.md`
 - `docs/architecture/github-audit-cli-spec.md` (spec, já existente)
+
+## Dev Agent Record
+
+### Agent Model Used
+
+Dex (@dev), executor da fatia 1a — sessão conduzida via Aria/River em 2026-12-10, modo YOLO da task de desenvolvimento (decisões em `.ai/decision-log-GHCLI-001.md`).
+
+### Completion Notes (slice 1a)
+
+- Entregue: `bin/aiox-github.js` + núcleo `.aiox-core/core/github-audit/{cli,collector,report}.js` (inventory somente-leitura: preflight `gh`, paginação de repos, slimming de campos, md/json determinístico, exit codes 0/2/3), registro `github` no dispatch/help do `bin/aiox.js`, guia `docs/guides/github-audit.md`, testes com runner mockado (8/8).
+- Não entregue (1b, tarefas 2–5 na parte de audit/deep/rules/redact): subcomando `audit` existe só como fronteira explícita (exit 2 → GHCLI-001b). Checkboxes dessas tarefas seguem desmarcados de propósito.
+- Smoke real (manual, somente leitura): `node bin/aiox-github.js inventory --format both --out <temp>` → 8 repos, exit 0, rate limit reportado.
+- Gates: `eslint` (arquivos novos e repo inteiro) = 0; `tsc --noEmit` = 0; testes novos 8/8. Suíte completa local: 9046–9047 passando, com falhas classificadas como não relacionadas — flakes de timing (`suggestion-engine`, `health-check`: ambas verdes isoladas) e `bracket-scenarios.e2e` (falha determinística neste ambiente Windows mesmo em árvore limpa; verde nas rodadas de CI Linux do PR #6). Um hit real do `port-denylist` no código novo (comentário com padrão `secrets/`) foi corrigido e a suíte do denylist está verde.
+- CodeRabbit self-healing: **pulado** — binário não encontrado no WSL (`command -v coderabbit` vazio), conforme o tratamento de erro da task; revisão manual do @qa requerida.
+
+### Debug Log References
+
+- Nenhum log persistido no repo (scripts de debug ficaram em diretório temporário, fora da árvore).
 
 ## Validation Report — @po (2026-12-10)
 
@@ -159,3 +177,5 @@ Rationale: 5 módulos novos + wrapper/dispatch; coletor com ~25 endpoints, duas 
 | 2026-12-10 | draft | Story criada a partir da spec da arquiteta, a pedido do usuário (item 3), para entrar no backlog. Validação de prontidão (@po) e estimativa de complexidade (@sm) pendentes — não executadas aqui. | Aria (@architect) |
 | 2026-12-10 | 1.0.0 | Validated GO (8/10) — Status: Draft → Ready. Mechanical template fixes applied (executor assignment, Story statement, CodeRabbit/Tasks/Dev Notes sections); complexity assessed at 8 pts by Aria pending @sm review. | @po (Pax) via Aria |
 | 2026-12-10 | 1.0.1 | @sm complexity review: 8 pts confirmed, internally sliced 3 (inventory/collector) + 5 (audit/deep/static) with checkpoint after 1a; single story retained. | @sm (River) via Aria |
+| 2026-12-10 | 1.0.2 | Development started (yolo mode, slice 1a: bin + collector + inventory) — Status: Ready → InProgress | @dev (Dex) |
+| 2026-12-10 | 1.1.0 | Development complete (slice 1a) — Status: InProgress → InReview | @dev (Dex) |
