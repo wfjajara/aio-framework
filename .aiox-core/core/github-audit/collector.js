@@ -179,13 +179,13 @@ function createCollector(runner = defaultRunner) {
     }
   }
 
-  async function bestEffort(endpoint, slimFn) {
+  async function bestEffort(endpoint, slimFn, fallbackValue = null) {
     try {
       const data = await apiJson(endpoint);
       return { value: slimFn(data), error: null };
     } catch (err) {
       return {
-        value: endpoint.endsWith('orgs') || endpoint.endsWith('memberships/orgs') ? [] : null,
+        value: fallbackValue,
         error: { endpoint, status: err.status || null, message: err.message },
       };
     }
@@ -196,16 +196,23 @@ function createCollector(runner = defaultRunner) {
       ? `orgs/${encodeURIComponent(org)}/repos?per_page=${PER_PAGE}&sort=updated&direction=desc`
       : `user/repos?affiliation=owner,collaborator,organization_member&visibility=all&sort=updated&direction=desc&per_page=${PER_PAGE}`;
     const repos = [];
-    for (let page = 1; page <= MAX_PAGES; page += 1) {
+    let truncated = false;
+    for (let page = 1; ; page += 1) {
       const items = await apiJson(`${base}&page=${page}`);
       if (!Array.isArray(items)) {
         throw new CollectorError(`${base}&page=${page}`, 200, 'expected a JSON array of repositories');
       }
       repos.push(...items);
-      if (limit && repos.length >= limit) return repos.slice(0, limit).map(slimRepo);
+      if (limit && repos.length >= limit) return { repos: repos.slice(0, limit).map(slimRepo), truncated: false };
       if (items.length < PER_PAGE) break;
+      if (page >= MAX_PAGES) {
+        // One probe page past the cap distinguishes "exactly at cap" from truncated.
+        const extra = await apiJson(`${base}&page=${page + 1}`);
+        truncated = Array.isArray(extra) && extra.length > 0;
+        break;
+      }
     }
-    return repos.map(slimRepo);
+    return { repos: repos.map(slimRepo), truncated };
   }
 
   async function collectInventory({ org = null, limit = null } = {}) {
@@ -213,14 +220,22 @@ function createCollector(runner = defaultRunner) {
     const errors = [];
     const user = slimUser(await apiJson('user'));
 
-    const orgsResult = await bestEffort('user/orgs', (data) => (Array.isArray(data) ? data : []).map(slimOrg).filter(Boolean));
+    const orgsResult = await bestEffort('user/orgs', (data) => (Array.isArray(data) ? data : []).map(slimOrg).filter(Boolean), []);
     if (orgsResult.error) errors.push(orgsResult.error);
-    const membershipsResult = await bestEffort('user/memberships/orgs', (data) => (Array.isArray(data) ? data : []).map(slimMembership).filter(Boolean));
+    const membershipsResult = await bestEffort('user/memberships/orgs', (data) => (Array.isArray(data) ? data : []).map(slimMembership).filter(Boolean), []);
     if (membershipsResult.error) errors.push(membershipsResult.error);
 
-    const repos = await listRepos({ org, limit });
+    const listed = await listRepos({ org, limit });
+    const repos = listed.repos;
+    if (listed.truncated) {
+      errors.push({
+        endpoint: org ? `orgs/${org}/repos` : 'user/repos',
+        status: null,
+        message: `pagination truncated at MAX_PAGES=${MAX_PAGES} (${repos.length} repositories collected)`,
+      });
+    }
 
-    const rateResult = await bestEffort('rate_limit', (data) => (data && data.resources && data.resources.core) || null);
+    const rateResult = await bestEffort('rate_limit', (data) => (data && data.resources && data.resources.core) || null, null);
     if (rateResult.error) errors.push(rateResult.error);
 
     return {
