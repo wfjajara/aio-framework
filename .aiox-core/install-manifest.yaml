@@ -8,9 +8,9 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-10T21:10:40.388Z"
+generated_at: "2026-12-11T02:18:18.250Z"
 generator: scripts/generate-install-manifest.js
-file_count: 1172
+file_count: 1177
 files:
   - path: cli/commands/config/index.js
     hash: sha256:356d0cac24747a323fe52089a933d5e5583777cb1f07568e01e43ab0e2c3bcdc
@@ -504,6 +504,26 @@ files:
     hash: sha256:db61bee165e4a7dba3627275d52d6b162e3b2cbf47d31d88beb38682cb8352db
     type: core
     size: 484
+  - path: core/github-audit/cli.js
+    hash: sha256:2988483201fc85058a15519d90a2efcce849e9d3590ce712e94fe0c965d9cc7d
+    type: core
+    size: 7698
+  - path: core/github-audit/collector.js
+    hash: sha256:44410b8549252c8a4da6e2453f22b7125f54109d67d50a9db8a85196b8f3b6d1
+    type: core
+    size: 28052
+  - path: core/github-audit/redact.js
+    hash: sha256:5695a1a185293505f6c24b2788786ade17e0576880995c64dab08b7f8381fe50
+    type: core
+    size: 2211
+  - path: core/github-audit/report.js
+    hash: sha256:7b0678100a754bf8a12c74448a2f6af4889b372e2f53bd5fe97be69941809e94
+    type: core
+    size: 16278
+  - path: core/github-audit/rules.js
+    hash: sha256:50fce866702c6a803fd4becc5768c9bac8f3720e645b15a80998112b528c48ed
+    type: core
+    size: 26319
   - path: core/graph-dashboard/cli.js
     hash: sha256:29f273a06fecc77eb3e39162ba1aaf28e1cbadb2a000158f009817021a30b4d1
     type: core
@@ -1393,9 +1413,9 @@ files:
     type: data
     size: 9590
   - path: data/entity-registry.yaml
-    hash: sha256:d0cffded240e824644cb40c3f957a72959db85300a8002a1e51e33123da89d65
+    hash: sha256:70b4ccc7f98121eabf8901758687a3e5c3c33ea96d6d7c830a65b3ff5f041d44
     type: data
-    size: 595922
+    size: 598916
   - path: data/learned-patterns.yaml
     hash: sha256:24ac0b160615583a0ff783d3da8af80b7f94191575d6db2054ec8e10a3f945dc
     type: data
