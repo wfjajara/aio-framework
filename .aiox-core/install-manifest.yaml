@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-11T02:18:18.250Z"
+generated_at: "2026-12-11T03:14:14.384Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1177
 files:
@@ -509,9 +509,9 @@ files:
     type: core
     size: 7698
   - path: core/github-audit/collector.js
-    hash: sha256:44410b8549252c8a4da6e2453f22b7125f54109d67d50a9db8a85196b8f3b6d1
+    hash: sha256:f3c4f42e75d16d653c0ebf74a11f70cf6dc2c6a2b2b889724a414b1e063f26e4
     type: core
-    size: 28052
+    size: 28638
   - path: core/github-audit/redact.js
     hash: sha256:5695a1a185293505f6c24b2788786ade17e0576880995c64dab08b7f8381fe50
     type: core
