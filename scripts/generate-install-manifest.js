@@ -79,6 +79,7 @@ const EXCLUDE_PATTERNS = [
   /manifests\/agents\.csv$/,
   /manifests\/tasks\.csv$/,
   /manifests\/workers\.csv$/,
+  /diagnostics\/health-dashboard\/dist\//, // Build output (gitignored dist/, never shipped) - phantom manifest entries
   /index\.d\.ts$/, // Generated TypeScript definitions
 ];
 
