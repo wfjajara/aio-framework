@@ -130,7 +130,7 @@ Esta abordagem de duas fases elimina tanto a **inconsistência de planejamento**
 - **[Explorar usos não técnicos](#-além-do-desenvolvimento-de-software---squads)** → Escrita criativa, negócios, bem-estar, educação
 - **[Criar meus próprios agentes IA](#criando-seu-próprio-squad)** → Construir agentes para seu domínio
 - **[Navegar Squads prontos](docs/guides/squads-overview.md)** → Veja como criar e usar equipes de agentes IA
-- **[Entender a arquitetura](docs/architecture/ARCHITECTURE-INDEX.md)** → Mergulho técnico profundo
+- **[Entender a arquitetura](docs/core-architecture.md)** → Mergulho técnico profundo
 - **[Reportar problemas](https://github.com/SynkraAI/aiox-core/issues)** → Bug reports e feature requests
 
 ## Importante: Mantenha Sua Instalação AIOX Atualizada
@@ -429,7 +429,7 @@ cd aiox-core
 npm install
 
 # Executar o instalador
-npm run install:aiox
+npx aiox-core@latest install
 ```
 
 ### Configuração Rápida para Equipe
@@ -480,7 +480,7 @@ O AIOX vem com 12 agentes especializados:
 ### Guias Essenciais
 
 - 📖 **[Guia do Usuário](docs/guides/user-guide.md)** - Passo a passo completo desde a concepção até a conclusão do projeto
-- 🏗️ **[Arquitetura Principal](docs/architecture/AIOX-VISUAL-OVERVIEW.md)** - Mergulho técnico profundo e design do sistema
+- 🏗️ **[Arquitetura Principal](docs/core-architecture.md)** - Mergulho técnico profundo e design do sistema
 - 🚀 **[Guia de Squads](docs/guides/squads-guide.md)** - Estenda o AIOX para qualquer domínio além do desenvolvimento de software
 
 ### Documentação Adicional
@@ -489,10 +489,9 @@ O AIOX vem com 12 agentes especializados:
 - 📋 **[Primeiros Passos](docs/getting-started.md)** - Tutorial passo a passo para iniciantes
 - 🔧 **[Solução de Problemas](docs/troubleshooting.md)** - Soluções para problemas comuns
 - 🎯 **[Princípios Orientadores](docs/GUIDING-PRINCIPLES.md)** - Filosofia e melhores práticas do AIOX
-- 🏛️ **[Visão Geral da Arquitetura](docs/architecture/AIOX-VISUAL-OVERVIEW.md)** - Visão detalhada da arquitetura do sistema
-- ⚙️ **[Guia de Ajuste de Performance](docs/performance-tuning-guide.md)** - Otimize seu fluxo de trabalho AIOX
+- 🏛️ **[Visão Geral da Arquitetura](docs/architecture/orchestration-hierarchy.md)** - Visão detalhada da arquitetura do sistema
 - 🔒 **[Melhores Práticas de Segurança](docs/security-best-practices.md)** - Segurança e proteção de dados
-- 🔄 **[Guia de Migração](docs/migration-guide.md)** - Migração de versões anteriores
+- 🔄 **[Guia de Migração](docs/guides/config-migration-guide.md)** - Migração de versões anteriores
 - 📦 **[Versionamento e Releases](docs/versioning-and-releases.md)** - Política de versões
 
 ## 🤖 AIOX Autonomous Development Engine (ADE)
@@ -545,14 +544,6 @@ User Request → Spec Pipeline → Execution Engine → QA Review → Working Co
 ### 📖 Documentação ADE
 
 - **[Guia Completo do ADE](docs/guides/ade-guide.md)** - Tutorial passo a passo
-- **[Alterações nos Agentes](docs/architecture/ADE-AGENT-CHANGES.md)** - Comandos e capabilities por agente
-- **[Epic 1 - Worktree Manager](docs/architecture/ADE-EPIC1-HANDOFF.md)**
-- **[Epic 2 - Migration V2→V3](docs/architecture/ADE-EPIC2-HANDOFF.md)**
-- **[Epic 3 - Spec Pipeline](docs/architecture/ADE-EPIC3-HANDOFF.md)**
-- **[Epic 4 - Execution Engine](docs/architecture/ADE-EPIC4-HANDOFF.md)**
-- **[Epic 5 - Recovery System](docs/architecture/ADE-EPIC5-HANDOFF.md)**
-- **[Epic 6 - QA Evolution](docs/architecture/ADE-EPIC6-HANDOFF.md)**
-- **[Epic 7 - Memory Layer](docs/architecture/ADE-EPIC7-HANDOFF.md)**
 
 ### 🆕 Novos Comandos por Agente
 

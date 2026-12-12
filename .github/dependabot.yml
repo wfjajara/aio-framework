@@ -54,3 +54,18 @@ updates:
       - "automated"
     # reviewers removidos: a team de maintainers do upstream nao existe neste remote (wfjajara/aio-framework)
     # (a config upstream SynkraAI/aiox-core mantém os seus próprios reviewers).
+
+  # Nested lockfile (vendored diagnostics tool; no entry existed before —
+  # origin of the stale health-dashboard PRs/branches tracked in
+  # docs/operations/backlog.md)
+  - package-ecosystem: "npm"
+    directory: "/.aiox-core/scripts/diagnostics/health-dashboard"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+      - "automated"

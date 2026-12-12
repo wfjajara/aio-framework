@@ -5,6 +5,26 @@ All notable changes to Synkra AIOX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **docs:** `docs/operations/` (backlog, env-baseline, verification) and the
+  formal 2026-12-12 inventory/audit/review report under `docs/reports/`;
+  `.editorconfig`.
+
+### Fixed
+
+- **docs:** broken local links in `README.md`/`CONTRIBUTING.md` retargeted to
+  existing files or removed; nonexistent `npm run install:aiox` instruction
+  replaced with the real `npx aiox-core@latest install` flow.
+
+### Notes (decisions pending — not changed in this wave)
+
+- Canonical identity/security policy, Node floor (`.nvmrc`), `.gitignore` vs
+  tracked trees, `.env.example` single-source, and a single `verify` gate
+  remain explicit CEO decisions — see the 2026-12-12 report.
+
 ## [5.4.1] - 2026-08-15
 
 ### Changed
