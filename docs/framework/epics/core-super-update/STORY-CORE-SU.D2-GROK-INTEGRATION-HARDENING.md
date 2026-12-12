@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-section
+---
+
 # Story CORE-SU.D2: Grok integration hardening
 
 ## Status

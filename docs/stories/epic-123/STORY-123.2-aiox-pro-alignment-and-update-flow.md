@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 123.2: Alinhamento definitivo de `aiox-pro` e fluxo explícito de atualização
 
 ## Status

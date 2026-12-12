@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 123.1: Automação de sync do Pro entre `aiox-pro` e `aiox-core`
 
 ## Status

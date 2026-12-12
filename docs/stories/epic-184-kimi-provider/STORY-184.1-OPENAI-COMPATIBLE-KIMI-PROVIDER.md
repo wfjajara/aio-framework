@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # Story 184.1: OpenAI-Compatible Kimi Provider Contract
 
 ## Metadata

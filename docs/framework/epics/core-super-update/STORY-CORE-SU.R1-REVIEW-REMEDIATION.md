@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # Story CORE-SU.R1: Remediação da revisão do Core Super Update
 
 ## Status

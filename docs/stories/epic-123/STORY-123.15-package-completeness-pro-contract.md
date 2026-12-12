@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.15: Alinhar package completeness ao contrato Pro atual
 
 ## Status

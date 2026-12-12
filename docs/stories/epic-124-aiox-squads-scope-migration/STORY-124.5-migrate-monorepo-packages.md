@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 124.5: Migrate 3 monorepo packages para `@aiox-squads/*`
 
 | Field | Value |

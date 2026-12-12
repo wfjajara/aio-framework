@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.14: Alinhar ownership de lifecycle com QA gate
 
 ## Status

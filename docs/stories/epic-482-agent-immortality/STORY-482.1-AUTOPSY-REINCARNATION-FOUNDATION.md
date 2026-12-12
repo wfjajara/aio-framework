@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # Story 482.1: Autopsy and Reincarnation Foundation
 
 ## Metadata

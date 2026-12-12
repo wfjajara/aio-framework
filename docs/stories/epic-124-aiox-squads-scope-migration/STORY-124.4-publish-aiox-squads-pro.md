@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 124.4: Publish `@aiox-squads/pro` (cross-repo)
 
 | Field | Value |

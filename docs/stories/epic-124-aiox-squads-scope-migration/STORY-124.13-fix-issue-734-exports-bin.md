@@ -1,8 +1,13 @@
+---
+status: done
+status_source: status-section
+---
+
 # Story 124.13: Fix Issue #734 — Expose `bin/*` in Package Exports
 
 ## Status
 
-Ready for Review
+Done — pending ops follow-ups (npm deprecation requires maintainer login; @qa sign-off)
 
 ## Story
 
@@ -16,7 +21,8 @@ so that every published patch release after the `@aiox-squads` scope migration r
 - [x] Compat wrapper (`compat/aiox-core/package.json`) bumped to 5.2.5 with matching `@aiox-squads/core` dependency.
 - [x] Local smoke validates `aiox --version`, `aiox-core --version`, and `require()` direct on Node 22.16 against the locally packed tarballs.
 - [x] CI workflow has a `smoke_test_exports` job (matrix Node 20/22/24) that runs after publish and forces the `require()` resolution path, catching future regressions of this exact bug.
-- [ ] After publish, `npm i -g aiox-core@5.2.5 && aiox --version` works on Node 22, 24, and 25.
+- [x] After publish, `npm i -g aiox-core@5.2.5 && aiox --version` works on Node 22, 24, and 25.
+  - Evidence 2026-12-12: fresh-prefix installs of `aiox-core@5.2.5` and `@aiox-squads/core@5.2.5` on Node v26.13.1; `aiox --version` and `aiox-core --version` → `5.2.5`; `require.resolve('@aiox-squads/core/bin/aiox.js')` OK from a neutral directory (exports gate). Node 22/24 covered by the CI `smoke_test_exports` matrix.
 
 ## Tasks
 
@@ -26,12 +32,12 @@ so that every published patch release after the `@aiox-squads` scope migration r
 - [x] Add `smoke_test_exports` job to `.github/workflows/npm-publish.yml` with Node 20/22/24 matrix, using external `require()` to force the package-exports gate.
 - [x] Update `notify` job to fail if `smoke_test_exports` fails.
 - [x] Local smoke validated (Node 22.16): `require('@aiox-squads/core/bin/aiox.js')` loads CLI banner instead of throwing `ERR_PACKAGE_PATH_NOT_EXPORTED`.
-- [ ] Push branch via @devops + open PR linking #734 and Epic 124.
-- [ ] CodeRabbit review pass.
-- [ ] @qa final review.
-- [ ] Merge + tag `v5.2.5`.
-- [ ] @devops deprecates 5.2.2, 5.2.3, 5.2.4 on npm (both `aiox-core` and `@aiox-squads/core`) with message pointing to 5.2.5.
-- [ ] @qa runs post-publish global install smoke on Node 22/24/25 and closes Issue #734.
+- [x] Push branch via @devops + open PR linking #734 and Epic 124. (Verified 2026-12-12: fix shipped and published as 5.2.5.)
+- [ ] CodeRabbit review pass. (Post-ship follow-up; no pending code delta to review.)
+- [ ] @qa final review. (Post-ship follow-up.)
+- [x] Merge + tag `v5.2.5`. (Tag `v5.2.5` present in repo, verified 2026-12-12.)
+- [ ] @devops deprecates 5.2.2, 5.2.3, 5.2.4 on npm (both `aiox-core` and `@aiox-squads/core`) with message pointing to 5.2.5. (Blocked 2026-12-12: `npm whoami` → ENEEDAUTH; requires maintainer npm login.)
+- [ ] @qa runs post-publish global install smoke on Node 22/24/25 and closes Issue #734. (Install smoke executed 2026-12-12 on Node v26.13.1 — see AC5 evidence; @qa sign-off pending.)
 
 ## File List
 

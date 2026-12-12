@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.20: Gerar regras Cursor em formato MDC no install
 
 ## Status

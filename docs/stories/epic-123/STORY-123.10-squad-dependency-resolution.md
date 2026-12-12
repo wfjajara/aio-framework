@@ -1,3 +1,8 @@
+---
+status: done
+status_source: inline-status
+---
+
 # STORY-123.10: Corrigir resolução de dependências dos scripts de squads Pro
 
 Status: Done

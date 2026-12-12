@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.17: Publicar settings Claude no pacote core
 
 ## Status

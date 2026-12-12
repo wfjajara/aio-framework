@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.19: Liberar timers globais do config cache
 
 ## Status

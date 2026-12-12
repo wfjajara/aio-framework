@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-checklist
+---
+
 # Story 124.1: Package naming decision matrix
 
 | Field | Value |

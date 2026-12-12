@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-checklist
+---
+
 # Story 123.5: Recovery do update e segurança brownfield no installer
 
 ## Status

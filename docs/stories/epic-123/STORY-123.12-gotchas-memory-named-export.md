@@ -1,3 +1,8 @@
+---
+status: done
+status_source: inline-status
+---
+
 # STORY-123.12: Corrigir consumidores do named export GotchasMemory
 
 Status: Done

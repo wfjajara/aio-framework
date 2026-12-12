@@ -1,3 +1,8 @@
+---
+status: done
+status_source: inline-status
+---
+
 # STORY-123.7: Corrigir governança e distribuição de subagents nativos Claude
 
 Status: Done
