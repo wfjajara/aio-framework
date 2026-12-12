@@ -83,4 +83,4 @@ The existing `Smoke test legacy npx` step is preserved (it validates the bin shi
 ### Risks
 
 - Pattern `./bin/*` exposes any future file added under `bin/`. Current contents: 5 declared binaries + `aiox-init.js`, `aiox-ids.js` + `modules/`, `utils/` (already part of CLI runtime). No sensitive files in `bin/`.
-- Deprecation of 5.2.2/.3/.4 happens post-merge via `npm deprecate` and requires @devops. Pinned consumers must read the deprecation message.
+- Deprecation of 5.2.2/.3/.4 happens post-merge via `npm deprecate` and requires @devops. Tentativa de resolução em 2026-12-12: não executável nesta máquina — `npm whoami` → ENEEDAUTH, sem `NPM_TOKEN`/`~/.npmrc` (ver STORY-124.2). Deprecar `aiox-core@5.2.2`, `@5.2.3`, `@5.2.4` e `@aiox-squads/core@5.2.2`, `@5.2.3`, `@5.2.4` exige login npm do usuário/@devops com 2FA; nenhum comando foi registrado como executado sem evidência. Pinned consumers must read the deprecation message.
