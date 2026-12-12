@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 status_source: status-checklist
 ---
 
@@ -9,7 +9,7 @@ status_source: status-checklist
 
 - [x] Rascunho
 - [x] Em revisão
-- [ ] Concluída
+- [x] Concluída
 
 ## Contexto
 
