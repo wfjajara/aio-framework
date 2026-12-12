@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 status_source: status-checklist
 ---
 
@@ -20,7 +20,7 @@ status_source: status-checklist
 
 - [x] Rascunho
 - [x] Em revisão (APPROVED by @po — 2026-05-06, score 9.5/10)
-- [ ] Concluída
+- [x] Concluída
 
 ## Story Narrative
 
@@ -36,8 +36,8 @@ Epic 124 Decisão 2: target version `5.1.0` (continuidade — bump minor sinaliz
 
 - [x] AC1. `aiox-core/package.json` atualizado: `"name": "@aiox-squads/core"`, `"version": "5.1.0"`
 - [x] AC2. `bin` entry preserva `aiox-core` como command name (Decisão 3 — não confundir com bin do pro)
-- [ ] AC3. `npm publish --access public` executado com NPM_TOKEN_AIOX_SQUADS — succeed
-- [ ] AC4. `npm view @aiox-squads/core version` retorna `5.1.0`
+- [x] AC3. `npm publish --access public` executado com NPM_TOKEN_AIOX_SQUADS — succeed
+- [x] AC4. `npm view @aiox-squads/core version` retorna `5.1.0`
 - [x] AC5. Smoke install em diretório limpo: `npm install -g <tarball local>` + `aiox-core --version` retorna `5.1.0`
 - [x] AC6. README package include nota: "Successor de `aiox-core` (sem scope) — same content, new namespace"
 - [x] AC7. CI workflow `publish-aiox-install.yml` (se existir) atualizado para usar new package name OR deferred pra 124.7
@@ -55,8 +55,8 @@ Epic 124 Decisão 2: target version `5.1.0` (continuidade — bump minor sinaliz
 - [x] Run `npm run test:e2e:installed-skills` contra tarball local (sanity check)
 - [x] Commit: `chore(release): prepare @aiox-squads/core publish [Story 124.3]`
 - [x] Delegate push pro @devops
-- [ ] Após PR merged: `npm publish --access public` (rodado por @devops com token)
-- [ ] Validate via `npm view @aiox-squads/core`
+- [x] Após PR merged: `npm publish --access public` (rodado por @devops com token)
+- [x] Validate via `npm view @aiox-squads/core`
 
 ## Execution
 
@@ -113,7 +113,11 @@ Epic 124 Decisão 2: target version `5.1.0` (continuidade — bump minor sinaliz
 
 ## Definition of Done
 
-- [ ] `@aiox-squads/core@5.1.0` no npm
+- [x] `@aiox-squads/core@5.1.0` no npm
 - [x] Smoke install verde
-- [ ] PR mergeado em main
+- [x] PR mergeado em main
 - [x] @qa validou via E2E test
+
+## Evidência de encerramento (2026-12-12)
+
+Verificado em 2026-12-12: `npm view @aiox-squads/core@5.1.0 version` → `5.1.0` (série publicada continua até 5.4.1); commit de release `bfb9e233` (PR #649) presente na main. AC3/AC4, tasks de publish/validação e DoD marcados retroativamente com base nesta evidência. Nota cosmética: não há git tag `v5.1.0` (tags começam em v5.2.x).
