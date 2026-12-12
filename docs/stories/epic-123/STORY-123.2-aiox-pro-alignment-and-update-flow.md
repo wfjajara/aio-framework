@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 status_source: status-checklist
 ---
 
@@ -9,7 +9,7 @@ status_source: status-checklist
 
 - [x] Rascunho
 - [x] Em revisão
-- [ ] Concluída
+- [x] Concluída
 
 ## Contexto
 
@@ -75,3 +75,7 @@ Padronizar a superfície do Pro em torno de `aiox-pro`, manter compatibilidade t
 ## Evidências Externas
 
 - PR mergeada do repositório Pro renomeado: `SynkraAI/aiox-pro#7`
+
+## Ressalva de encerramento (2026-12-12)
+
+Fechada com ressalva: a entrega original (comando `aiox pro update`, workflows de sync/integração, aceitação canônico+fallback) foi implementada e os testes `tests/pro` passam (jest 32/32). Contudo, o nome canônico `@aiox-fullstack/pro` desta story foi superseded pelo Épico 124: o código vigente usa `@aiox-squads/pro` (constante `PRO_PACKAGE` em `cli/commands/pro`, `core/pro/pro-updater.js`, `buyer.js`/`seats.js`). A publicação npm de `@aiox-squads/pro` é responsabilidade da STORY-124.4. Item stale na File List acima: `packages/aiox-pro-cli/bin/aiox-pro.js` não existe (diretório `bin/` vazio).
