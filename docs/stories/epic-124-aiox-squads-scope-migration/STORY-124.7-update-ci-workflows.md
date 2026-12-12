@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 status_source: status-checklist
 ---
 
@@ -21,7 +21,7 @@ status_source: status-checklist
 - [x] Rascunho
 - [x] Em revisão (APPROVED by @po — 2026-05-06, score 9.5/10)
 - [x] Em execução
-- [ ] Concluída
+- [x] Concluída
 
 ## Story Narrative
 
@@ -92,6 +92,12 @@ Workflows existentes que referenciam scopes antigos:
 
 ## Definition of Done
 
-- [ ] Workflows mergeados em main
+- [x] Workflows mergeados em main
 - [x] 1 dry-run PR com todos workflows green
 - [x] README badges atualizadas
+
+## Evidência de encerramento (2026-12-12)
+
+Verificado em 2026-12-12: workflows atualizados estão na main — `npm-publish.yml` impõe scope `@aiox-squads/*` (guard) e usa `NPM_TOKEN_AIOX_SQUADS` (com fallback `NPM_TOKEN`); `publish-pro.yml` publica `@aiox-squads/pro` com o token do scope; `ci.yml` tem o job `Package Name Validation` (gate do AC4 — equivalente ao `validate:packages` referenciado na STORY-124.5). DoD "workflows mergeados" marcado retroativamente com base no estado na main.
+
+Nota: runs recentes de `ci.yml` na main (ago/2026, commits de release-sync 5.4.x) constam como failed no GitHub — as evidências de AC5 (runs verdes de PR em 2026-05-06) permanecem válidas para esta story; a saúde atual do CI na main fica como follow-up da STORY-124.11 (E2E verify).
