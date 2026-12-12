@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 status_source: status-checklist
 ---
 
@@ -20,7 +20,7 @@ status_source: status-checklist
 
 - [x] Rascunho
 - [x] Em revisão (APPROVED by @po — 2026-05-06, score 9.5/10)
-- [ ] Concluída
+- [x] Concluída
 
 ## Story Narrative
 
@@ -86,3 +86,12 @@ Epic 124 Decisão 1: Rafael Costa é OrgAdmin. Decisão fechada — sem dependê
 - [x] Tokens em GitHub Secrets dos 2 repos
 - [x] PUBLISHING.md completo
 - [x] Smoke test verde
+
+## Ressalva de encerramento (2026-12-12)
+
+Fechada com ressalva: o provisioning foi entregue e está provado pelos publishes reais subsequentes (`@aiox-squads/core` publicado até 5.4.1, verificado via `npm view` em 2026-12-12) e pelo `docs/PUBLISHING.md`. Follow-ups administrativos restantes (ação de OrgAdmin, não executáveis via CLI sem auth interativa):
+
+- AC2: convites de `Pedrovaleriolopez` e `oalanicolas` (bloqueados por EOTP/browser auth da npm — ver Execution).
+- Confirmar billing da org (grátis vs pago).
+- Rotação do publish token: o token documentado expirava em 2026-08-04; publishes continuaram após essa data, mas a rotação deve ser confirmada e registrada no `PUBLISHING.md`.
+- Nota: neste fork (`wfjajara/aio-framework`) nenhum secret GitHub listado; os secrets `NPM_TOKEN_AIOX_SQUADS` foram registrados nos repos upstream `SynkraAI/aiox-core` e `SynkraAI/aiox-pro` (evidência 2026-05-06).
