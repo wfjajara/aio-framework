@@ -41,9 +41,9 @@ Coordinate clicks on Windows require `--restore-window` (foreground takeover). A
 ### Renderer bootstrap
 
 ```python
-import json, collections
+import json, collections, os
 c = collections.Counter()
-for line in open(r"C:\Users\WFJA\AppData\Roaming\orca\logs\main.trace.ndjson", encoding="utf-8", errors="replace"):
+for line in open(os.path.expandvars(r"%APPDATA%\orca\logs\main.trace.ndjson"), encoding="utf-8", errors="replace"):
     try: it = json.loads(line)
     except Exception: continue
     a = it.get("attributes", {})
@@ -58,9 +58,9 @@ Equal counts for started/rendered mean each landed document executed its entry m
 ### Main-thread stalls and worker readiness
 
 ```python
-import json, datetime
+import json, datetime, os
 stalls, workers = [], 0
-for line in open(r"C:\Users\WFJA\AppData\Roaming\orca\logs\main.trace.ndjson", encoding="utf-8", errors="replace"):
+for line in open(os.path.expandvars(r"%APPDATA%\orca\logs\main.trace.ndjson"), encoding="utf-8", errors="replace"):
     try: it = json.loads(line)
     except Exception: continue
     a = it.get("attributes", {})

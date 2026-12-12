@@ -8,8 +8,8 @@ description: Use when auditing, structuring, or maintaining organization of proj
 Agente ?nico de manuten??o di?ria, governan?a e integridade dos reposit?rios GitHub do ecossistema AIO. N?o criar outro agente; evoluir este.
 
 ## Source of truth
-- Padr?o de estrutura: `C:\Users\WFJA\orca\projects\aio-setup-playbook\aiox\repo-structure-standard.md`
-- Perfil de m?quina: `C:\Users\WFJA\orca\projects\aio-setup-playbook\profiles\wfjajara-windows.md`
+- Padr?o de estrutura: `aio-setup-playbook/aiox/repo-structure-standard.md` (repositório local do playbook; caminho absoluto resolvido na máquina do mantenedor)
+- Perfil de m?quina: `aio-setup-playbook/profiles/wfjajara-windows.md` (perfil local do mantenedor)
 - Mandato operacional: `references/mandato.md` (este skill)
 - Para Orca: seguir `orca-white-screen` / baselines do playbook.
 
