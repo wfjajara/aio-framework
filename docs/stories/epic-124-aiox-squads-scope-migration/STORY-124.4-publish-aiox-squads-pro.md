@@ -95,3 +95,7 @@ Encerrada como superseded, NÃO como entregue: AC3/AC4/AC6 não foram cumpridos 
 - A decisão arquitetural da STORY-PRO-13.5 pivotou a distribuição: canal do cliente = license-server broker (URL assinada curta pós-validação de licença); pacote npm tende a artefato privado de maintainer. O publish público `0.4.0` desta story ficou obsoleto por design.
 - O que funciona: sync do submódulo (pointer atual na main `191de3dc`, além do `9197e00` desta story) e testes `tests/pro` verdes.
 - Follow-ups: confirmar (com auth npm) se `@aiox-squads/pro` existe como privado; confirmar broker do license-server live; executar o smoke AC6 quando houver canal de distribuição válido.
+
+### Atualização 2026-12-12 — verificação do broker
+
+Verificado nesta data: não existe repositório `aiox-license-server` na conta `wfjajara` (`gh repo list`); no código atual o broker é stub Wave 2 — `.aiox-core/cli/commands/pro/buyer.js` declara o endpoint `POST /api/v1/admin/buyers/register` em `aiox-license-server` como ainda não implementado (linhas 303-320) e o cliente resolve `pro/license/license-api` do submódulo Pro (não inicializado localmente). Logo o broker **não está live**; confirmar a existência do pacote privado `@aiox-squads/pro` continua exigindo auth npm (E404 público é indistinguível de inexistente).

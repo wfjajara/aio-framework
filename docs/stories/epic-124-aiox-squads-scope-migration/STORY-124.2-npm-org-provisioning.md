@@ -95,3 +95,7 @@ Fechada com ressalva: o provisioning foi entregue e está provado pelos publishe
 - Confirmar billing da org (grátis vs pago).
 - Rotação do publish token: o token documentado expirava em 2026-08-04; publishes continuaram após essa data, mas a rotação deve ser confirmada e registrada no `PUBLISHING.md`.
 - Nota: neste fork (`wfjajara/aio-framework`) nenhum secret GitHub listado; os secrets `NPM_TOKEN_AIOX_SQUADS` foram registrados nos repos upstream `SynkraAI/aiox-core` e `SynkraAI/aiox-pro` (evidência 2026-05-06).
+
+### Atualização 2026-12-12 — tentativa de resolução dos follow-ups
+
+Verificado nesta data: esta máquina não possui credencial npm utilizável — `npm whoami` → ENEEDAUTH; variáveis `NPM_TOKEN`/`NPM_TOKEN_AIOX_SQUADS` ausentes; `~/.npmrc` ausente; nenhum `.env` do estate (framework/hub/esqueletos) contém chave NPM. Portanto convites (AC2), billing da org e rotação do token seguem dependentes de ação do OrgAdmin com login npm (fluxo interativo/2FA, não delegável ao agente). Nenhum item foi marcado como feito sem evidência.
