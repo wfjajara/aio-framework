@@ -1,0 +1,143 @@
+# Backlog operacional - aio-framework (fonte L1 do AIOX)
+
+Documento vivo de pendencias em `docs/operations/` (padrao derivado de
+`aio-setup-playbook/aiox/repo-structure-standard.md`, adaptado a repo-fonte
+maduro). Criado na revisao multi-lente de 2026-12-12 (CEO autorizou corrigir
+pendencias seguras; decisoes de blast radius ficam EXPLICITAS abaixo e nao
+foram executadas unilateralmente).
+
+> Contexto que governa tudo: este repo e a FONTE do framework. O `files[]`
+> do npm publica `.aiox-core/` inteiro + `.claude/` - ou seja, source =
+> artefato vendorizavel para N repos irmãos (pinados em 5.4.1). Qualquer
+> mudanca estrutural aqui propaga para o estate inteiro.
+
+## Feito nesta rodada (2026-12-12, seguro e reversivel)
+
+- [x] Tag `preservation/aio-framework-2026-12-12` = `eaa60837...` pushada
+      antes da onda (baseline congelada).
+- [x] Links locais quebrados corrigidos: README.md (13) e CONTRIBUTING.md (5)
+      retargetados para arquivos existentes ou removidos; instrucao
+      inexistente `npm run install:aiox` substituida pelo fluxo real
+      `npx aiox-core@latest install`.
+- [x] `docs/operations/` criado (este backlog, env-baseline, verification)
+      derivado do censo real; relatorio formal em
+      `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; CHANGELOG ganhou
+      `[Unreleased]`; `.editorconfig` criado.
+- [x] `.gitattributes`: regras `LICENSE`/`.env.example`/`*.py` = LF
+      (renormalize executado; blobs ja eram LF no indice - o CRLF era do
+      checkout local via autocrlf, sem mudanca de blob).
+- [x] `.gitignore`: `.env.*` generico (+`!.env.example`), `credentials.json`,
+      `*service-account*.json`, `id_rsa*`, `.npmrc`, `.git-credentials`
+      (probes `check-ignore` OK); `.claude/settings.local.json` destraqueado
+      (so chave `permissions`, 644B; arquivo permanece local e o conteudo
+      esta preservado na tag).
+- [x] `dependabot.yml`: entrada explicita para o lockfile aninhado do
+      health-dashboard (antes sem cobertura).
+- [x] `docs/README.md`: removida a arvore `platforms/` inexistente da
+      estrutura e anotados os relatorios datados de 2026-12-10 +
+      `mapa-mental-aiox.*` como evidencia ponto-no-tempo (nao movidos).
+- [x] Audit fix nao-breaking no health-dashboard vendorizado verificado
+      (restam 2 alertas: 1 high + 1 moderate; majors via PRs dependabot).
+
+## CRITICA - decisoes CEO (bloqueiam governanca, nao se resolvem por YAML)
+
+- [ ] **Billing do GitHub Actions ativo neste repo**: ultimos 50 runs =
+      0 success / 31 failure / 19 skipped; run mais recente falha em 3s com
+      a anotacao "The job was not started because recent account payments
+      have failed or your spending limit needs to be increased." CI/Test/
+      CodeQL/SemanticRelease decorativos ate regularizar. Decidir: pagar/
+      aumentar limite OU upgrade Pro OU tornar publico (exposicao explicita).
+- [ ] **Sem branch protection no plano atual** (API 403: upgrade Pro ou
+      publico): `main` aceita push direto; commits nao assinados
+      (`%G? = N` no HEAD e nos ultimos 30). Ligado a decisao acima +
+      politica de assinatura de commits do CEO.
+
+## ALTA - decisoes CEO (blast radius no estate)
+
+- [ ] **Identidade canonica + politica de seguranca em 3 vias**: origin
+      `wfjajara/aio-framework` PRIVADO vs `package.json` repository/homepage/
+      bugs + badges apontando `SynkraAI/aiox-core` publico; `SECURITY.md`
+      (raiz, PT, "repo privado, single owner, nenhuma release") vs
+      `docs/security.md` (EN, GHSA, suporta 5.4.x/5.3.x/2.1.x) vs realidade
+      (30 tags v3.10.0..v5.4.1, package MIT, badge npm). Escolher fonte da
+      verdade, canal de reporte e versoes suportadas; alinhar URLs/badges.
+- [ ] **`.gitignore` vs arvore rastreada**: `docs/stories/` ignorado com 39
+      rastreados; `.codex/` ignorado com 24; `docs/architecture/*` ignorado
+      (2 whitelist) com 6 rastreados; `squads/*` whitelist-only. Arquivo
+      novo nessas arvores some silenciosamente dos snapshots vendorizados.
+      Decidir: designorar paths proprios do framework OU migrar rastreados
+      para `docs/framework/epics/` (AGENTS.md) - muda `sync:ide` e a
+      propagacao para todos os irmãos.
+- [ ] **Actions 100% em tags mutaveis (0/126 com SHA)**, incluindo publish
+      com `id-token/contents: write` e `pull_request_target` com write;
+      `persist-credentials` implicito na maioria (`true` explicito em
+      `pr-metrics-apply.yml` com `contents: write`). Endurecer (SHA pin +
+      `persist-credentials: false` + timeouts) SO com CI vivo para validar.
+- [ ] **Secret scanning desabilitado e code scanning nao habilitado**
+      (plano) num repo que carrega `.mcp.json`/credenciais no `.gitignore`.
+- [ ] **Deps raiz 43 vulnerabilidades (3 high, 40 moderate)**; 5 PRs
+      Dependabot abertos (#21 esbuild+vite e #20 router e #10 react-router
+      no health-dashboard, #14 brace-expansion, #2 glob 10->14 major) + 5
+      branches orfas sem PR (`babel/core-7.29.17`,
+      `baseline-browser-mapping-2.11.43`, `nanoid-3.3.20`,
+      `source-map-js-1.3.0`, `fast-uri-3.1.9`); `deleteBranchOnMerge=false`.
+      Triagem em PR proprio (audit fix nao-breaking da raiz nao aplicado
+      nesta onda: lockfile de produto L1 exige gate executado).
+- [ ] **Gate de qualidade nao equivale a "seguro p/ publicar"**: coverage
+      rebaixada (global 19/22/22/22%, `.aiox-core/core` 38% vs alvos
+      80/85%, TODO Story SEC-1 em `jest.config.js:98-117`) + ~15 paths de
+      teste ignorados permanentemente (license, windows, pro, tools legados
+      OSR-10, manifest...). `npm test` verde pode coexistir com regressao em
+      area ignorada. Restaurar thresholds POR MODULO (arch Fase 1).
+
+## MEDIA - higiene/debitos registrados (fases da Opcao A, nao executar sem ciclo proprio)
+
+- [ ] **Node nao pinado**: engines `>=18` vs CI Node 20 vs CONTRIBUTING
+      `>=20` vs README "20+ recomendado" vs local v26 observado; sem
+      `.nvmrc`. Decisao do piso -> .nvmrc + matriz CI + avisos do installer.
+- [ ] **`.env.example` x codigo real** (ver env-baseline.md): 18 chaves de
+      template vs 85 `process.env.*` no codigo; ~30 `AIOX_*` internos sem
+      doc; `CLICKUP_API_KEY` (example) vs `CLICKUP_API_TOKEN` (codigo);
+      duas fontes manuais (`.env.example` e
+      `packages/installer/src/config/templates/env-template.js`).
+      Single-source = decisao (o template do installer shippa).
+- [ ] **tsconfig stale**: `include` cita `src,common,tools,types`
+      inexistentes; `checkJs:false`; globals `ts-jest` sem dep/testes TS.
+- [ ] **`build` e misnomer**: `npm run build` so roda
+      `validate-publish.js`; publicacao real depende de `prepublishOnly`
+      (manifest).
+- [ ] **Bin nao descobrivel**: `aiox-github/ids/init.js` fora do
+      `package.json:bin`; shim duplicado em `compat/aiox-core/`.
+- [ ] **10 workflows sem `timeout-minutes`** (incl. npm-publish, test,
+      codeql); eslint ignora paths de `.aiox-core/` que SHIPPAM
+      (`quality,scripts,development/scripts`, TODO Story 6.2).
+- [ ] **Versoes dessincronizadas de packages**: root 5.4.1 vs installer
+      3.3.9 vs aiox-install 1.1.0 vs aiox-pro-cli 0.2.2 vs
+      gemini-extension sem `package.json` (apesar de `workspaces`).
+
+## BAIXA - observacoes (sem correcao nesta onda)
+
+- [ ] `mapa-mental-aiox.md` afirma contagens (219 tasks, 846 entidades IDS)
+      sem gerador/verificacao - drift silencioso.
+- [ ] `governance/`, `audits/`, `public/` + `vercel.json` orfaos sem
+      consumidor no `files[]`; `.aiox/` (8) vs `.aiox-core/` papel obscuro.
+  Testes tools v2.1 ignorados mas mantidos (OSR-10) inflam a contagem.
+- [ ] Submodule `pro/` nao inicializado (`ignore=dirty` esconde drift
+      local) - consistente com CONTRIBUTING/CI ("intencionalmente nao
+      checkoutado"); clone fresco nao roda integracoes pro/license.
+- [ ] Branch local `backup/local-d7f019d-2026-12-11` nao-ancestral de
+      `origin/main` (1 commit proprio) - preservada; destino e do dono.
+- [ ] Encoding em bytes LIMPO nos docs proprios (UTF-8 estrito, sem BOM,
+      sem replacement chars) - verificado por `read_bytes`. NADA a corrigir
+      por encoding; anomalia era so CRLF de checkout local.
+
+## Nunca na rotina de manutencao
+
+- Editar a mao artefatos gerados de ide-sync (`.claude/`, `.codex/`, `.grok/`
+  etc.): a fonte e `.aiox-core/development/agents/` + `sync:ide`, validar
+  com `sync:ide:check`/`validate:parity`.
+- Mudar `.aiox-core/` sem `validate:manifest` + smoke em clone consumidor
+  piloto - os irmaos pinam 5.4.1 e quebram sem erro local.
+- Afirmar CI/teste verde sem run/execucao observada (billing morto hoje).
+- Mover/apagar os snapshots datados de 2026-12-10 ou a tag de preservacao.
+- Pushar `@latest` automatico nos irmaos a partir daqui sem release formal.

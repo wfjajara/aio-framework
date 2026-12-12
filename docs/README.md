@@ -26,7 +26,6 @@ docs/
 ├── installation/              # English
 ├── architecture/              # English
 ├── framework/                 # English
-├── platforms/                 # English
 ├── aiox-agent-flows/          # Detailed agent documentation (PT) — legacy root location
 ├── aiox-workflows/            # Detailed workflow documentation (PT) — legacy root location
 │
@@ -120,6 +119,22 @@ We follow industry-standard i18n practices:
 | Architecture    | ✅  | ✅  | ✅  | 🟡  |
 | Framework       | ✅  | ✅  | ✅  | 🟡  |
 | Platforms       | ✅  | ✅  | ✅  | ❌  |
+
+---
+
+## 🗃️ Point-in-time reports (evidence, do not rewrite)
+
+Dated snapshots kept at their original locations; treat as historical
+evidence, not living docs:
+
+- `docs/github-audit-2026-12-10.{md,json}`
+- `docs/github-inventory-2026-12-10.{md,json}`
+- `docs/github-remediation-2026-12-10.md`
+- `mapa-mental-aiox.md` / `mapa-mental-aiox.mmd` (repo root; counts in the
+  text are not generated or checked — see `docs/operations/backlog.md`)
+
+Living operational docs live in [`operations/`](operations/backlog.md)
+(backlog, env-baseline, verification).
 
 ---
 

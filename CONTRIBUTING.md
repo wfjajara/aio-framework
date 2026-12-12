@@ -320,7 +320,7 @@ tasks:
 ### Squad Resources
 
 - [Squads Guide](docs/guides/squads-guide.md) - Complete documentation
-- [Squad Template](templates/squad/) - Start from a working template
+- [Squad Template](.aiox-core/development/templates/squad-template/) - Start from a working template
 - [Squad Discussions](https://github.com/SynkraAI/aiox-core/discussions/categories/ideas) - Share ideas
 
 ---
@@ -575,13 +575,13 @@ Common fixes:
 
 - **GitHub Issues:** [Open an issue](https://github.com/SynkraAI/aiox-core/issues)
 - **Discussions:** [Start a discussion](https://github.com/SynkraAI/aiox-core/discussions)
-- **Community:** [COMMUNITY.md](COMMUNITY.md)
+- **Community:** [docs/community.md](docs/community.md)
 
 ---
 
 ## Working with Pro
 
-AIOX uses an Open Core model with a private `pro/` git submodule (see [ADR-PRO-001](docs/architecture/adr/adr-pro-001-repository-strategy.md)).
+AIOX uses an Open Core model with a private `pro/` git submodule (see ADR-PRO-001).
 
 ### For Open-Source Contributors
 
@@ -661,10 +661,10 @@ For the complete developer workflow guide, see [Pro Developer Workflow](docs/gui
 
 ## Additional Resources
 
-- [Community Guide](COMMUNITY.md) - How to participate
+- [Community Guide](docs/community.md) - How to participate
 - [Squads Guide](docs/guides/squads-guide.md) - Create agent teams
 - [Architecture](docs/architecture/) - System design
-- [Roadmap](ROADMAP.md) - Project direction
+- [Roadmap](docs/roadmap.md) - Project direction
 
 ---
 
