@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 124.2: npm `@aiox-squads` org provisioning + CI tokens
 
 | Field | Value |

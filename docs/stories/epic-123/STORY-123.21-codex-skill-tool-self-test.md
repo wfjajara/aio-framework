@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.21: Self-test determinístico para skills Codex via Skill tool
 
 ## Status

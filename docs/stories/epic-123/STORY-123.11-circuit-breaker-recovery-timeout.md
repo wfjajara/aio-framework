@@ -1,3 +1,8 @@
+---
+status: done
+status_source: inline-status
+---
+
 # STORY-123.11: Preservar timeout de recuperação do CircuitBreaker em OPEN
 
 Status: Done

@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.13: Preservar valores falsy válidos no ResultAggregator
 
 ## Status

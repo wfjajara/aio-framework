@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # Story 447.1: Hierarchical Context Manager Contract
 
 ## Metadata

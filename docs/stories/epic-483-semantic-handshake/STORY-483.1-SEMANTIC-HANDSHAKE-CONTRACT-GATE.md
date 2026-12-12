@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # Story 483.1: Semantic Handshake Contract and Pre-Execution Gate
 
 ## Metadata

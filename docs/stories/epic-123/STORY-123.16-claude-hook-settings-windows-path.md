@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.16: Tornar comandos de hooks Claude shell-neutral
 
 ## Status

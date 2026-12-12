@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-checklist
+---
+
 # Story 123.6: Validate tolera artefatos mutáveis do install
 
 ## Status

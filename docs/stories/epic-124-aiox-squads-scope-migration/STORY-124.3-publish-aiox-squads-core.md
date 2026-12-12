@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 124.3: Publish `@aiox-squads/core` v5.1.0
 
 | Field | Value |

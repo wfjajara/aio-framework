@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 124.7: Update CI workflows para `@aiox-squads`
 
 | Field | Value |

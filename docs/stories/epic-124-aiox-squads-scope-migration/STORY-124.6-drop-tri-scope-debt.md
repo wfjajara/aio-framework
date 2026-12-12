@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-checklist
+---
+
 # Story 124.6: Drop tri-scope debt — single-scope `@aiox-squads/pro`
 
 | Field | Value |

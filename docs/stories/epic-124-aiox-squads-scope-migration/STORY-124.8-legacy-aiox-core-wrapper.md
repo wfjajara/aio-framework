@@ -1,3 +1,8 @@
+---
+status: in-review
+status_source: status-section
+---
+
 # Story 124.8: Legacy `aiox-core` Wrapper
 
 ## Status

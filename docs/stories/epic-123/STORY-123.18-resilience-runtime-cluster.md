@@ -1,3 +1,8 @@
+---
+status: done
+status_source: status-section
+---
+
 # STORY-123.18: Corrigir cluster runtime de resiliência
 
 ## Status
