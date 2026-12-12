@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 status_source: status-section
 ---
 
@@ -7,7 +7,7 @@ status_source: status-section
 
 ## Status
 
-InReview
+Done — concluída em 2026-12-12 (ver Change Log)
 
 ## Story
 
@@ -132,3 +132,4 @@ GPT-5 Codex
 - 2026-08-10: Story criada a partir dos achados da auditoria Grok; Status InProgress.
 - 2026-08-10: Achados corrigidos, regressões adicionadas e gates integrais aprovados; Status InReview.
 - 2026-08-10: Drift runtime de hooks duplicados eliminado por entrypoints canônicos deduplicáveis; gates integrais repetidos com sucesso.
+- 2026-12-12: Encerramento formal (revisão uma-a-uma). Verificado: commit `e8ba5e64` (PR #822) no histórico; artefatos vivos (`.grok/aiox-managed.json`, `.grok/rules/aiox-core.md`, hooks + templates canônicos `grok-hooks/`); hook de autoridade canônico bloqueando mutações GraphQL `createPullRequest`/`mergePullRequest`; step `Validate Grok projection` (`validate:skills:grok`) no `ci.yml`. A evidência integral do AC9 permanece o registro datado da QA Results/PR #822 (2026-08-10); não reexecutada integralmente nesta data.
