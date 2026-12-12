@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: superseded
 status_source: status-checklist
 ---
 
@@ -9,7 +9,7 @@ status_source: status-checklist
 |-------|-------|
 | Story ID | 124.4 |
 | Epic | [124 — aiox-squads scope migration](./EPIC-124-AIOX-SQUADS-SCOPE-MIGRATION.md) |
-| Status | Ready for Review (PR #655; npm publish pending) |
+| Status | Superseded by PRO-13.5 — closed 2026-12-12 |
 | Executor | @devops |
 | Quality Gate | @qa |
 | Points | 5 |
@@ -20,7 +20,7 @@ status_source: status-checklist
 
 - [x] Rascunho
 - [x] Em revisão (APPROVED by @po — 2026-05-06, score 9.5/10)
-- [ ] Concluída
+- [x] Concluída
 
 ## Story Narrative
 
@@ -86,3 +86,12 @@ Cross-repo: precisa de PR no `SynkraAI/aiox-pro` (submodule) PRIMEIRO, depois up
 - [ ] `@aiox-squads/pro@0.4.0` no npm
 - [ ] Submodule pointer atualizado em aiox-core/main
 - [ ] @qa validou license-api-buyer test contra novo package
+
+## Ressalva de encerramento — SUPERSEDED (2026-12-12)
+
+Encerrada como superseded, NÃO como entregue: AC3/AC4/AC6 não foram cumpridos como escritos.
+
+- Verificado em 2026-12-12: `npm view @aiox-squads/pro` → E404 (nenhum pacote público); workflow `.github/workflows/publish-pro.yml` nunca executou neste repo e o secret `NPM_TOKEN_AIOX_SQUADS` não existe em `wfjajara/aio-framework`.
+- A decisão arquitetural da STORY-PRO-13.5 pivotou a distribuição: canal do cliente = license-server broker (URL assinada curta pós-validação de licença); pacote npm tende a artefato privado de maintainer. O publish público `0.4.0` desta story ficou obsoleto por design.
+- O que funciona: sync do submódulo (pointer atual na main `191de3dc`, além do `9197e00` desta story) e testes `tests/pro` verdes.
+- Follow-ups: confirmar (com auth npm) se `@aiox-squads/pro` existe como privado; confirmar broker do license-server live; executar o smoke AC6 quando houver canal de distribuição válido.
