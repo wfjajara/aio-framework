@@ -131,6 +131,15 @@ foram executadas unilateralmente).
       sem replacement chars) - verificado por `read_bytes`. NADA a corrigir
       por encoding; anomalia era so CRLF de checkout local.
 
+
+## Adendo 2026-12-13 (organizacao repo-a-repo)
+
+- **F2 evidencia CI**: snapshot de 2026-12-12 vencido — fork `wfjajara/aiox-core` com CI verde observada (runs `49065041720`, `49129179697`, `49130295211`); upstream via PR #875 (aguarda revisao/merge de mantenedor; agente sem permissao de merge na upstream). Cifras conferidas: 21 jobs no `ci.yml`, 3.027 arquivos versionados.
+- **F6 aplicado**: removidos fantasmas `src/**`/`tools/**` (diretorios inexistentes) do filtro `code:` do `ci.yml` e `src/**/*.js` do `collectCoverageFrom` no `jest.config.js`.
+- **F7/F8 criados**: `docs/operations/aiox-runtime.md` (este repo como fonte L1) e `tests/README.md` (mapa suite->runner).
+- **Rotina**: `docs/operations/maintenance-routine.md` criado a partir do padrao canonico do playbook (`aio-setup-playbook/aiox/`).
+- Decisoes CEO de 2026-12-12 (identidade, billing/plano upstream, piso Node, gate unico) permanecem abertas — nada decidido unilateralmente neste adendo.
+
 ## Nunca na rotina de manutencao
 
 - Editar a mao artefatos gerados de ide-sync (`.claude/`, `.codex/`, `.grok/`

@@ -61,7 +61,6 @@ module.exports = {
 
   // Coverage collection (Story TD-3: Updated paths)
   collectCoverageFrom: [
-    'src/**/*.js',
     '.aiox-core/**/*.js',
     'bin/**/*.js',
     'packages/**/*.js',
