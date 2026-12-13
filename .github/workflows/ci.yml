@@ -48,12 +48,10 @@ jobs:
         with:
           filters: |
             code:
-              - 'src/**'
               - '.aiox-core/**'
               - 'bin/**'
               - 'packages/**'
               - 'scripts/**'
-              - 'tools/**'
             tests:
               - 'tests/**'
               - 'jest.config.js'

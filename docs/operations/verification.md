@@ -61,6 +61,8 @@ manifest-validation, Pro machine-id via `--runTestsByPath` burlando ignore).
   probes `git check-ignore`, parse YAML do `dependabot.yml`, renormalize
   (sem diff de blob), audit do health-dashboard (2 alertas restantes).
 
+- 2026-12-13 (organizacao repo-a-repo): CI da fork `wfjajara/aiox-core` VERDE observada — workflow CI (21 jobs) run `49065041720` (Mesh completo, 379 suites/9.061 testes) e Cross-Platform runs `49129179697`/`49130295211` (12/12). Supersede o snapshot de 2026-12-12 ("CI morta por billing") **para a fork**; na upstream `SynkraAI/aiox-core` a correcao segue como PR #875 (MERGEABLE na abertura deste adendo; merge depende de mantenedor, nao executado pelo agente). Repo: 3.027 arquivos versionados.
+
 ## Gate de publicacao (resumo)
 
 1. `lint + typecheck + test:ci` verdes localmente (registrar saida).
