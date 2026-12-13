@@ -8,7 +8,7 @@
 # - File types for categorization
 #
 version: 5.4.1
-generated_at: "2026-12-11T03:23:31.266Z"
+generated_at: "2026-12-13T04:29:10.742Z"
 generator: scripts/generate-install-manifest.js
 file_count: 1177
 files:
@@ -4445,11 +4445,11 @@ files:
     type: script
     size: 373
   - path: scripts/diagnostics/health-dashboard/package-lock.json
-    hash: sha256:61fafb3d012c735d3ef5dc737ce9b52cc0b8bf8d0034675e0397736ed038d9c4
+    hash: sha256:4af905f92eff08f82d75b3fd4a94276b79b0511a5903d3febaf6657720e5ddb2
     type: script
-    size: 179344
+    size: 179949
   - path: scripts/diagnostics/health-dashboard/package.json
-    hash: sha256:573522e429102d4a5f8151ccea8b862ce2b1fb2bb93ff08f10e2cccaada65e62
+    hash: sha256:b4b97e2477873f1e385c54239592e780d672cc6ac7bb1b8dcf31aa32a9f26e22
     type: script
     size: 601
   - path: scripts/diagnostics/health-dashboard/public/favicon.svg
