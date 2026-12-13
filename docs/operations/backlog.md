@@ -20,9 +20,11 @@ foram executadas unilateralmente).
       inexistente `npm run install:aiox` substituida pelo fluxo real
       `npx aiox-core@latest install`.
 - [x] `docs/operations/` criado (este backlog, env-baseline, verification)
-      derivado do censo real; relatorio formal em
-      `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; CHANGELOG ganhou
-      `[Unreleased]`; `.editorconfig` criado.
+      derivado do censo real; relatorio formal de inventario/auditoria foi
+      gerado em 2026-12-12 e **removido do public tree em 2026-12-13**
+      (commit `233cabd2`, seguranca) — registro vivo permanece neste backlog
+      + `docs/operations/maintenance-review-2026-12-13.md` + daily report no
+      playbook; CHANGELOG ganhou `[Unreleased]`; `.editorconfig` criado.
 - [x] `.gitattributes`: regras `LICENSE`/`.env.example`/`*.py` = LF
       (renormalize executado; blobs ja eram LF no indice - o CRLF era do
       checkout local via autocrlf, sem mudanca de blob).
@@ -150,3 +152,10 @@ foram executadas unilateralmente).
 - Afirmar CI/teste verde sem run/execucao observada (billing morto hoje).
 - Mover/apagar os snapshots datados de 2026-12-10 ou a tag de preservacao.
 - Pushar `@latest` automatico nos irmaos a partir daqui sem release formal.
+
+## Adendo 2026-12-13 (ciclo repo-maintainer - continuidade, multi-lente)
+
+- **Inspecao:** repo limpo e sincronizado (main...origin/main, 0/0), working tree limpo; .env e .claude/settings.local.json ignorados e nao rastreados (confirmado por git check-ignore + git ls-files).
+- **Pendente resolvido (doc/higiene):** referencia quebrada ao relatorio removido por seguranca (docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md, removido no commit 233cabd2) reconciliada neste backlog e na rotina do playbook; criado docs/reports/README.md (politica de reports) para restaurar a taxonomia P0 sem reexpor conteudo sensivel.
+- **Revisao multi-lente AIOX:** registrada em docs/operations/maintenance-review-2026-12-13.md (arquitetura, seguranca, QA, devops, PO/PM) com acoes aplicadas vs. decisoes CEO pendentes.
+- **Nao executado (exige decisao/ciclo proprio):** mudancas em .aiox-core/ runtime, pin de Actions por SHA, alteracao de workflows de publish/release, resolucao de billing/branch protection, bump de deps major, mudanca de identidade canonica/SECURITY winner. Ver backlog acima.
