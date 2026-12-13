@@ -58,6 +58,9 @@ docs/
 - [Agent System Documentation](./en/aiox-agent-flows/README.md)
 - [Workflow Documentation](./en/aiox-workflows/README.md)
 - [Troubleshooting](./troubleshooting.md)
+- [Security — manifest signing](./security/MANIFEST_SIGNING.md)
+- [Security — PR checklist](./security/PR_SECURITY_CHECKLIST.md)
+- [SECURITY (reporte de vulnerabilidade)](../SECURITY.md)
 
 ### Português
 

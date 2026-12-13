@@ -152,3 +152,9 @@ foram executadas unilateralmente).
 - **Pendente resolvido (doc/higiene):** referencia quebrada ao relatorio removido por seguranca (docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md, removido no commit 233cabd2) reconciliada neste backlog e na rotina do playbook; criado docs/reports/README.md (politica de reports) para restaurar a taxonomia P0 sem reexpor conteudo sensivel.
 - **Revisao multi-lente AIOX:** registrada em docs/operations/maintenance-review-2026-12-13.md (arquitetura, seguranca, QA, devops, PO/PM) com acoes aplicadas vs. decisoes CEO pendentes.
 - **Nao executado (exige decisao/ciclo proprio):** mudancas em .aiox-core/ runtime, pin de Actions por SHA, alteracao de workflows de publish/release, resolucao de billing/branch protection, bump de deps major, mudanca de identidade canonica/SECURITY winner. Ver backlog acima.
+
+## Registro 2026-12-13 (onda estate - manutencao)
+
+- [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
+- [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
+- [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).

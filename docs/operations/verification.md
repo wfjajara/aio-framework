@@ -1,9 +1,10 @@
 # Verification - aio-framework
 
-NAO existe um gate unico `verify` neste repo (decisao pendente: embrulhar os
-gates existentes OU formalizar o conjunto fragmentado como canonico - ver
-backlog). Este documento lista o conjunto real, o que ele NAO cobre e a
-evidencia honesta do estado atual.
+Gate unico `npm run verify` criado em 2026-12-13 (`scripts/verify.mjs`):
+embrulha os gates existentes na ordem lint -> typecheck -> test ->
+validate:structure, com fail-fast. `--skip-test` roda so os gates rapidos.
+Este documento lista o conjunto real, o que ele NAO cobre e a evidencia
+honesta do estado atual.
 
 ## Gates canonicos (package.json)
 
