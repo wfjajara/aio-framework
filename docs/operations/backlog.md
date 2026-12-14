@@ -169,3 +169,11 @@ foram executadas unilateralmente).
 - P1 novo: `quarterly-gap-audit.yml` aponta p/ `outputs/` gitignored e scripts inexistentes no repo - workflow morto ate reconstruir scripts versionados.
 - `.gitignore` comentarios trailing = padroes mortos (verificados via check-ignore): NAO ativar sem decisao CEO de estrategia (esconderia `scripts/`/`tests/` novos).
 - P0s de produto ja rastreados em issues (#820, #827, #831, #814, #817, #865, #866, PR #864) - ciclos proprios via stories; triagem zero (19 issues needs-triage, 29 PRs stale) e pendencia po/sm.
+
+## Adendo 2026-12-13 (auditoria de exposicao publica - decisoes CEO)
+
+- Decisao CEO: repos PUBLICOS permanecem publicos (Actions); segredos/interno vao para o cofre privado `wfjajara/aio-private-vault`. Visibilidade NAO alterada. Detalhe: `docs/operations/public-exposure-audit-2026-12-13.md`.
+- [x] **P0 credencial em formato real na arvore publica** (par email+senha de validacao Pro em 3 guias, desde `490ff12e`/#637): arvore redigida (placeholders), scan pos-fix zerado. **Pendente CEO:** rotacionar/revogar a credencial + expurgo de historico nos dois remotos publicos (regra do vault: sem decisao especifica, nao executar).
+- [x] `docs/github-audit-2026-12-10.{md,json}` (INTERNAL): copiado+verificado (SHA-256) para o vault `source-repositories/aio-framework/docs/`; publico virou stub de proveniencia / json removido.
+- Segredos rastreados: nenhum (`.env` nunca no historico; hits de regex = placeholders/fixtures). Origin: secret scanning + push protection + Dependabot security updates habilitados (API).
+- Mesmo saneamento pendente repo-a-repo nos demais repos do estate (relatorios REVIEW-2026-12-12 em 8 repos, conforme triagem do vault).

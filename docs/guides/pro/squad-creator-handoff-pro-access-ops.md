@@ -32,8 +32,8 @@ The following is not speculative. It was validated end-to-end on 2026-04-20:
 
 Validated customer used in this run:
 
-- email: `costa.wanderl@gmail.com`
-- password used for validation: `AioxPro2026!`
+- email: `cliente@exemplo.com`
+- password used for validation: `SENHA_DO_CLIENTE`
 
 ---
 
