@@ -158,3 +158,14 @@ foram executadas unilateralmente).
 - [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
 - [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
 - [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
+
+## Adendo 2026-12-13 (prompt manutencao completa - ciclo autonomo)
+
+- Registro completo: `docs/operations/maintenance-2026-12-13-prompt-cycle.md` (inventario, revisao 3 lentes em paralelo, plano consolidado P0/P1/P2, evidencias).
+- Aplicado+validado local: timeouts 20/20 workflows; eslint `.mjs` globals ESM; prune tsconfig; `.nvmrc`=20 commitado; fix Windows spawn em `scripts/verify.mjs` (`verify --skip-test` ALL OK).
+- **Gate quebrado pre-existente:** `validate:structure` -> MODULE_NOT_FOUND (`source-tree-guardian/index.js` inexistente, L2) - removido do verify ate ciclo proprio.
+- **`npm test` inconclusivo:** timeout 1200s em Node 26 local (`.nvmrc`=20) - nao afirmar verde; reproduzir em Node 20.
+- **`npm run build` FAIL ambiente:** `npm pack --dry-run` spawnSync ETIMEDOUT no Windows (`validate-publish.js`); sub-checks de dep/manifest PASS.
+- P1 novo: `quarterly-gap-audit.yml` aponta p/ `outputs/` gitignored e scripts inexistentes no repo - workflow morto ate reconstruir scripts versionados.
+- `.gitignore` comentarios trailing = padroes mortos (verificados via check-ignore): NAO ativar sem decisao CEO de estrategia (esconderia `scripts/`/`tests/` novos).
+- P0s de produto ja rastreados em issues (#820, #827, #831, #814, #817, #865, #866, PR #864) - ciclos proprios via stories; triagem zero (19 issues needs-triage, 29 PRs stale) e pendencia po/sm.
