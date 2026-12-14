@@ -15,7 +15,6 @@
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "typeRoots": [
-      "./types",
       "./node_modules/@types"
     ],
     "baseUrl": ".",
@@ -25,12 +24,8 @@
     }
   },
   "include": [
-    "types/**/*.d.ts",
     ".aiox-core/**/*",
-    "tools/**/*",
     "scripts/**/*",
-    "src/**/*",
-    "common/**/*",
     "bin/**/*",
     "*.js"
   ],
