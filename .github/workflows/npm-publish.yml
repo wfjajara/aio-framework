@@ -46,6 +46,7 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -71,6 +72,7 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       version: ${{ steps.package-version.outputs.version }}
       packages: ${{ steps.detect-packages.outputs.packages }}
@@ -150,6 +152,7 @@ jobs:
     needs: [test, build]
     if: ${{ contains(format(',{0},', needs.build.outputs.packages), ',core,') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -253,6 +256,7 @@ jobs:
     needs: [test, build]
     if: ${{ contains(format(',{0},', needs.build.outputs.packages), ',aiox-install,') || contains(format(',{0},', needs.build.outputs.packages), ',aiox-pro-cli,') || contains(format(',{0},', needs.build.outputs.packages), ',installer,') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -400,6 +404,7 @@ jobs:
     needs: [test, build, publish]
     if: ${{ contains(format(',{0},', needs.build.outputs.packages), ',aiox-core,') && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       published: ${{ steps.should-publish.outputs.should_publish }}
     steps:
@@ -523,6 +528,7 @@ jobs:
     needs: [build, publish, publish_legacy_aiox_core]
     if: ${{ needs.publish.result == 'success' || needs.publish_legacy_aiox_core.result == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -577,6 +583,7 @@ jobs:
     needs: [build, publish, publish_workspace_packages, publish_legacy_aiox_core, smoke_test_exports]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Notify completion
         env:
@@ -653,6 +660,7 @@ jobs:
     needs: [build, publish, publish_workspace_packages, publish_legacy_aiox_core]
     if: github.event_name == 'release' && (needs.publish.result == 'success' || needs.publish_workspace_packages.result == 'success' || needs.publish_legacy_aiox_core.outputs.published == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:

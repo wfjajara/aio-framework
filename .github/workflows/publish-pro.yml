@@ -36,6 +36,7 @@ jobs:
   quality-gates:
     name: Quality Gates
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -67,6 +68,7 @@ jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: quality-gates
     permissions:
       contents: write
@@ -155,6 +157,7 @@ jobs:
   verify:
     name: Verify Installation
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: publish
     steps:
       - name: Setup Node.js

@@ -19,6 +19,7 @@ permissions:
 jobs:
   welcome:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Welcome first-time contributors
         uses: actions/first-interaction@v3

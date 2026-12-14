@@ -25,6 +25,7 @@ permissions:
 jobs:
   create-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       release_id: ${{ steps.create_release.outputs.id }}
       upload_url: ${{ steps.create_release.outputs.upload_url }}
@@ -104,6 +105,7 @@ jobs:
   build-and-upload:
     needs: create-release
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -174,6 +176,7 @@ jobs:
   trigger-npm-publish:
     needs: [create-release, build-and-upload]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Wait for release event propagation
         run: |
@@ -223,6 +226,7 @@ jobs:
     needs: [create-release, build-and-upload, trigger-npm-publish]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Notify completion
         run: |
