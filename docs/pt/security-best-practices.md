@@ -66,7 +66,7 @@ const auth = new AuthSystem({
 // Criar usuário com requisitos de senha forte
 await auth.createUser({
   username: 'admin',
-  password: 'SecureP@ssw0rd123!',
+  password: 'REDACTED-example!',
   email: 'admin@example.com',
   role: 'admin'
 });

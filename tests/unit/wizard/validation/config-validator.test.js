@@ -104,7 +104,7 @@ describeIntegration('Config Validator', () => {
       fs.existsSync.mockReturnValue(true);
       fs.readFileSync.mockImplementation((path) => {
         if (path === '.env') {
-          return 'PASSWORD=hardcoded123\nAPI_KEY=abc123def456\n';
+          return 'PASSWORD=testxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
         }
         if (path === '.gitignore') {
           return '.env\nnode_modules\n';

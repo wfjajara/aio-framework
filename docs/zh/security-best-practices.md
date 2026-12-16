@@ -60,7 +60,7 @@ const auth = new AuthSystem({
 // 使用强密码要求创建用户
 await auth.createUser({
   username: 'admin',
-  password: 'SecureP@ssw0rd123!',
+  password: 'REDACTED-example!',
   email: 'admin@example.com',
   role: 'admin'
 });

@@ -106,12 +106,12 @@ Chaves de API são os segredos mais críticos no AIOX. Chaves comprometidas pode
 ```bash
 # .env - Adicione ao .gitignore IMEDIATAMENTE
 # Chaves de Provedor de API
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ANTHROPIC_API_KEY=sk-ant-EXAMPLE0000000000000000000000
+OPENAI_API_KEY=sk-EXAMPLE0000000000000000000000000
 
 # Chaves de Servidor MCP
 EXA_API_KEY=exa-xxxxxxxxxxxxxxxxxxxxxxxx
-GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GITHUB_TOKEN=ghp_EXAMPLE00000000000000000000000000000
 APIFY_TOKEN=apify_api_xxxxxxxxxxxxxxxxxxxxx
 
 # Nunca use valores padrão ou fracos

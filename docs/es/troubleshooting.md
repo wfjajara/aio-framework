@@ -531,7 +531,7 @@ curl https://api.openai.com/v1/models \
 
 # Probar Anthropic
 curl https://api.anthropic.com/v1/messages \
-  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "x-api-key: ${ANTHROPIC_API_KEY}" \
   -H "anthropic-version: 2023-06-01"
 ```
 

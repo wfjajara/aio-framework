@@ -106,12 +106,12 @@ API密钥是AIOX中最关键的机密。受损密钥可能导致未授权使用�
 ```bash
 # .env - 立即添加到.gitignore
 # API提供商密钥
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ANTHROPIC_API_KEY=sk-ant-EXAMPLE0000000000000000000000
+OPENAI_API_KEY=sk-EXAMPLE0000000000000000000000000
 
 # MCP服务器密钥
 EXA_API_KEY=exa-xxxxxxxxxxxxxxxxxxxxxxxx
-GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GITHUB_TOKEN=ghp_EXAMPLE00000000000000000000000000000
 APIFY_TOKEN=apify_api_xxxxxxxxxxxxxxxxxxxxx
 
 # 永不使用默认或弱值

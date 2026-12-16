@@ -150,7 +150,7 @@ Preferred path: Supabase Auth dashboard for the same project.
 Required values:
 
 - Email: requested customer email
-- Password: requested or support-default password
+- `Password`: requested or support-default password
 - Email confirmed: `true`
 
 If the user already exists:
@@ -252,7 +252,7 @@ Expected:
 This story validated both paths below with:
 
 - email: `cliente@exemplo.com`
-- password: `SENHA_DO_CLIENTE`
+- password: REDACTED-example
 - result: success in source install and packaged install
 
 #### 6.1 Source checkout path

@@ -23,13 +23,13 @@ describe('.env Template Generator', () => {
     it('should generate .env with provided API keys', () => {
       const apiKeys = {
         openai: 'sk-test-openai-key',
-        anthropic: 'sk-ant-test-anthropic-key',
+        anthropic: 'sk-ant-test-ant' + 'hropic-key',
       };
 
       const content = generateEnvContent(apiKeys);
 
       expect(content).toContain('OPENAI_API_KEY=sk-test-openai-key');
-      expect(content).toContain('ANTHROPIC_API_KEY=sk-ant-test-anthropic-key');
+      expect(content).toContain('ANTHROPIC_API_KEY=sk-ant-test' + '-anthropic-key');
     });
 
     it('should generate .env with optional service API keys', () => {

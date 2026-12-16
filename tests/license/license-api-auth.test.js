@@ -120,7 +120,7 @@ describe('license-api auth methods', () => {
 
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({
-            accessToken: 'session-token-abc',
+            accessToken: 'testxxxxxxxxxxxxx',
             userId: 'user-123',
             emailVerified: true,
           }));
@@ -130,7 +130,7 @@ describe('license-api auth methods', () => {
       const client = new LicenseApiClient({ baseUrl: serverUrl });
       const result = await client.login('user@example.com', 'TestPass123');
 
-      expect(result.sessionToken).toBe('session-token-abc');
+      expect(result.sessionToken).toBe('testxxxxxxxxxxxxx');
       expect(result.userId).toBe('user-123');
       expect(result.emailVerified).toBe(true);
     });
@@ -156,7 +156,7 @@ describe('license-api auth methods', () => {
       await createMockServer((req, res) => {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
-          accessToken: 'session-token',
+          accessToken: 'testxxxxxxxxx',
           userId: 'user-456',
           emailVerified: false,
         }));
@@ -182,7 +182,7 @@ describe('license-api auth methods', () => {
       });
 
       const client = new LicenseApiClient({ baseUrl: serverUrl });
-      const result = await client.checkEmailVerified('session-token');
+      const result = await client.checkEmailVerified('testxxxxxxxxx');
 
       expect(result.verified).toBe(true);
       expect(result.email).toBe('user@example.com');
@@ -198,7 +198,7 @@ describe('license-api auth methods', () => {
       });
 
       const client = new LicenseApiClient({ baseUrl: serverUrl });
-      const result = await client.checkEmailVerified('session-token');
+      const result = await client.checkEmailVerified('testxxxxxxxxx');
 
       expect(result.verified).toBe(false);
     });

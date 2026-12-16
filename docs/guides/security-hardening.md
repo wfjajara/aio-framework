@@ -106,12 +106,12 @@ API keys are the most critical secrets in AIOX. Compromised keys can lead to una
 ```bash
 # .env - Add to .gitignore IMMEDIATELY
 # API Provider Keys
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ANTHROPIC_API_KEY=sk-ant-EXAMPLE0000000000000000000000
+OPENAI_API_KEY=sk-EXAMPLE0000000000000000000000000
 
 # MCP Server Keys
 EXA_API_KEY=exa-xxxxxxxxxxxxxxxxxxxxxxxx
-GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GITHUB_TOKEN=ghp_EXAMPLE00000000000000000000000000000
 APIFY_TOKEN=apify_api_xxxxxxxxxxxxxxxxxxxxx
 
 # Never use default or weak values

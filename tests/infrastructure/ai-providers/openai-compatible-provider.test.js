@@ -92,7 +92,7 @@ describe('OpenAICompatibleProvider', () => {
     const provider = new OpenAICompatibleProvider({
       name: 'kimi',
       baseUrl: 'https://api.moonshot.ai/v1/',
-      apiKey: 'direct-secret',
+      apiKey: 'testxxxxxxxxx',
       model: 'kimi-k2.5',
       fetch: fetchMock,
     });
@@ -105,7 +105,7 @@ describe('OpenAICompatibleProvider', () => {
       expect.objectContaining({
         method: 'POST',
         headers: expect.objectContaining({
-          Authorization: 'Bearer direct-secret',
+          Authorization: 'Bearer testxxxxxxxxx',
           'Content-Type': 'application/json',
         }),
       }),
@@ -137,7 +137,7 @@ describe('OpenAICompatibleProvider', () => {
 
     const provider = new OpenAICompatibleProvider({
       baseURL: 'https://gateway.example/v1',
-      apiKey: 'gateway-key',
+      apiKey: 'testxxxxxxx',
       model: 'gateway-model',
       fetch: fetchMock,
     });
@@ -181,20 +181,20 @@ describe('OpenAICompatibleProvider', () => {
   it('redacts secrets from API error messages', async () => {
     fetchMock.mockResolvedValue(
       jsonResponse(
-        { error: { message: 'Invalid key direct-secret in Authorization: Bearer direct-secret' } },
+        { error: { message: 'Invalid key testxxxxxxxxx in Authorization: Bearer testxxxxxxxxx' } },
         { ok: false, status: 401 },
       ),
     );
 
     const provider = new OpenAICompatibleProvider({
       baseURL: 'https://api.moonshot.ai/v1',
-      apiKey: 'direct-secret',
+      apiKey: 'testxxxxxxxxx',
       model: 'kimi-k2.5',
       fetch: fetchMock,
     });
 
     await expect(provider.execute('hello')).rejects.toThrow('REDACTED');
-    await expect(provider.execute('hello')).rejects.not.toThrow('direct-secret');
+    await expect(provider.execute('hello')).rejects.not.toThrow('testxxxxxxxxx');
   });
 
   it('reports timeout errors from aborted requests', async () => {
@@ -204,7 +204,7 @@ describe('OpenAICompatibleProvider', () => {
 
     const provider = new OpenAICompatibleProvider({
       baseURL: 'https://api.moonshot.ai/v1',
-      apiKey: 'direct-secret',
+      apiKey: 'testxxxxxxxxx',
       model: 'kimi-k2.5',
       timeout: 10,
       fetch: fetchMock,

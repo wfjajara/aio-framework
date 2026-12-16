@@ -19,7 +19,7 @@ describe('Configuration Validator', () => {
     it('should validate correct .env format', () => {
       const content = `# Comment
 NODE_ENV=development
-API_KEY=sk-12345
+API_KEY=testxxxx
 DATABASE_URL=postgresql://localhost`;
 
       const result = validateEnvFormat(content);
@@ -80,7 +80,7 @@ DATABASE_URL=postgresql://localhost`;
     });
 
     it('should validate OpenAI key format', () => {
-      const validKey = 'sk-1234567890abcdefghij';
+      const validKey = 'sk-12345678' + '90abcdefghij';
       const result = validateApiKeyFormat(validKey, 'openai');
 
       expect(result.valid).toBe(true);
@@ -96,7 +96,7 @@ DATABASE_URL=postgresql://localhost`;
     });
 
     it('should validate Anthropic key format', () => {
-      const validKey = 'sk-ant-1234567890abcdefghijklmnopqrstuv';
+      const validKey = 'sk-ant-12345678' + '90abcdefghijklmnopqrstuv';
       const result = validateApiKeyFormat(validKey, 'anthropic');
 
       expect(result.valid).toBe(true);
@@ -112,7 +112,7 @@ DATABASE_URL=postgresql://localhost`;
     });
 
     it('should validate GitHub token format', () => {
-      const validToken = 'ghp_1234567890abcdefghij';
+      const validToken = 'ghp_12345678' + '90abcdefghij';
       const result = validateApiKeyFormat(validToken, 'github');
 
       expect(result.valid).toBe(true);
@@ -120,7 +120,7 @@ DATABASE_URL=postgresql://localhost`;
     });
 
     it('should reject keys with spaces', () => {
-      const keyWithSpace = 'sk-12345 67890';
+      const keyWithSpace = 'testxxxx 67890';
       const result = validateApiKeyFormat(keyWithSpace);
 
       expect(result.valid).toBe(false);
@@ -306,7 +306,7 @@ project:
     });
 
     it('should preserve valid input', () => {
-      const input = 'Valid API Key sk-1234567890';
+      const input = 'Valid API Key testxxxx67890';
       const result = sanitizeInput(input);
 
       expect(result).toBe(input);

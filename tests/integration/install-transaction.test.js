@@ -274,7 +274,7 @@ describe('InstallTransaction', () => {
   // Test 9: Credential Sanitization
   describe('Credential Sanitization', () => {
     test('should sanitize API keys in logs', async () => {
-      const apiKey = 'a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6';
+      const apiKey = 'testxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
       transaction.log('ERROR', `Failed with API key: ${apiKey}`);
 
       const logContent = await fs.readFile(transaction.logFile, 'utf-8');

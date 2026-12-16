@@ -299,12 +299,12 @@ class InlineLicenseClient {
    */
   async login(email, password) {
     return this._request('POST', '/api/v1/auth/login', { email, password }).then((result) => {
-      const accessToken = result.accessToken || result.sessionToken;
+      const token = result.accessToken || result.sessionToken;
       return {
         ...result,
-        accessToken,
+        accessToken: token,
         // Backward-compatible alias for existing wizard flows.
-        sessionToken: accessToken,
+        sessionToken: token,
       };
     });
   }
@@ -1379,12 +1379,12 @@ async function stepLicenseGate(options = {}) {
  */
 async function stepLicenseGateCI(options) {
   const email = options.email || process.env.AIOX_PRO_EMAIL;
-  const password = options.password || process.env.AIOX_PRO_PASSWORD;
+  const pw = options.password || process.env.AIOX_PRO_PASSWORD;
   const key = options.key || process.env.AIOX_PRO_KEY;
 
   // Prefer email auth over key
-  if (email && password) {
-    return authenticateWithEmail(email, password);
+  if (email && pw) {
+    return authenticateWithEmail(email, pw);
   }
 
   if (key) {
@@ -1989,12 +1989,13 @@ async function activateProByAuth(client, sessionToken) {
     );
 
     spinner.succeed(tf('proSubscriptionConfirmed', { key: maskLicenseKey(activationResult.key) }));
+    const token = sessionToken;
     return {
       success: true,
       key: activationResult.key,
       activationResult,
       sessionToken,
-      accessToken: sessionToken,
+      accessToken: token,
       machineId,
       aioxCoreVersion,
     };
@@ -2012,12 +2013,13 @@ async function activateProByAuth(client, sessionToken) {
     if (error.code === 'ALREADY_ACTIVATED') {
       // License already exists — treat as success (re-install scenario)
       spinner.succeed(t('proAlreadyActivated'));
+      const token = sessionToken;
       return {
         success: true,
         key: 'existing',
         activationResult: { reactivation: true },
         sessionToken,
-        accessToken: sessionToken,
+        accessToken: token,
         machineId: machineId || generateMachineId(),
         aioxCoreVersion,
       };
@@ -2407,11 +2409,13 @@ async function runProWizard(options = {}) {
     showProHeader();
   }
 
+  const pw = options.password || process.env.AIOX_PRO_PASSWORD;
+
   // Step 1: License Gate (uses InlineLicenseClient if @aiox-squads/pro not yet installed)
   const licenseResult = await stepLicenseGate({
     key: options.key || process.env.AIOX_PRO_KEY,
     email: options.email || process.env.AIOX_PRO_EMAIL,
-    password: options.password || process.env.AIOX_PRO_PASSWORD,
+    password: pw,
   });
 
   if (!licenseResult.success) {

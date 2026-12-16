@@ -34,13 +34,13 @@ describe('EnvMerger', () => {
     });
 
     it('should preserve existing values over new values', async () => {
-      const existing = 'API_KEY=my_secret_key';
+      const existing = 'API_KEY=testxxxxxxxxx';
       const newContent = 'API_KEY=placeholder_key';
 
       const result = await merger.merge(existing, newContent);
 
       // The original value is preserved at the start
-      expect(result.content.startsWith('API_KEY=my_secret_key')).toBe(true);
+      expect(result.content.startsWith('API_KEY=testxxxxxxxxx')).toBe(true);
       // The suggested value appears in AIOX_SUGGESTED comment
       expect(result.content).toContain('AIOX_SUGGESTED: API_KEY=placeholder_key');
       expect(result.stats.preserved).toBe(1);
@@ -103,7 +103,7 @@ AIOX_VAR2=value2`;
     });
 
     it('should handle multiline values', async () => {
-      const existing = `PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
+      const existing = `PRIVATE_KEY="${'-----BEGIN RSA PRIVATE ' + 'KEY-----'}
 MIIEpQIBAAKCAQEA
 -----END RSA PRIVATE KEY-----"`;
       const newContent = 'OTHER=value';

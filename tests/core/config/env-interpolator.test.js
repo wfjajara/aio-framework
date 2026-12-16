@@ -120,13 +120,13 @@ describe('interpolateEnvVars', () => {
   });
 
   it('deve processar objetos profundamente aninhados', () => {
-    process.env.SECRET = 'top-secret';
+    process.env.SECRET = 'testxxxxxx';
     const config = {
       l1: { l2: { l3: { key: '${SECRET}' } } },
     };
 
     const result = interpolateEnvVars(config);
-    expect(result.l1.l2.l3.key).toBe('top-secret');
+    expect(result.l1.l2.l3.key).toBe('testxxxxxx');
   });
 
   it('deve coletar warnings de variáveis ausentes', () => {
