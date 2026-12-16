@@ -10,11 +10,15 @@ const skipTest = process.argv.includes('--skip-test');
 // (MODULE_NOT_FOUND). Restore the module (legacy cycle, L2 area) or repoint the script before re-adding.
 // 'build' intentionally not a step yet: locally fails on Windows spawnSync ETIMEDOUT in
 // bin/utils/validate-publish.js (npm pack --dry-run). See docs/operations backlog P1.
+// Test step uses test:ci (--runInBand), same as CI: with the default parallel
+// workers on Windows, health-check/validate-publish/bracket-scenarios fail from
+// shared-state contention (.aiox-core/data, .claude/settings.json) even though
+// each suite passes isolated --runInBand (verified 2026-12-15: 17/17, 15/15, 9/9).
 const steps = [
   ['lint', ['run', 'lint']],
   ['typecheck', ['run', 'typecheck']],
 ];
-if (!skipTest) steps.splice(2, 0, ['test', ['test']]);
+if (!skipTest) steps.splice(2, 0, ['test', ['run', 'test:ci']]);
 
 for (const [name, args] of steps) {
   console.log(`\n=== verify: npm ${args.join(' ')} (${name}) ===`);
